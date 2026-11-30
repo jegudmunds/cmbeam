@@ -389,12 +389,55 @@
 </div>
 </div>
 </div>
+<div class="cell border-box-sizing code_cell rendered" data-solution-key="student-answer-step-1">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre></pre></div>
+</div>
+</div>
+</div>
+<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="c1"># Lárétti tíðniásinn er lógaritmískur, en FFT-tíðnistökin hafa jafnt bil:</span>
+<span class="c1"># Delta f = fs/L = 1/T, þar sem T = L/fs.</span>
+<span class="c1"># Bilið 1000–10000 Hz inniheldur því tífalt fleiri tíðnistök</span>
+<span class="c1"># en 100–1000 Hz, þótt bilin séu jafn breið á lograásnum.</span>
+<span class="c1"># Háar tíðnir þjappast því saman og sýnast þéttari.</span>
+<span class="n">L</span> <span class="o">=</span> <span class="mi">8192</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Tíðnibil: </span><span class="si">{</span><span class="n">fs</span><span class="o">/</span><span class="n">L</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1"> Hz'</span><span class="p">)</span>
+</pre></div>
+</div></details></div>
 <div class="cell border-box-sizing text_cell rendered"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="skref-2">Skref 2<a class="anchor-link" href="#Skref-2">¶</a></h2><p>Reynið að útskýra með orðum hver munurinn er á bláu (hvítt suð) og bleiku tímaröðinni (bleikt suð) í dæminu hér fyrir ofan. Prófið til dæmis að breyta <code>tshow = 0.5</code> sem birtist í kóðanum hér fyrir ofan í <code>tshow = 0.05</code> eða <code>tshow = 0.005</code>.</p>
 </div>
 </div>
 </div>
+<div class="cell border-box-sizing code_cell rendered" data-solution-key="student-answer-step-2">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre></pre></div>
+</div>
+</div>
+</div>
+<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="c1"># Hvítt suð hefur flatt vænt aflróf og hraðar, óháðar sveiflur.</span>
+<span class="c1"># Bleikt suð hefur aflróf í hlutfalli við 1/f og því hlutfallslega</span>
+<span class="c1"># meiri orku í hægum sveiflum. Nálæg sýni eru þá fylgd.</span>
+<span class="c1"># Hér eru sömu tímaraðir skoðaðar á þremur tímakvörðum.</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axs</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">tshow</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axs</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.005</span><span class="p">]):</span>
+    <span class="n">M</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">tshow</span> <span class="o">*</span> <span class="n">fs</span><span class="p">)</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">M</span><span class="p">)</span> <span class="o">/</span> <span class="n">fs</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">white</span><span class="p">[:</span><span class="n">M</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Hvítt'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">pink</span><span class="p">[:</span><span class="n">M</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Bleikt'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'tab:pink'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Fyrstu </span><span class="si">{</span><span class="n">tshow</span><span class="si">:</span><span class="s1">g</span><span class="si">}</span><span class="s1"> s'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Styrkur'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Tími [s]'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div></details></div>
 <div class="cell border-box-sizing text_cell rendered"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="skref-3">Skref 3<a class="anchor-link" href="#Skref-3">¶</a></h2><p>Skoðið fyrstu $N = 8192$ stökin í tímaröðinni með bleika suðinu sem var skilgreind hér fyrir ofan. Teiknið upp tímaröðina <code>xw</code> sem er reiknuð í <code>fft</code> fallinu hér fyrir ofan og berið hana saman við tímaröðina <code>x</code>.</p>
@@ -409,7 +452,37 @@
 </div>
 </div>
 </div>
-</div>
+<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="c1"># Breyturnar x og xw eru staðbundnar inni í psd; endurgerum þær hér.</span>
+<span class="n">L</span> <span class="o">=</span> <span class="mi">8192</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">pink</span><span class="p">[:</span><span class="n">L</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">x</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">L</span><span class="p">)</span> <span class="o">/</span> <span class="n">fs</span>
+
+<span class="c1"># Núverandi psd-fall notar w = np.ones_like(x), svo xw = x.</span>
+<span class="n">xw_rect</span> <span class="o">=</span> <span class="n">x</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+
+<span class="c1"># Lausnavinnubókin sýnir í staðinn Hann-gluggann (np.hanning).</span>
+<span class="n">w_hann</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hanning</span><span class="p">(</span><span class="n">L</span><span class="p">)</span>
+<span class="n">xw_hann</span> <span class="o">=</span> <span class="n">x</span> <span class="o">*</span> <span class="n">w_hann</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axs</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'x'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">xw_rect</span><span class="p">,</span> <span class="s1">'--'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'xw: rétthyrndur gluggi'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">xw_hann</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'xw: Hann-gluggi'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Styrkur'</span><span class="p">)</span>
+<span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">axs</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">w_hann</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Hann-gluggi'</span><span class="p">)</span>
+<span class="n">axs</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Tími [s]'</span><span class="p">)</span>
+<span class="n">axs</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Gluggi'</span><span class="p">)</span>
+<span class="n">axs</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="c1"># Hann-glugginn dregur merkið að núlli í báðum endum og minnkar</span>
+<span class="c1"># tíðnileka, en breikkar aðallobann. Til að nota hann í psd þarf</span>
+<span class="c1"># að breyta w = np.ones_like(x) í w = np.hanning(len(x)).</span>
+</pre></div>
+</div></details></div>
 </div><nav class="pager"><a class="prev" href="/teaching/edl408/kaflar/tidnirof-og-foldun/verkefni-2/"><span>← Fyrri síða</span><strong>Verkefni 2</strong></a><a class="next" href="/teaching/edl408/kaflar/two-dimensional-fourier-transforms/"><span>Næsta síða →</span><strong>Tvívíðar Fourier-ummyndanir</strong></a></nav></article></main>
     <aside class="page-toc" aria-label="Efnisyfirlit síðunnar"><p>Á þessari síðu</p><nav aria-label="Kaflar og undirkaflar"><a class="toc-level-1" href="#verkefni-3">Verkefni 3</a><a class="toc-level-2" href="#skref-1">Skref 1</a><a class="toc-level-2" href="#skref-2">Skref 2</a><a class="toc-level-2" href="#skref-3">Skref 3</a></nav></aside>
   </div>
