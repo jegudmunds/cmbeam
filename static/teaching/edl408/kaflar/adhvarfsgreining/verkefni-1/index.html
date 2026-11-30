@@ -84,7 +84,19 @@
 </div>
 </div>
 </div>
-</div>
+<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="c1"># Setjum f(x) = a*x**2 + b*x + c.</span>
+<span class="c1"># f(0) = 1 gefur c = 1.</span>
+<span class="c1"># f(1) = 4 gefur a + b = 3.</span>
+<span class="c1"># f(2) = 13 gefur 2*a + b = 6.</span>
+<span class="c1"># Því er a = 3, b = 0 og f(x) = 3*x**2 + 1.</span>
+<span class="c1">#</span>
+<span class="c1"># Lausnin er ótvíræð meðal margliða af stigi að hámarki 2.</span>
+<span class="c1"># Án þeirrar skorðu eru óendanlega margar lausnir, til dæmis</span>
+<span class="c1"># 3*x**2 + 1 + k*x*(x - 1)*(x - 2), fyrir hvaða fasta k sem er.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">f_exact</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="k">return</span> <span class="mi">3</span><span class="o">*</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">1</span>
+</pre></div>
+</div></details></div>
 <div class="cell border-box-sizing text_cell rendered"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="skref-2-gogn-me-sui">Skref 2 — Gögn með suði<a class="anchor-link" href="#Skref-2-%E2%80%94-G%C3%B6gn-me%C3%B0-su%C3%B0i">¶</a></h2><p>Skoðum nú punktana $(x,y) = (0, 1.07)$,  $(1,3.9)$ ,  $(2,14.8)$ og $(3,26.8)$. Hver er forskriftin fyrir fleygbogann sem fer eins nálægt þessum punktum og mögulegt er? Skrifið kóða sem teiknar upp þessa fjóra punkta á graf ásamt fleygboga sem virðist passa vel við þessi gögn.</p>
@@ -99,7 +111,21 @@
 </div>
 </div>
 </div>
-</div>
+<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="n">xdata</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+<span class="n">ydata</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.07</span><span class="p">,</span> <span class="mf">3.9</span><span class="p">,</span> <span class="mf">14.8</span><span class="p">,</span> <span class="mf">26.8</span><span class="p">])</span>
+<span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span>  <span class="c1"># Upphafságiskun, ekki besta mátun.</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">gisk</span> <span class="o">=</span> <span class="n">a</span><span class="o">*</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">b</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="n">c</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xdata</span><span class="p">,</span> <span class="n">ydata</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'.'</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Gögn'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">gisk</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Ágiskun'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'x'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'y'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div></details></div>
 <div class="cell border-box-sizing text_cell rendered"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="skref-3-fervik-reikna">Skref 3 — Fervik reiknað<a class="anchor-link" href="#Skref-3-%E2%80%94-Fervik-reikna%C3%B0">¶</a></h2><p>Nú skulum við skrifa kóða sem reiknar summu fervika (e. squared error) fyrir mismunandi ágiskanir. Skilgreinið fall $f$ sem reiknar þau gildi sem margliðan skilar fyrir inntaksstærðina x. Látið stikana $a$, $b$ og $c$ vera kwargs.</p>
@@ -116,7 +142,23 @@
 </div>
 </div>
 </div>
-</div>
+<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="c1"># kwargs stendur fyrir keyword arguments: stikarnir eru tilgreindir með nafni,</span>
+<span class="c1"># til dæmis f(xdata, a=3.1). Hér hafa þeir einnig sjálfgefin gildi.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">a</span><span class="o">*</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">b</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="n">c</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xdata</span><span class="p">,</span> <span class="n">ydata</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'.'</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Gögn'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xdata</span><span class="p">,</span> <span class="n">f</span><span class="p">(</span><span class="n">xdata</span><span class="p">),</span> <span class="n">ls</span><span class="o">=</span><span class="s1">'-'</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'.'</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Ágiskun'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'x'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'y'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="n">residual</span> <span class="o">=</span> <span class="p">(</span><span class="n">ydata</span> <span class="o">-</span> <span class="n">f</span><span class="p">(</span><span class="n">xdata</span><span class="p">))</span><span class="o">**</span><span class="mi">2</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Summa fervika: </span><span class="si">{:.3f}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">residual</span><span class="p">)))</span>
+</pre></div>
+</div></details></div>
 <div class="cell border-box-sizing text_cell rendered"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="skref-4-leit-me-for-lykkju">Skref 4 — Leit með for lykkju<a class="anchor-link" href="#Skref-4-%E2%80%94-Leit-me%C3%B0-for-lykkju">¶</a></h2><p>Skrifið for lykkju sem að rúllar yfir 10 mismunandi gildi á stikanum $a$ og reiknið summu fervika (e. squared error) fyrir hvert skipti og prentar gildið á skjáinn.</p>
@@ -131,7 +173,12 @@
 </div>
 </div>
 </div>
-</div>
+<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="c1"># Hér breytum við aðeins a; b = 0 og c = 1 haldast föst.</span>
+<span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">2.9</span><span class="p">,</span> <span class="mf">3.1</span><span class="p">,</span> <span class="mi">10</span><span class="p">):</span>
+    <span class="n">residual</span> <span class="o">=</span> <span class="p">(</span><span class="n">ydata</span> <span class="o">-</span> <span class="n">f</span><span class="p">(</span><span class="n">xdata</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="n">a</span><span class="p">))</span><span class="o">**</span><span class="mi">2</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'a = </span><span class="si">{:.3f}</span><span class="s1">, summa fervika: </span><span class="si">{:.3f}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">residual</span><span class="p">)))</span>
+</pre></div>
+</div></details></div>
 <div class="cell border-box-sizing text_cell rendered"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="spurning">Spurning:<a class="anchor-link" href="#Spurning:">¶</a></h2><p>Hvernig mynduð þið halda áfram með að finna gildi á $a$, $b$, $c$ sem lágmarka summu fervika?</p>
@@ -146,7 +193,24 @@
 </div>
 </div>
 </div>
-</div>
+<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="c1"># Framhald við lokaspurninguna: mátum alla þrjá stikana samtímis.</span>
+<span class="c1"># Líkanið er línulegt í a, b og c, svo nota má línulega minnstu fervika aðferð.</span>
+<span class="c1"># Hver lína hönnunarfylkisins er [x_i**2, x_i, 1].</span>
+<span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">((</span><span class="n">xdata</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">xdata</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">xdata</span><span class="p">)))</span>
+<span class="p">(</span><span class="n">a_fit</span><span class="p">,</span> <span class="n">b_fit</span><span class="p">,</span> <span class="n">c_fit</span><span class="p">),</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">lstsq</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">ydata</span><span class="p">,</span> <span class="n">rcond</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">se</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">((</span><span class="n">ydata</span> <span class="o">-</span> <span class="n">f</span><span class="p">(</span><span class="n">xdata</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="n">a_fit</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="n">b_fit</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="n">c_fit</span><span class="p">))</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'a = </span><span class="si">{</span><span class="n">a_fit</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">, b = </span><span class="si">{</span><span class="n">b_fit</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">, c = </span><span class="si">{</span><span class="n">c_fit</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Summa fervika: </span><span class="si">{</span><span class="n">se</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xdata</span><span class="p">,</span> <span class="n">ydata</span><span class="p">,</span> <span class="s1">'.'</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Gögn'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="n">a_fit</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="n">b_fit</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="n">c_fit</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Minnstu fervika mátun'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'x'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'y'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div></details></div>
 </div><nav class="pager"><a class="prev" href="/teaching/edl408/kaflar/adhvarfsgreining/"><span>← Fyrri síða</span><strong>Aðhvarfsgreining</strong></a><a class="next" href="/teaching/edl408/kaflar/adhvarfsgreining/verkefni-2/"><span>Næsta síða →</span><strong>Verkefni 2</strong></a></nav></article></main>
     <aside class="page-toc" aria-label="Efnisyfirlit síðunnar"><p>Á þessari síðu</p><nav aria-label="Kaflar og undirkaflar"><a class="toc-level-1" href="#verkefni-1">Verkefni 1</a><a class="toc-level-2" href="#skref-1-margliur-og-punktasafn">Skref 1 — Margliður og punktasafn</a><a class="toc-level-2" href="#skref-2-gogn-me-sui">Skref 2 — Gögn með suði</a><a class="toc-level-2" href="#skref-3-fervik-reikna">Skref 3 — Fervik reiknað</a><a class="toc-level-2" href="#skref-4-leit-me-for-lykkju">Skref 4 — Leit með for lykkju</a><a class="toc-level-2" href="#spurning">Spurning:</a></nav></aside>
   </div>
