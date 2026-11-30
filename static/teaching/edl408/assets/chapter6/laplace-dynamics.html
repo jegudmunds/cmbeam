@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tímasvörun kerfis</title>
 <style>
-  :root { color-scheme: light dark; font: 15px system-ui, sans-serif; }
+  :root { color-scheme: light; background: #fff; color: #233348; font: 15px system-ui, sans-serif; }
   body { margin: 0; }
   .panel { border: 1px solid GrayText; border-radius: .65rem; padding: .5rem .65rem; }
   .controls, .legend { display: flex; flex-wrap: wrap; gap: .35rem .85rem; align-items: center; }
@@ -83,7 +83,7 @@ function response(t, B) {
   return [1 - decay * (cosine + a * sineOverW), decay * sineOverW];
 }
 
-function drawSystem(B, values, ink, colors, dark) {
+function drawSystem(B, values, ink, colors) {
   const width = system.clientWidth;
   const height = system.clientHeight;
   const ratio = devicePixelRatio || 1;
@@ -158,7 +158,7 @@ function drawSystem(B, values, ink, colors, dark) {
   const velocity = values[example === 3 ? 0 : 1];
   const block = 92 + displacement * (example === 3 ? 13 : 48);
   const edge = block + 62;
-  g.fillStyle = dark ? '#263d56' : '#e3effa';
+  g.fillStyle = '#e3effa';
   const surface = example === 3 ? 108 : 111;
   g.fillRect(block, 55, 62, surface - 55);
   g.strokeRect(block, 55, 62, surface - 55);
@@ -214,11 +214,10 @@ function draw() {
   }
   state.textContent = 't = ' + f(position) + ' s · ' + parameters;
 
-  const dark = matchMedia('(prefers-color-scheme: dark)').matches;
-  const ink = dark ? '#e2e8f0' : '#233348';
-  const colors = dark ? ['#65b7ff', '#ffad72', '#5edbb2'] : ['#17629b', '#a44800', '#087650'];
+  const ink = '#233348';
+  const colors = ['#17629b', '#a44800', '#087650'];
   const values = response(position, B);
-  drawSystem(B, values, ink, colors, dark);
+  drawSystem(B, values, ink, colors);
   const legend = document.querySelector('#legend');
   for (const [i, label] of labels.entries()) {
     if (!legend.children[i]) {
@@ -253,7 +252,7 @@ function draw() {
 
   ctx.font = '12px system-ui';
   ctx.fillStyle = ink;
-  ctx.strokeStyle = dark ? '#43536a' : '#ccd5df';
+  ctx.strokeStyle = '#ccd5df';
   ctx.textAlign = 'right';
   for (let v = low; v <= high; v += 0.5) {
     line(left, y(v), right, y(v));
@@ -339,7 +338,6 @@ time.oninput = () => {
 damping.oninput = draw;
 resistance.oninput = draw;
 input.onchange = draw;
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
 new ResizeObserver(draw).observe(canvas);
 draw();
 </script>
