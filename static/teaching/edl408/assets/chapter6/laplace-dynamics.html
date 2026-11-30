@@ -30,7 +30,7 @@
 </div>
 <script>
 'use strict';
-const example = Number(new URLSearchParams(location.search).get('example')) || 3;
+const example = Number(window.frameElement?.dataset.example || new URLSearchParams(location.search).get('example')) || 3;
 const play = document.querySelector('#play');
 const reset = document.querySelector('#reset');
 const time = document.querySelector('#time');
