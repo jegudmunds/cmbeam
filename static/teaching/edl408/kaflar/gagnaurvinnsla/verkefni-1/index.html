@@ -126,8 +126,11 @@
 </div>
 </div>
 <details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="c1"># &amp; sameinar skilyrðin stak fyrir stak. Bæði skilyrðin þurfa sviga.</span>
-<span class="n">skilyrdi</span> <span class="o">=</span> <span class="p">(</span><span class="n">A</span> <span class="o">&gt;</span> <span class="mf">0.3</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">A</span> <span class="o">&lt;</span> <span class="mf">0.7</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="n">skilyrdi</span><span class="p">])</span>
+<span class="n">idx</span> <span class="o">=</span> <span class="p">(</span><span class="n">A</span> <span class="o">&lt;</span> <span class="mf">0.7</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">A</span> <span class="o">&gt;</span> <span class="mf">0.3</span><span class="p">)</span>
+
+<span class="c1"># Prentum gildi Numpy vigursins á skjáinn</span>
+<span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">printoptions</span><span class="p">(</span><span class="n">precision</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="n">idx</span><span class="p">])</span>
 </pre></div>
 </div></details></div>
 <div class="cell border-box-sizing text_cell rendered"><div class="inner_cell">
@@ -144,11 +147,17 @@
 </div>
 </div>
 </div>
-<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="c1"># where skilar tveimur vigrum: línuvísum og dálkvísum.</span>
+<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="c1"># Einföld lausn</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">idx</span><span class="p">))</span>
+
+<span class="c1"># Önnur lausn: where skilar tveimur vigrum: línuvísum og dálkvísum.</span>
 <span class="n">linur</span><span class="p">,</span> <span class="n">dalkar</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">((</span><span class="n">A</span> <span class="o">&gt;</span> <span class="mf">0.3</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">A</span> <span class="o">&lt;</span> <span class="mf">0.7</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">'Línuvísar:'</span><span class="p">,</span> <span class="n">linur</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">'Dálkvísar:'</span><span class="p">,</span> <span class="n">dalkar</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">'Vísapör (i, j):'</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">linur</span><span class="p">,</span> <span class="n">dalkar</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Line indices:'</span><span class="p">,</span> <span class="n">linur</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Column indices:'</span><span class="p">,</span> <span class="n">dalkar</span><span class="p">)</span>
+
+<span class="c1"># Fágaðari lausn</span>
+<span class="k">for</span> <span class="n">fo</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">idx</span><span class="p">))</span><span class="o">.</span><span class="n">T</span><span class="p">:</span>
+  <span class="nb">print</span><span class="p">(</span><span class="s1">'(i,j) = (</span><span class="si">{:d}</span><span class="s1">, </span><span class="si">{:d}</span><span class="s1">)'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">fo</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">fo</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
 </pre></div>
 </div></details></div>
 <div class="cell border-box-sizing text_cell rendered"><div class="inner_cell">
@@ -184,7 +193,7 @@
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered celltag_student-answer" data-solution-key="student-answer">
+<div class="cell border-box-sizing code_cell rendered celltag_student-answer celltag_student-answer-step-3" data-solution-key="student-answer-step-3">
 <div class="input">
 <div class="inner_cell">
 <div class="input_area">
@@ -192,12 +201,17 @@
 </div>
 </div>
 </div>
-<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s1">'Upprunaleg gagnategund:'</span><span class="p">,</span> <span class="n">A</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">'Minnisnotkun fyrir breytingu:'</span><span class="p">,</span> <span class="n">A</span><span class="o">.</span><span class="n">nbytes</span><span class="p">,</span> <span class="s1">'bæti'</span><span class="p">)</span>
+<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="c1"># Skoðum eiginleika breytunnar A</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Original data type:'</span><span class="p">,</span> <span class="n">A</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Memory use before change:'</span><span class="p">,</span> <span class="n">A</span><span class="o">.</span><span class="n">nbytes</span><span class="p">,</span> <span class="s1">'bytes'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Every element in the array is of the format: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">dtype</span><span class="p">))</span>
+
+<span class="c1"># Breytum nákvæmni hvers staks með eftirfarandi:</span>
 <span class="n">A32</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">'Ný gagnategund:'</span><span class="p">,</span> <span class="n">A32</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">'Minnisnotkun eftir breytingu:'</span><span class="p">,</span> <span class="n">A32</span><span class="o">.</span><span class="n">nbytes</span><span class="p">,</span> <span class="s1">'bæti'</span><span class="p">)</span>
-<span class="c1"># float32 notar fjögur bæti á stak; 10 × 10 fylki tekur því 400 bæti.</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'New data type:'</span><span class="p">,</span> <span class="n">A32</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Memory use after change:'</span><span class="p">,</span> <span class="n">A32</span><span class="o">.</span><span class="n">nbytes</span><span class="p">,</span> <span class="s1">'byte'</span><span class="p">)</span>
+
+<span class="c1"># float32 notar fjögur bæti per stak; 10 × 10 fylki tekur því 400 bæti.</span>
 </pre></div>
 </div></details></div>
 </div><nav class="pager"><a class="prev" href="/teaching/edl408/kaflar/gagnaurvinnsla/"><span>← Fyrri síða</span><strong>Gagnaúrvinnsla og tímaraðir</strong></a><a class="next" href="/teaching/edl408/kaflar/gagnaurvinnsla/verkefni-2/"><span>Næsta síða →</span><strong>Verkefni 2</strong></a></nav></article></main>
