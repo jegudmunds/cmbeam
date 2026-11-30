@@ -193,7 +193,13 @@ $$</p>
 </div>
 </div>
 </div>
-</div>
+<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="c1"># Núllbólstrun gefur þéttari sýnatöku af tíðnisvari gluggans.</span>
+<span class="c1"># Hún bætir ekki raunverulega getu til að aðgreina nálægar tíðnir;</span>
+<span class="c1"># sú geta ræðst af lengd upprunalega gluggans.</span>
+<span class="c1"># Staðlað útslag í dB er 20*log10(abs(Y)/max(abs(Y))).</span>
+<span class="c1"># Jafngilt er að nota 10*log10 á hlutfall afls (útslag í öðru veldi).</span>
+</pre></div>
+</div></details></div>
 <div class="cell border-box-sizing text_cell rendered"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <p>Notum svo þetta fall til þess að teikna Tukey gluggann fyrir <code>alpha = 0.5</code> (sjá fyrir neðan).</p>
@@ -494,7 +500,14 @@ $$</p>
 </div>
 </div>
 </div>
-</div>
+<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="c1"># 1. Staðlað tíðnisvar við núlltíðni er 1, eða 0 dB.</span>
+<span class="c1">#    Óstaðlað DC-gildi er summa gluggans. Stöðlun við hámark</span>
+<span class="c1">#    tryggir því ekki ein og sér að óstaðlaður kjarni varðveiti fasta.</span>
+<span class="c1"># 2. Lengri gluggi gefur fleiri FFT-stök og þéttara tíðninet.</span>
+<span class="c1"># 3. Stærra alpha mýkir jaðra gluggans og dregur úr hliðarlobum,</span>
+<span class="c1">#    en breikkar jafnframt aðallobann.</span>
+</pre></div>
+</div></details></div>
 <div class="cell border-box-sizing text_cell rendered"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <p><strong>Spurning 1:</strong> Skoðið staðlaðan styrk allra síunarglugganna fyrir tíðnina núll. Hvaða gildi tekur Fourier-ummyndun gluggana og hvað segir það okkur um eiginleika síanna?</p>
@@ -582,6 +595,65 @@ $$</p>
 </div>
 </div>
 </div>
+<div class="cell border-box-sizing code_cell rendered" data-solution-key="student-answer-step-3">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre></pre></div>
+</div>
+</div>
+</div>
+<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="c1"># Viridis</span>
+<span class="n">ncurves</span> <span class="o">=</span> <span class="mi">4</span>
+<span class="n">cmap1</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">get_cmap</span><span class="p">(</span><span class="s1">'Oranges'</span><span class="p">,</span> <span class="n">lut</span><span class="o">=</span><span class="n">ncurves</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">cmaplist1</span> <span class="o">=</span> <span class="p">[</span><span class="n">cmap1</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">cmap1</span><span class="o">.</span><span class="n">N</span><span class="p">)]</span>
+<span class="c1"># Skilgreinum gildið á alpha</span>
+<span class="n">alpha</span> <span class="o">=</span> <span class="mf">0.5</span>
+
+<span class="c1"># Setjum upp grafið</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.gridspec</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gridspec</span>
+<span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">[</span><span class="mi">12</span><span class="p">,</span> <span class="mi">9</span><span class="p">])</span>
+<span class="n">gs</span> <span class="o">=</span> <span class="n">gridspec</span><span class="o">.</span><span class="n">GridSpec</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">height_ratios</span><span class="o">=</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="n">ax0</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="n">gs</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">ax1</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="n">gs</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">sharex</span><span class="o">=</span><span class="n">ax0</span><span class="p">)</span>
+
+<span class="c1"># Teiknum up gögnin</span>
+<span class="n">ax0</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">y_signal</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'black'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Upprunaleg gögn'</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">ax0</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">y_signal</span> <span class="o">+</span> <span class="n">y_noise</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'grey'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Gögn með suði'</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">N</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="mi">5</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">21</span><span class="p">,</span> <span class="mi">41</span><span class="p">]):</span>
+
+    <span class="n">window</span> <span class="o">=</span> <span class="n">signal</span><span class="o">.</span><span class="n">windows</span><span class="o">.</span><span class="n">tukey</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">)</span>
+
+    <span class="c1"># Reiknum Fourier-ummyndun gluggans og stöðlum</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fft</span><span class="p">(</span><span class="n">window</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">time</span><span class="p">))</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">response</span> <span class="o">/</span> <span class="nb">abs</span><span class="p">(</span><span class="n">response</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+
+    <span class="c1"># Síum gögnin með Fourier-ummyndun</span>
+    <span class="n">Y</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fft</span><span class="p">(</span><span class="n">noisy_signal</span><span class="p">))</span>
+    <span class="n">y_tukey</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">ifft</span><span class="p">(</span><span class="n">Y</span><span class="o">*</span><span class="n">response</span><span class="p">)</span>
+
+    <span class="c1"># Teiknum síuðu gögnin</span>
+    <span class="n">ax0</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">y_tukey</span><span class="o">.</span><span class="n">real</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">cmaplist1</span><span class="p">[</span><span class="n">idx</span><span class="p">],</span>
+             <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">'-'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">r</span><span class="s1">'$N$ = </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">N</span><span class="p">))</span>
+
+    <span class="c1"># Teiknum mismun síuðu gagnanna og gagna með suði</span>
+    <span class="n">ax1</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">y_signal</span><span class="o">-</span><span class="n">y_tukey</span><span class="o">.</span><span class="n">real</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">cmaplist1</span><span class="p">[</span><span class="n">idx</span><span class="p">],</span>
+                <span class="n">label</span><span class="o">=</span><span class="s1">'Upprunalegt merki - síuð gögn'</span><span class="p">)</span>
+
+<span class="c1"># Stillum allt af</span>
+<span class="n">ax0</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Merki'</span><span class="p">)</span>
+<span class="n">ax0</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Mismunur'</span><span class="p">)</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Tími [s]'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="c1"># Hér er notað algildi tíðnisvarsins eins og í lausnavinnubókinni.</span>
+<span class="c1"># Þetta er núllfasa, hringlaga síun í FFT-rúmi; ekki bein földun</span>
+<span class="c1"># með óhliðruðum Tukey-kjarna. Jaðrar tímaraðarinnar geta því blandast.</span>
+<span class="c1"># Of stór gluggi deyfir líka sveiflur merkisins; of lítill síar lítið suð.</span>
+</pre></div>
+</div></details></div>
 <div class="cell border-box-sizing text_cell rendered"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="skref-4">Skref 4<a class="anchor-link" href="#Skref-4">¶</a></h2>
@@ -602,7 +674,15 @@ $$</p>
 </div>
 </div>
 </div>
-</div>
+<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="c1"># FFT og andhverf FFT skila hér complex128, þótt inntakið sé float64.</span>
+<span class="c1"># Tíðnisvarið er samhverft svo þverhlutinn ætti aðeins að sýna námundunarleifar.</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Upprunaleg gagnagerð:'</span><span class="p">,</span> <span class="n">noisy_signal</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Síuð gagnagerð:'</span><span class="p">,</span> <span class="n">y_tukey</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Raunhluti:'</span><span class="p">,</span> <span class="n">y_tukey</span><span class="o">.</span><span class="n">real</span><span class="p">[:</span><span class="mi">10</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Þverhluti:'</span><span class="p">,</span> <span class="n">y_tukey</span><span class="o">.</span><span class="n">imag</span><span class="p">[:</span><span class="mi">10</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Stærsti þverhluti:'</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">y_tukey</span><span class="o">.</span><span class="n">imag</span><span class="p">)))</span>
+</pre></div>
+</div></details></div>
 </div><nav class="pager"><a class="prev" href="/teaching/edl408/kaflar/tidnirof-og-foldun/verkefni-0/"><span>← Fyrri síða</span><strong>Verkefni 0</strong></a><a class="next" href="/teaching/edl408/kaflar/tidnirof-og-foldun/verkefni-2/"><span>Næsta síða →</span><strong>Verkefni 2</strong></a></nav></article></main>
     <aside class="page-toc" aria-label="Efnisyfirlit síðunnar"><p>Á þessari síðu</p><nav aria-label="Kaflar og undirkaflar"><a class="toc-level-1" href="#verkefni-1">Verkefni 1</a><a class="toc-level-2" href="#skref-1">Skref 1</a><a class="toc-level-2" href="#skref-2">Skref 2</a><a class="toc-level-2" href="#skref-3-gervitimaro-me-sui">Skref 3 — Gervitímaröð með suði</a><a class="toc-level-2" href="#skref-4">Skref 4</a></nav></aside>
   </div>
