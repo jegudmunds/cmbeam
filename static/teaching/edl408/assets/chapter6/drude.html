@@ -34,6 +34,7 @@ const get = id => document.getElementById(id);
 const mode = window.frameElement?.dataset.example || new URLSearchParams(location.search).get('example');
 const fieldMode = mode === 'field';
 const time = get('time');
+if (!fieldMode) time.max = '40';
 const end = Number(time.max);
 const fieldOn = 1;
 const canvas = get('view');
@@ -43,10 +44,10 @@ const format = new Intl.NumberFormat('is-IS', {maximumFractionDigits: 2});
 document.querySelectorAll('.field').forEach(el => { el.hidden = !fieldMode; });
 canvas.setAttribute('aria-label', fieldMode
   ? 'Rafeindir í rafsviði og straumþéttleiki sem fall af tíma.'
-  : 'Ferill rafeindar með beinum köflum á milli árekstra.');
+  : 'Neikvætt hlaðin rafeind á ferð milli jákvæðra jóna.');
 get('caption').textContent = fieldMode
   ? 'Bláar doppur sýna rafeindir í endurteknu svæði. Blá lína sýnir meðalspá Drude-líkansins fyrir straumþéttleika.'
-  : 'Blái ferillinn fylgir einni rafeind. Appelsínugul merki sýna árekstra, þegar ný stefna er valin af handahófi.';
+  : 'Blátt mínusmerki táknar rafeind og appelsínugul plúsmerki sýna fastar jónir á árekstrarstöðum. Slóðin sýnir síðustu 5τ.';
 
 let seed = 367;
 function random() {
@@ -70,7 +71,8 @@ function flight(x, y, speed) {
   return segments;
 }
 const tracked = flight(0, 0, 1);
-const electrons = Array.from({length: 55}, () => flight(random(), random(), .19));
+const ions = tracked.filter(segment => segment.stop <= end);
+const electrons = fieldMode ? Array.from({length: 55}, () => flight(random(), random(), .19)) : [];
 const wrap = x => ((x % 1) + 1) % 1;
 function particle(segments, t, acceleration = 0) {
   let drift = 0;
@@ -124,15 +126,28 @@ function draw() {
   }
 
   if (!fieldMode) {
-    const route = [[0,0], ...tracked.map(seg => particle(tracked, Math.min(seg.stop,end)))];
-    const span = Math.max(1, ...route.flat().map(Math.abs));
-    const factor = Math.min(w,h) * .43 / span;
-    const xy = ([x,y]) => [w/2 + x*factor,h/2 - y*factor];
-    const past = route.slice(0, impacts + 1);
-    path(route.map(xy), grid);
-    path([...past, particle(tracked,t)].map(xy), blue);
-    past.slice(1).forEach(p => dot(...xy(p),3,orange));
-    dot(...xy(particle(tracked,t)),5,blue);
+    const locations = [[0,0], ...ions.map(seg => particle(tracked, seg.stop)),
+      particle(tracked, end)];
+    const xs = locations.map(([x]) => x), ys = locations.map(([,y]) => y);
+    const minX = Math.min(...xs), maxX = Math.max(...xs);
+    const minY = Math.min(...ys), maxY = Math.max(...ys);
+    const factor = Math.min((w-40)/Math.max(1,maxX-minX), (h-52)/Math.max(1,maxY-minY));
+    const xy = ([x,y]) => [w/2 + (x-(minX+maxX)/2)*factor, h/2 + 9 - (y-(minY+maxY)/2)*factor];
+    const trailStart = Math.max(0, t - 5);
+    const pathSince = [particle(tracked, trailStart),
+      ...ions.filter(seg => seg.stop > trailStart && seg.stop <= t)
+        .map(seg => particle(tracked, seg.stop)), particle(tracked,t)];
+    path(pathSince.map(xy), blue);
+    for (const seg of ions) {
+      const [x,y] = xy(particle(tracked, seg.stop));
+      if (t >= seg.stop && t < seg.stop + .35) dot(x,y,12,'#fbd7ac');
+      dot(x,y,7,'#fae8d3');
+      path([[x-3,y],[x+3,y]], orange);
+      path([[x,y-3],[x,y+3]], orange);
+    }
+    const [electronX,electronY] = xy(particle(tracked,t));
+    dot(electronX,electronY,8,blue);
+    path([[electronX-4,electronY],[electronX+4,electronY]], '#fff');
     label('E = 0', 12, 20);
     return;
   }
@@ -171,7 +186,7 @@ function pause() {
   get('play').textContent = 'Spila';
 }
 function tick(now) {
-  if (previous !== null) t = Math.min(end, t + (now - previous)/1000);
+  if (previous !== null) t = Math.min(end, t + (now - previous) * (fieldMode ? 1 : 2.5)/1000);
   previous = now;
   time.value = t;
   draw();
