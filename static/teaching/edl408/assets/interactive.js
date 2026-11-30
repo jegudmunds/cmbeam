@@ -154,7 +154,7 @@ for _number in _plt.get_fignums():
     with _warnings.catch_warnings():
         _warnings.filterwarnings(
             "ignore",
-            message=r"^The [xy] parameter as float was deprecated in Matplotlib 3\\.10 and will be removed in 3\\.12\\. Use int\\([xy]\\) instead\\.$",
+            message=r"^The (?:[xy]|width|height) parameter as float was deprecated in Matplotlib 3\\.10 and will be removed in 3\\.12\\. Use int\\((?:[xy]|width|height)\\) instead\\.$",
             category=_MatplotlibDeprecationWarning,
         )
         _figure.savefig(_buffer, format="png", bbox_inches="tight", dpi=120)
@@ -212,6 +212,12 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import matplotlib.cm as cm
 import warnings as _warnings
+from matplotlib import MatplotlibDeprecationWarning as _MatplotlibDeprecationWarning
+_warnings.filterwarnings(
+    "ignore",
+    message=r"^The (?:width|height) parameter as float was deprecated in Matplotlib 3\\.10 and will be removed in 3\\.12\\. Use int\\((?:width|height)\\) instead\\.$",
+    category=_MatplotlibDeprecationWarning,
+)
 # Figures are captured and displayed below each cell by the browser runner.
 _warnings.filterwarnings(
     "ignore",
