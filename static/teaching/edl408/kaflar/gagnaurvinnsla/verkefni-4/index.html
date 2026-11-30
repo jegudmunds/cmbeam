@@ -118,7 +118,15 @@
 </div>
 </div>
 </div>
-</div>
+<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="c1"># Báðar rásir sveiflast reglulega og hækka hægt. Rás A hefur</span>
+<span class="c1"># stakan háan topp en það vantar mælingar í rás B um tíma.</span>
+<span class="c1"># Lárétti ásinn sýnir tíma í sekúndum. Lóðrétti ásinn gæti</span>
+<span class="c1"># sýnt spennu eða aðra mælistærð. Einingin er enn óþekkt.</span>
+<span class="c1"># Toppurinn gæti stafað af raunverulegum skammvinnum atburði</span>
+<span class="c1"># eða truflun í mælitækinu. Við þurfum að þekkja mælitækið,</span>
+<span class="c1"># eininguna og aðstæður við mælinguna til að greina þar á milli.</span>
+</pre></div>
+</div></details></div>
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=m4"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="2-spai-fyrir-um-numpy-714-min">2. Spáið fyrir um NumPy (7–14 mín.)<a class="anchor-link" href="#2.-Sp%C3%A1i%C3%B0-fyrir-um-NumPy-(7%E2%80%9314-m%C3%ADn.)">¶</a></h2><p>Ekki keyra kóðann strax. Skráið fyrir hvert atriði bæði lögun og merkingu niðurstöðunnar. Berið saman svör innan parsins og greiðið síðan atkvæði með hinum í stofunni.</p>
@@ -142,7 +150,18 @@
 </div>
 </div>
 </div>
-</div>
+<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">y</span><span class="o">.</span><span class="n">ndim</span><span class="p">,</span> <span class="n">y</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>  <span class="c1"># (2, 1200), 2, 2400</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:</span><span class="mi">10</span><span class="p">])</span>                <span class="c1"># Tíu sýni úr rás A, frá 0 til 0,45 s.</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">y</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">200</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>         <span class="c1"># (2, 200), báðar rásir á bilinu 0 &lt;= t &lt; 10.</span>
+
+<span class="n">mean_at_each_time</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmean</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>  <span class="c1"># Yfir rásir, eitt gildi á tíma.</span>
+<span class="n">mean_per_channel</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmean</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>   <span class="c1"># Yfir tíma, eitt gildi á rás.</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">mean_at_each_time</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">mean_per_channel</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>  <span class="c1"># (1200,), (2,)</span>
+
+<span class="n">shifted</span> <span class="o">=</span> <span class="n">y</span> <span class="o">+</span> <span class="mf">0.1</span>  <span class="c1"># 0,1 bætist við hvert gildi. NaN helst NaN og y breytist ekki.</span>
+<span class="c1"># np.nanmean sleppir NaN. Venjulegt meðaltal verður NaN ef NaN er í sneiðinni.</span>
+</pre></div>
+</div></details></div>
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=m6"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="3-visbending-spennumling-ur-tilraun-1426-min">3. Vísbending: Spennumæling úr tilraun (14–26 mín.)<a class="anchor-link" href="#3.-V%C3%ADsbending:-Spennum%C3%A6ling-%C3%BAr-tilraun-(14%E2%80%9326-m%C3%ADn.)">¶</a></h2><p>Nú fáið þið samhengi: Báðar rásir mæla <strong>spennu í voltum</strong>, með <strong>20 mælingum á sekúndu</strong>, á sama tímabili. Gildið <code>NaN</code> táknar mælingu sem vantar. Enginn hefur enn staðfest hvort toppurinn sé bilun eða raunverulegur atburður.</p>
@@ -167,7 +186,35 @@
 </div>
 </div>
 </div>
-</div>
+<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Rás A"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">y</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Rás B"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"Tími [s]"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Spenna [V]"</span><span class="p">,</span> <span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="mi">28</span><span class="p">,</span> <span class="mi">34</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+
+<span class="n">first_ten</span> <span class="o">=</span> <span class="p">(</span><span class="n">t</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">t</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">)</span>
+<span class="n">early</span> <span class="o">=</span> <span class="n">y</span><span class="p">[:,</span> <span class="n">first_ten</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">first_ten</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2"> tímapunktar, lögun </span><span class="si">{</span><span class="n">early</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># Lýsistærðir fyrir allt mælitímabilið.</span>
+<span class="n">means</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmean</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">medians</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmedian</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">stds</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nanstd</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">missing</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">missing_percent</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">missing</span> <span class="o">/</span> <span class="n">y</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Rás   Meðaltal [V]   Miðgildi [V]   Staðalfrávik [V]   Vantar"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">channel</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">((</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">)):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">channel</span><span class="si">:</span><span class="s2">&gt;3</span><span class="si">}</span><span class="s2">   </span><span class="si">{</span><span class="n">means</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">12.3f</span><span class="si">}</span><span class="s2">   </span><span class="si">{</span><span class="n">medians</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">12.3f</span><span class="si">}</span><span class="s2">   "</span>
+          <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">stds</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">17.3f</span><span class="si">}</span><span class="s2">   </span><span class="si">{</span><span class="n">missing</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">missing_percent</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">%)"</span><span class="p">)</span>
+
+<span class="n">peak_index</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nanargmax</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Toppur í rás A við t = </span><span class="si">{</span><span class="n">t</span><span class="p">[</span><span class="n">peak_index</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s (vísir </span><span class="si">{</span><span class="n">peak_index</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+<span class="c1"># Tíminn er t[peak_index], hér jafngilt peak_index / fs.</span>
+<span class="c1"># Staðalfrávikið nær líka yfir reglulegar sveiflur, leitni og toppinn.</span>
+<span class="c1"># Til að meta hávaðann þyrfti að aðgreina þessi áhrif.</span>
+</pre></div>
+</div></details></div>
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=m8"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="4-finni-rjar-villur-2636-min">4. Finnið þrjár villur (26–36 mín.)<a class="anchor-link" href="#4.-Finni%C3%B0-%C3%BErj%C3%A1r-villur-(26%E2%80%9336-m%C3%ADn.)">¶</a></h2><p>Skiptið um hlutverk. Eftirfarandi kóði á að <strong>velja fyrstu tíu sekúndurnar og skila meðalspennu hvorrar rásar</strong>, þrátt fyrir mælingar sem vantar. Hann keyrir án villuboða en reiknar ekki það sem óskað er eftir.</p>
@@ -197,7 +244,18 @@
 </div>
 </div>
 </div>
-</div>
+<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="c1"># 1. :10 velur tíu sýni, en tíu sekúndur innihalda 200 sýni.</span>
+<span class="c1"># 2. axis=0 tekur meðaltal yfir rásir. axis=1 tekur meðaltal yfir tíma.</span>
+<span class="c1"># 3. np.mean skilar NaN ef mælingu vantar. np.nanmean sleppir þeim.</span>
+<span class="n">first_ten_seconds</span> <span class="o">=</span> <span class="n">y</span><span class="p">[:,</span> <span class="p">(</span><span class="n">t</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">t</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">)]</span>
+<span class="n">mean_per_channel</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmean</span><span class="p">(</span><span class="n">first_ten_seconds</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Meðalspenna fyrstu tíu sekúndurnar [V]:"</span><span class="p">,</span> <span class="n">mean_per_channel</span><span class="p">)</span>
+
+<span class="c1"># Prófum á öllu tímabilinu, þar sem NaN kemur fyrir í rás B.</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Með np.mean:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Með np.nanmean:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmean</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div></details></div>
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=m11"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="5-a-a-fjarlgja-toppinn-3643-min">5. Á að fjarlægja toppinn? (36–43 mín.)<a class="anchor-link" href="#5.-%C3%81-a%C3%B0-fjarl%C3%A6gja-toppinn?-(36%E2%80%9343-m%C3%ADn.)">¶</a></h2><ol>
@@ -219,7 +277,25 @@
 </div>
 </div>
 </div>
-</div>
+<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="n">clean</span> <span class="o">=</span> <span class="n">y</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">above_threshold</span> <span class="o">=</span> <span class="n">clean</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">4</span>
+<span class="n">clean</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">above_threshold</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Fjöldi merktra mælinga: </span><span class="si">{</span><span class="n">above_threshold</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">voltage</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"Fyrir"</span><span class="p">,</span> <span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="p">(</span><span class="s2">"Eftir"</span><span class="p">,</span> <span class="n">clean</span><span class="p">[</span><span class="mi">0</span><span class="p">])):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">: meðaltal </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">nanmean</span><span class="p">(</span><span class="n">voltage</span><span class="p">)</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> V, "</span>
+          <span class="sa">f</span><span class="s2">"staðalfrávik </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">nanstd</span><span class="p">(</span><span class="n">voltage</span><span class="p">)</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> V"</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Upprunaleg rás A"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">clean</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"--"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Rás A eftir hreinsun"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"Tími [s]"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Spenna [V]"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="c1"># Eitt gildi sker sig úr í rás A og samsvarandi toppur sést ekki í rás B.</span>
+<span class="c1"># Staðbundinn raunverulegur atburður gæti þó líka komið fram í einni rás.</span>
+<span class="c1"># Athugum atburðaskrá, kvörðun mælitækisins eða óháða mælingu.</span>
+</pre></div>
+</div></details></div>
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=m13"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="6-elisfrileg-lokaspurning-4348-min">6. Eðlisfræðileg lokaspurning (43–48 mín.)<a class="anchor-link" href="#6.-E%C3%B0lisfr%C3%A6%C3%B0ileg-lokaspurning-(43%E2%80%9348-m%C3%ADn.)">¶</a></h2><p>Spennan mælist yfir viðnámi <code>R = 50.0</code> ohm og augnabliksaflið er $P(t)=V(t)^2/R$.</p>
@@ -242,7 +318,22 @@
 </div>
 </div>
 </div>
-</div>
+<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="n">R</span> <span class="o">=</span> <span class="mf">50.0</span>
+<span class="c1"># Seinni umferð lykkjunnar notar hreinsaða afritið úr skrefi 5.</span>
+<span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">voltage</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"Upprunaleg"</span><span class="p">,</span> <span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="p">(</span><span class="s2">"Hreinsuð"</span><span class="p">,</span> <span class="n">clean</span><span class="p">[</span><span class="mi">0</span><span class="p">])):</span>
+    <span class="n">valid</span> <span class="o">=</span> <span class="n">voltage</span><span class="p">[</span><span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">voltage</span><span class="p">)]</span>
+    <span class="n">mean_power</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">valid</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="n">R</span><span class="p">)</span>
+    <span class="n">power_from_mean</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">valid</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="n">R</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> rás A: meðalafl </span><span class="si">{</span><span class="n">mean_power</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> W, "</span>
+          <span class="sa">f</span><span class="s2">"afl úr meðalspennu </span><span class="si">{</span><span class="n">power_from_mean</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> W"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Mismunur: </span><span class="si">{</span><span class="n">mean_power</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">power_from_mean</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> W, "</span>
+          <span class="sa">f</span><span class="s2">"dreifni / R: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">valid</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">R</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> W"</span><span class="p">)</span>
+
+<span class="c1"># Meðalaflið er meðaltal V**2 / R og mælist í vöttum.</span>
+<span class="c1"># Mismunurinn er (meðaltal V**2 - (meðaltal V)**2) / R.</span>
+<span class="c1"># Hann er jákvæður þegar spennan sveiflast. Há gildi vega þungt vegna V**2.</span>
+</pre></div>
+</div></details></div>
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=m15"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="7-utgongumii-og-sameiginleg-niurstaa-4850-min">7. Útgöngumiði og sameiginleg niðurstaða (48–50 mín.)<a class="anchor-link" href="#7.-%C3%9Atg%C3%B6ngumi%C3%B0i-og-sameiginleg-ni%C3%B0ursta%C3%B0a-(48%E2%80%9350-m%C3%ADn.)">¶</a></h2><p>Hver nemandi svarar sjálfstætt:</p>
@@ -265,7 +356,13 @@
 </div>
 </div>
 </div>
-</div>
+<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="c1"># 1. axis=1 vísar í tímavíddina. Meðaltal eftir þeim ás gefur</span>
+<span class="c1">#    eina tölu fyrir hvora rás.</span>
+<span class="c1"># 2. Í rás B vantar 20 af 1200 mælingum, eða um 1,67%.</span>
+<span class="c1"># 3. Gögnin ein segja ekki hvort toppurinn í rás A hafi stafað</span>
+<span class="c1">#    af raunverulegum atburði eða truflun í mælingunni.</span>
+</pre></div>
+</div></details></div>
 </div><nav class="pager"><a class="prev" href="/teaching/edl408/kaflar/gagnaurvinnsla/verkefni-3/"><span>← Fyrri síða</span><strong>Verkefni 3</strong></a><a class="next" href="/teaching/edl408/kaflar/gagnaurvinnsla/verkefni-5/"><span>Næsta síða →</span><strong>Verkefni 5</strong></a></nav></article></main>
     <aside class="page-toc" aria-label="Efnisyfirlit síðunnar"><p>Á þessari síðu</p><nav aria-label="Kaflar og undirkaflar"><a class="toc-level-1" href="#verkefni-4-dularfull-mling">Verkefni 4: Dularfull mæling</a><a class="toc-level-2" href="#markmi-og-skipulag">Markmið og skipulag</a><a class="toc-level-2" href="#1-fyrsta-syn-hva-gti-etta-veri-07-min">1. Fyrsta sýn: Hvað gæti þetta verið? (0–7 mín.)</a><a class="toc-level-2" href="#2-spai-fyrir-um-numpy-714-min">2. Spáið fyrir um NumPy (7–14 mín.)</a><a class="toc-level-2" href="#3-visbending-spennumling-ur-tilraun-1426-min">3. Vísbending: Spennumæling úr tilraun (14–26 mín.)</a><a class="toc-level-2" href="#4-finni-rjar-villur-2636-min">4. Finnið þrjár villur (26–36 mín.)</a><a class="toc-level-2" href="#5-a-a-fjarlgja-toppinn-3643-min">5. Á að fjarlægja toppinn? (36–43 mín.)</a><a class="toc-level-2" href="#6-elisfrileg-lokaspurning-4348-min">6. Eðlisfræðileg lokaspurning (43–48 mín.)</a><a class="toc-level-2" href="#7-utgongumii-og-sameiginleg-niurstaa-4850-min">7. Útgöngumiði og sameiginleg niðurstaða (48–50 mín.)</a><a class="toc-level-3" href="#til-kennara-framkvmd">Til kennara: framkvæmd</a></nav></aside>
   </div>
