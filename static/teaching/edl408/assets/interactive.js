@@ -144,12 +144,21 @@ async function captureFigures() {
 import base64 as _base64
 import io as _io
 import json as _json
+import warnings as _warnings
+from matplotlib import MatplotlibDeprecationWarning as _MatplotlibDeprecationWarning
 import matplotlib.pyplot as _plt
 _images = []
 for _number in _plt.get_fignums():
     _figure = _plt.figure(_number)
     _buffer = _io.BytesIO()
-    _figure.savefig(_buffer, format="png", bbox_inches="tight", dpi=120)
+    # Matplotlib 3.10.8 can warn on valid pixel coordinates in Agg (issue #31495).
+    with _warnings.catch_warnings():
+        _warnings.filterwarnings(
+            "ignore",
+            message=r"^The [xy] parameter as float was deprecated in Matplotlib 3\\.10 and will be removed in 3\\.12\\. Use int\\([xy]\\) instead\\.$",
+            category=_MatplotlibDeprecationWarning,
+        )
+        _figure.savefig(_buffer, format="png", bbox_inches="tight", dpi=120)
     _images.append(_base64.b64encode(_buffer.getvalue()).decode("ascii"))
     _plt.close(_figure)
 _json.dumps(_images)
