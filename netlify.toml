@@ -7,6 +7,11 @@
   HUGO_ENABLEGITINFO = "true"
 
 [[redirects]]
+  from = "/teaching/edl408/prof/*"
+  to = "https://edl408-quizzes.netlify.app/teaching/edl408/prof/:splat"
+  status = 200
+
+[[redirects]]
   from = "/legacy/*"
   to = "/:splat"
   status = 200
