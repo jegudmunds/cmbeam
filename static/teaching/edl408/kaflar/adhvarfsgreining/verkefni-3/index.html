@@ -165,7 +165,18 @@ $$</p>
 </div>
 </div>
 </div>
-</div>
+<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="c1"># Vigurinn x táknar óþekktu stærðirnar sem við viljum finna með aðhvarfsgreiningu</span>
+<span class="c1"># h er hallatala bestu línu og k er skurðpunktur við y</span>
+
+<span class="c1"># x = [h, k]</span>
+
+<span class="c1"># Fylkið A táknar mælingarnar okkar</span>
+<span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">acceleration</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">acceleration</span><span class="p">)])</span>
+
+<span class="c1"># Vigurinn b eru táknar háðu breyturnar eða úttaksgildi (e. output variables)</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">force</span>
+</pre></div>
+</div></details></div>
 <div class="cell border-box-sizing text_cell rendered"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="skref-2">Skref 2<a class="anchor-link" href="#Skref-2">¶</a></h2><p>Notið <code>numpy.linalg.inv</code> eða <code>numpy.linalg.solve</code> til að finna hallatölu bestu línu og skurðpunkt við y-ás.</p>
@@ -181,7 +192,40 @@ $$</p>
 </div>
 </div>
 </div>
-</div>
+<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="c1"># Viljum leysa (A^T A) x = A^T b</span>
+<span class="n">AtA</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">A</span>
+<span class="n">Atb</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">b</span>
+
+<span class="c1"># [hallatala, skurðpunktur]</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">AtA</span><span class="p">,</span> <span class="n">Atb</span><span class="p">)</span>
+
+<span class="c1"># Sækjum hallatölu og skurðpunkt úr x</span>
+<span class="n">slope</span><span class="p">,</span> <span class="n">intercept</span> <span class="o">=</span> <span class="n">x</span>
+
+<span class="c1"># Líkan</span>
+<span class="n">force_pred</span> <span class="o">=</span> <span class="n">A</span> <span class="o">@</span> <span class="n">x</span>
+
+<span class="c1"># R^2</span>
+<span class="n">ss_res</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">((</span><span class="n">b</span> <span class="o">-</span> <span class="n">force_pred</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">ss_tot</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">((</span><span class="n">b</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">b</span><span class="p">))</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">r2</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">ss_res</span> <span class="o">/</span> <span class="n">ss_tot</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Áætlaður massi (hallatala): </span><span class="si">{</span><span class="n">slope</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> kg"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Skurðpunktur: </span><span class="si">{</span><span class="n">intercept</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> N (ætti að vera ~0)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"R²: </span><span class="si">{</span><span class="n">r2</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># Teiknum mátunina.</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">acceleration</span><span class="p">,</span> <span class="n">force</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Gögn"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">acceleration</span><span class="p">,</span> <span class="n">force_pred</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'tab:orange'</span><span class="p">,</span>
+         <span class="n">label</span><span class="o">=</span><span class="sa">rf</span><span class="s2">"Mátun: $F = </span><span class="si">{</span><span class="n">slope</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">a + </span><span class="si">{</span><span class="n">intercept</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">$"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'Hröðun [m/s²]'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'Kraftur [N]'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Línuleg mátun og 2. lögmál Newtons"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div></details></div>
 </div><nav class="pager"><a class="prev" href="/teaching/edl408/kaflar/adhvarfsgreining/verkefni-2/"><span>← Fyrri síða</span><strong>Verkefni 2</strong></a><a class="next" href="/teaching/edl408/kaflar/adhvarfsgreining/verkefni-4/"><span>Næsta síða →</span><strong>Verkefni 4</strong></a></nav></article></main>
     <aside class="page-toc" aria-label="Efnisyfirlit síðunnar"><p>Á þessari síðu</p><nav aria-label="Kaflar og undirkaflar"><a class="toc-level-1" href="#verkefni-3">Verkefni 3</a><a class="toc-level-2" href="#upprunalega-utgafa-ur-jupyter-vinnubok-um-ahvarfsgreiningu">Upprunalega útgáfa úr Jupyter vinnubók um Aðhvarfsgreiningu</a><a class="toc-level-2" href="#linuleg-algebra">Línuleg algebra</a><a class="toc-level-2" href="#skref-1">Skref 1</a><a class="toc-level-2" href="#skref-2">Skref 2</a></nav></aside>
   </div>
