@@ -13,6 +13,7 @@
   input[type=range] { width: 6rem; margin: 0; }
   output { display: block; min-height: 1.5em; margin-block: .25rem; font-variant-numeric: tabular-nums; }
   canvas { display: block; width: 100%; height: 185px; }
+  #system { height: 145px; }
   .legend { font-size: .86rem; }
   .swatch { display: inline-block; width: 1rem; border-top: 3px solid; margin-inline-end: .3rem; vertical-align: middle; }
 </style>
@@ -22,9 +23,11 @@
     <button type="button" id="reset">Endurræsa</button>
     <label>Tími <input id="time" type="range" min="0" max="10" step="0.01" value="0"></label>
     <label id="damping-label">B <input id="damping" type="range" min="0.5" max="4" step="0.1" value="1"></label>
+    <label id="resistance-label">R (Ω) <input id="resistance" type="range" min="0.5" max="3" step="0.1" value="1"></label>
     <label id="input-label">Innspenna <select id="input"><option value="step">Þrep</option><option value="pulse">Púls (3 s)</option></select></label>
   </div>
   <output id="state"></output>
+  <canvas id="system" role="img"></canvas>
   <canvas id="plot" role="img"></canvas>
   <div class="legend" id="legend"></div>
 </div>
@@ -36,6 +39,8 @@ const reset = document.querySelector('#reset');
 const time = document.querySelector('#time');
 const damping = document.querySelector('#damping');
 const input = document.querySelector('#input');
+const resistance = document.querySelector('#resistance');
+const system = document.querySelector('#system');
 const state = document.querySelector('#state');
 const canvas = document.querySelector('#plot');
 const ctx = canvas.getContext('2d');
@@ -43,6 +48,13 @@ const duration = Number(time.max);
 const pulseEnd = 3;
 document.querySelector('#damping-label').style.display = example === 5 ? 'none' : '';
 document.querySelector('#input-label').style.display = example === 5 ? '' : 'none';
+
+document.querySelector('#resistance-label').style.display = example === 5 ? '' : 'none';
+system.setAttribute('aria-label', {
+  3: 'Massi á fleti. Örvar sýna kraft, seigjuviðnám og hraða.',
+  4: 'Massi tengdur gormi og dempara við fastan vegg.',
+  5: 'RC-rafrás. Ör sýnir straumstefnu og merkingar sýna spennur og hleðslu.',
+}[example]);
 
 const labels = {
   3: ['Hraði v (m/s)', 'Lokahraði (m/s)'],
@@ -57,7 +69,8 @@ function response(t, B) {
   if (example === 5) {
     const pastEnd = input.value === 'pulse' && t >= pulseEnd;
     const vin = pastEnd ? 0 : 1;
-    const vr = Math.exp(-t) - (pastEnd ? Math.exp(-(t - pulseEnd)) : 0);
+    const tau = Number(resistance.value);
+    const vr = Math.exp(-t / tau) - (pastEnd ? Math.exp(-(t - pulseEnd) / tau) : 0);
     return [vin, vr, vin - vr];
   }
   const a = B / 2;
@@ -70,6 +83,119 @@ function response(t, B) {
   return [1 - decay * (cosine + a * sineOverW), decay * sineOverW];
 }
 
+function drawSystem(B, values, ink, colors, dark) {
+  const width = system.clientWidth;
+  const height = system.clientHeight;
+  const ratio = devicePixelRatio || 1;
+  system.width = width * ratio;
+  system.height = height * ratio;
+  const g = system.getContext('2d');
+  const scale = Math.min(width / 400, height / 140);
+  g.setTransform(ratio * scale, 0, 0, ratio * scale,
+    ratio * (width - 400 * scale) / 2, ratio * (height - 140 * scale) / 2);
+  g.strokeStyle = ink;
+  g.lineWidth = 2;
+  g.lineJoin = 'round';
+  g.lineCap = 'round';
+  g.font = '14px system-ui';
+  g.textAlign = 'center';
+
+  function path(points, color = ink) {
+    g.strokeStyle = color;
+    g.beginPath();
+    points.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y));
+    g.stroke();
+  }
+  function label(text, x, y, color = ink) {
+    g.fillStyle = color;
+    g.fillText(text, x, y);
+  }
+  function arrow(x, y, length, color) {
+    if (Math.abs(length) < 3) return;
+    const head = 6 * Math.sign(length);
+    path([[x,y],[x+length,y],[x+length-head,y-4],[x+length,y],[x+length-head,y+4]], color);
+  }
+  if (example === 5) {
+    const [vin, vr, vc] = values;
+    const current = vr / Number(resistance.value); // C = 1 F, so charge in C equals vc.
+    const resistor = [[306,52],[306,61],[298,66],[314,72],[298,78],[314,84],[306,90],[306,103]];
+    const wire = [[98,69],[98,30],[189,30]];
+    const returnWire = [[207,30],[306,30], ...resistor, [98,103],[98,85]];
+    path(wire, colors[0]);
+    path(returnWire);
+    path(resistor, colors[1]);
+    const plate = (x, y0, y1) => path([[x,y0],[x,y1]], colors[2]);
+    plate(189, 17, 43);
+    plate(207, 17, 43);
+    g.globalAlpha = Math.max(0.12, vc);
+    plate(183, 19, 41);
+    plate(213, 19, 41);
+    g.globalAlpha = 1;
+    g.beginPath();
+    g.arc(98,77,11,0,2*Math.PI);
+    g.strokeStyle = colors[0];
+    g.stroke();
+    label('+',98,74,colors[0]);
+    label('−',98,87,colors[0]);
+    label('C',198,14,colors[2]);
+    label('R',329,82,colors[1]);
+    label('Inn ' + number.format(vin) + ' V', 48, 43, colors[0]);
+    label('Út ' + number.format(vr) + ' V', 350, 46, colors[1]);
+    label('Hleðsla ' + number.format(vc) + ' C', 199, 60, colors[2]);
+    label('i = ' + number.format(current) + ' A',199,98,colors[1]);
+    arrow(current >= 0 ? 177 : 221, 76, 44 * current, colors[1]);
+    // The dashed phase follows the transported charge, so it reverses on discharge.
+    g.globalAlpha = Math.min(1, 2 * Math.abs(current));
+    g.setLineDash([1, 10]);
+    g.lineDashOffset = -95 * vc;
+    path(wire, colors[1]);
+    g.lineDashOffset -= 130;
+    path(returnWire, colors[1]);
+    return;
+  }
+
+  const displacement = example === 3 ? (position - values[0]) / B : values[0];
+  const velocity = values[example === 3 ? 0 : 1];
+  const block = 92 + displacement * (example === 3 ? 13 : 48);
+  const edge = block + 62;
+  g.fillStyle = dark ? '#263d56' : '#e3effa';
+  const surface = example === 3 ? 108 : 111;
+  g.fillRect(block, 55, 62, surface - 55);
+  g.strokeRect(block, 55, 62, surface - 55);
+  label('m', block + 31, 85);
+  arrow(block - 46, 78, 44, colors[1]);
+  label('F(t)', block - 30, 67, colors[1]);
+  arrow(block + 5, 41, 37 * velocity, colors[0]);
+  label('v(t)', block + 31, 29, colors[0]);
+  if (example === 3) {
+    path([[18,108],[382,108]]);
+    for (let x = 24; x < 382; x += 12) path([[x,109],[x-7,116]]);
+    const drag = B * velocity;
+    arrow(block + 61, 97, -40 * drag, colors[1]);
+    label('x = ' + number.format(displacement) + ' m', 200, 135);
+    return;
+  }
+
+  const wall = 355;
+  path([[wall,33],[wall,112]]);
+  for (let y = 40; y <= 110; y += 10) path([[wall,y],[wall+8,y-7]]);
+  const spring = [[edge,67],[edge+9,67]];
+  for (let i = 1; i <= 14; i++) {
+    spring.push([edge+9+i*(wall-edge-19)/15, 67+(i%2 ? -8 : 8)]);
+  }
+  spring.push([wall-8,67],[wall,67]);
+  path(spring);
+  label('K', (edge+wall)/2, 54);
+  const cylinder = 295;
+  const piston = 311 + 0.24 * (edge - 154);
+  path([[edge,96],[piston,96]]);
+  path([[piston,90],[piston,102]]);
+  path([[cylinder,87],[338,87],[338,105],[cylinder,105]]);
+  path([[338,96],[wall,96]]);
+  label('B', 312, 124);
+  label('x = ' + number.format(displacement) + ' m', 103, 135);
+}
+
 let position = 0;
 let frame = null;
 let lastTime;
@@ -77,7 +203,8 @@ function draw() {
   const B = Number(damping.value);
   const a = B / 2;
   const f = value => number.format(value);
-  let parameters = 'RC = 1 s · póll −1 · núll í 0 (viðnám)';
+  const R = Number(resistance.value);
+  let parameters = 'C = 1 F · RC = ' + f(R) + ' s · póll −' + f(1 / R) + ' · núll í 0 (viðnám)';
   if (example === 3) parameters = 'm = 1 kg · B = ' + f(B) + ' kg/s · póll −' + f(B) + ' · τ = ' + f(1 / B) + ' s';
   if (example === 4) {
     const q = Math.sqrt(Math.abs(a * a - 1));
@@ -90,6 +217,8 @@ function draw() {
   const dark = matchMedia('(prefers-color-scheme: dark)').matches;
   const ink = dark ? '#e2e8f0' : '#233348';
   const colors = dark ? ['#65b7ff', '#ffad72', '#5edbb2'] : ['#17629b', '#a44800', '#087650'];
+  const values = response(position, B);
+  drawSystem(B, values, ink, colors, dark);
   const legend = document.querySelector('#legend');
   for (const [i, label] of labels.entries()) {
     if (!legend.children[i]) {
@@ -169,7 +298,7 @@ function draw() {
   ctx.lineWidth = 1;
   ctx.strokeStyle = ink;
   line(x(position), top, x(position), bottom);
-  response(position, B).forEach((v, i) => {
+  values.forEach((v, i) => {
     ctx.fillStyle = colors[i];
     ctx.beginPath();
     ctx.arc(x(position), y(v), 4, 0, 2 * Math.PI);
@@ -208,6 +337,7 @@ time.oninput = () => {
   draw();
 };
 damping.oninput = draw;
+resistance.oninput = draw;
 input.onchange = draw;
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
 new ResizeObserver(draw).observe(canvas);
