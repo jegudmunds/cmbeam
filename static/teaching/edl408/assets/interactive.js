@@ -212,6 +212,13 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import matplotlib.cm as cm
+import warnings as _warnings
+# Figures are captured and displayed below each cell by the browser runner.
+_warnings.filterwarnings(
+    "ignore",
+    message=r"^FigureCanvasAgg is non-interactive, and thus cannot be shown$",
+    category=UserWarning,
+)
     `);
     makeCellsEditable();
     enableButton.hidden = true;
