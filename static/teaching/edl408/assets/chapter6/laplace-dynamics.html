@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="is">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tímasvörun kerfis</title>
+<style>
+  :root { color-scheme: light dark; font: 15px system-ui, sans-serif; }
+  body { margin: 0; }
+  .panel { border: 1px solid GrayText; border-radius: .65rem; padding: .5rem .65rem; }
+  .controls, .legend { display: flex; flex-wrap: wrap; gap: .35rem .85rem; align-items: center; }
+  label { display: inline-flex; gap: .35rem; align-items: center; }
+  button, select { font: inherit; }
+  input[type=range] { width: 6rem; margin: 0; }
+  output { display: block; min-height: 1.5em; margin-block: .25rem; font-variant-numeric: tabular-nums; }
+  canvas { display: block; width: 100%; height: 185px; }
+  .legend { font-size: .86rem; }
+  .swatch { display: inline-block; width: 1rem; border-top: 3px solid; margin-inline-end: .3rem; vertical-align: middle; }
+</style>
+<div class="panel">
+  <div class="controls">
+    <button type="button" id="play">Spila</button>
+    <button type="button" id="reset">Endurræsa</button>
+    <label>Tími <input id="time" type="range" min="0" max="10" step="0.01" value="0"></label>
+    <label id="damping-label">B <input id="damping" type="range" min="0.5" max="4" step="0.1" value="1"></label>
+    <label id="input-label">Innspenna <select id="input"><option value="step">Þrep</option><option value="pulse">Púls (3 s)</option></select></label>
+  </div>
+  <output id="state"></output>
+  <canvas id="plot" role="img"></canvas>
+  <div class="legend" id="legend"></div>
+</div>
+<script>
+'use strict';
+const example = Number(new URLSearchParams(location.search).get('example')) || 3;
+const play = document.querySelector('#play');
+const reset = document.querySelector('#reset');
+const time = document.querySelector('#time');
+const damping = document.querySelector('#damping');
+const input = document.querySelector('#input');
+const state = document.querySelector('#state');
+const canvas = document.querySelector('#plot');
+const ctx = canvas.getContext('2d');
+const duration = Number(time.max);
+const pulseEnd = 3;
+document.querySelector('#damping-label').style.display = example === 5 ? 'none' : '';
+document.querySelector('#input-label').style.display = example === 5 ? '' : 'none';
+
+const labels = {
+  3: ['Hraði v (m/s)', 'Lokahraði (m/s)'],
+  4: ['Færsla x (m)', 'Hraði v (m/s)'],
+  5: ['Innspenna (V)', 'Yfir viðnámi (V)', 'Yfir þétti (V)'],
+}[example];
+canvas.setAttribute('aria-label', 'Tímarit. ' + labels.join(', '));
+const number = new Intl.NumberFormat('is-IS', {maximumFractionDigits: 2});
+
+function response(t, B) {
+  if (example === 3) return [-Math.expm1(-B * t) / B, 1 / B];
+  if (example === 5) {
+    const pastEnd = input.value === 'pulse' && t >= pulseEnd;
+    const vin = pastEnd ? 0 : 1;
+    const vr = Math.exp(-t) - (pastEnd ? Math.exp(-(t - pulseEnd)) : 0);
+    return [vin, vr, vin - vr];
+  }
+  const a = B / 2;
+  const decay = Math.exp(-a * t);
+  const d = 1 - a * a;
+  if (Math.abs(d) < 1e-12) return [1 - decay * (1 + t), t * decay];
+  const w = Math.sqrt(Math.abs(d));
+  const cosine = d > 0 ? Math.cos(w * t) : Math.cosh(w * t);
+  const sineOverW = (d > 0 ? Math.sin(w * t) : Math.sinh(w * t)) / w;
+  return [1 - decay * (cosine + a * sineOverW), decay * sineOverW];
+}
+
+let position = 0;
+let frame = null;
+let lastTime;
+function draw() {
+  const B = Number(damping.value);
+  const a = B / 2;
+  const f = value => number.format(value);
+  let parameters = 'RC = 1 s · póll −1 · núll í 0 (viðnám)';
+  if (example === 3) parameters = 'm = 1 kg · B = ' + f(B) + ' kg/s · póll −' + f(B) + ' · τ = ' + f(1 / B) + ' s';
+  if (example === 4) {
+    const q = Math.sqrt(Math.abs(a * a - 1));
+    const poles = a < 1 ? '−' + f(a) + ' ± ' + f(q) + 'i'
+      : a === 1 ? '−1 (tvöfaldur)' : f(-a + q) + ' og ' + f(-a - q);
+    parameters = 'm = 1 kg · K = 1 N/m · B = ' + f(B) + ' kg/s · pólar ' + poles;
+  }
+  state.textContent = 't = ' + f(position) + ' s · ' + parameters;
+
+  const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  const ink = dark ? '#e2e8f0' : '#233348';
+  const colors = dark ? ['#65b7ff', '#ffad72', '#5edbb2'] : ['#17629b', '#a44800', '#087650'];
+  const legend = document.querySelector('#legend');
+  for (const [i, label] of labels.entries()) {
+    if (!legend.children[i]) {
+      const item = document.createElement('span');
+      const swatch = document.createElement('i');
+      swatch.className = 'swatch';
+      item.append(swatch, label);
+      legend.append(item);
+    }
+    legend.children[i].firstElementChild.style.color = colors[i];
+    legend.children[i].firstElementChild.style.borderTopStyle = example === 3 && i === 1 ? 'dashed' : 'solid';
+  }
+
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+  if (width < 80) return;
+  const pixelRatio = devicePixelRatio || 1;
+  canvas.width = width * pixelRatio;
+  canvas.height = height * pixelRatio;
+  ctx.scale(pixelRatio, pixelRatio);
+  const low = example === 3 ? 0 : example === 4 ? -0.5 : -1;
+  const high = example === 3 ? 2 : example === 4 ? 2 : 1;
+  const left = 34, right = width - 12, top = 10, bottom = height - 30;
+  const x = t => left + t / duration * (right - left);
+  const y = v => bottom - (v - low) / (high - low) * (bottom - top);
+  function line(x0, y0, x1, y1) {
+    ctx.beginPath();
+    ctx.moveTo(x0, y0);
+    ctx.lineTo(x1, y1);
+    ctx.stroke();
+  }
+
+  ctx.font = '12px system-ui';
+  ctx.fillStyle = ink;
+  ctx.strokeStyle = dark ? '#43536a' : '#ccd5df';
+  ctx.textAlign = 'right';
+  for (let v = low; v <= high; v += 0.5) {
+    line(left, y(v), right, y(v));
+    ctx.fillText(f(v), left - 5, y(v) + 4);
+  }
+  ctx.textAlign = 'center';
+  for (let t = 0; t <= duration; t += 2) {
+    line(x(t), top, x(t), bottom);
+    ctx.fillText(t, x(t), bottom + 14);
+  }
+  ctx.fillText('t (s)', (left + right) / 2, height - 1);
+
+  if (example === 3) {
+    const tau = 1 / B;
+    ctx.strokeStyle = colors[0];
+    ctx.setLineDash([2, 4]);
+    line(x(tau), bottom, x(tau), y(response(tau, B)[0]));
+    ctx.setLineDash([]);
+    ctx.fillText('τ', x(tau) + 10, bottom - 5);
+  }
+  const samples = Array.from({length: 201}, (_, i) => i * duration / 200);
+  if (example === 5 && input.value === 'pulse') samples.push(pulseEnd - 1e-8, pulseEnd);
+  samples.sort((a, b) => a - b);
+  const trace = (i, points, opacity) => {
+    ctx.strokeStyle = colors[i];
+    ctx.globalAlpha = opacity;
+    ctx.lineWidth = 2;
+    ctx.setLineDash(example === 3 && i === 1 ? [6, 4] : []);
+    ctx.beginPath();
+    points.forEach((t, j) => {
+      const v = response(t, B)[i];
+      if (j === 0) ctx.moveTo(x(t), y(v));
+      else ctx.lineTo(x(t), y(v));
+    });
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.globalAlpha = 1;
+  };
+  labels.forEach((_, i) => trace(i, samples, 0.30));
+  const elapsed = samples.filter(t => t < position).concat(position);
+  labels.forEach((_, i) => trace(i, elapsed, 1));
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = ink;
+  line(x(position), top, x(position), bottom);
+  response(position, B).forEach((v, i) => {
+    ctx.fillStyle = colors[i];
+    ctx.beginPath();
+    ctx.arc(x(position), y(v), 4, 0, 2 * Math.PI);
+    ctx.fill();
+  });
+}
+
+function pause() {
+  if (frame !== null) cancelAnimationFrame(frame);
+  frame = null;
+  lastTime = undefined;
+  play.textContent = 'Spila';
+}
+function advance(now) {
+  if (lastTime !== undefined) position = Math.min(duration, position + (now - lastTime) / 1000);
+  lastTime = now;
+  time.value = position;
+  draw();
+  if (position === duration) pause();
+  else frame = requestAnimationFrame(advance);
+}
+play.onclick = () => {
+  if (frame !== null) { pause(); return; }
+  if (position === duration) position = 0;
+  play.textContent = 'Gera hlé';
+  frame = requestAnimationFrame(advance);
+};
+reset.onclick = () => {
+  pause();
+  position = 0;
+  time.value = '0';
+  draw();
+};
+time.oninput = () => {
+  position = Number(time.value);
+  draw();
+};
+damping.oninput = draw;
+input.onchange = draw;
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+new ResizeObserver(draw).observe(canvas);
+draw();
+</script>
+</html>
