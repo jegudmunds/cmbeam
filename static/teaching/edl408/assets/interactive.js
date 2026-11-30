@@ -13,8 +13,7 @@ let interactiveCells = [];
 function assignmentEditorCode(code) {
   return code.split('\n').filter((line) => {
     const trimmed = line.trim();
-    return !/^import (?:numpy as np|matplotlib\.pyplot as plt|matplotlib\.cm as cm|matplotlib)\s*(?:#.*)?$/.test(trimmed)
-      && !/^(?:plt|plot)\.show\(\s*\)\s*(?:#.*)?$/.test(trimmed);
+    return !/^import (?:numpy as np|matplotlib\.pyplot as plt|matplotlib\.cm as cm|matplotlib)\s*(?:#.*)?$/.test(trimmed);
   }).join('\n');
 }
 
