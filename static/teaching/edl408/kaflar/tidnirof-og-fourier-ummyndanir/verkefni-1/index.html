@@ -244,18 +244,12 @@
 </div>
 </div>
 </div>
-<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="c1"># ## Lausn 3</span>
-<span class="c1"># Sjá kóða fyrir neðan:</span>
+<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="c1"># Nú erum við komin með tvo toppa. Annars vegar í tíðninni 1.5 og hins vegar í tíðninni 5.7.</span>
 
 <span class="n">freq1</span><span class="p">,</span> <span class="n">freq2</span> <span class="o">=</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mf">5.7</span>
 <span class="n">y_sine</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">freq1</span> <span class="o">*</span> <span class="n">time</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">freq2</span> <span class="o">*</span> <span class="n">time</span><span class="p">)</span>
 <span class="n">noisy_signal</span> <span class="o">=</span> <span class="n">y_sine</span> <span class="o">+</span> <span class="n">y_trend</span> <span class="o">+</span> <span class="n">y_noise</span>
 <span class="n">plot_time_freq</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">noisy_signal</span><span class="p">)</span>
-
-<span class="c1"># Nú erum við komin með tvo toppa. Annars vegar í tíðninni 1.5 og hins vegar í tíðninni 5.7.</span>
-
-<span class="c1"># Fyrir raunverulegt merki birtast einnig spegiltoppar við neikvæðar tíðnir.</span>
-<span class="c1"># Tíðnir sem falla ekki á FFT-netið valda tíðnileka.</span>
 </pre></div>
 </div></details></div>
 </div><nav class="pager"><a class="prev" href="/teaching/edl408/kaflar/tidnirof-og-fourier-ummyndanir/verkefni-0/"><span>← Fyrri síða</span><strong>Verkefni 0</strong></a><a class="next" href="/teaching/edl408/kaflar/tidnirof-og-fourier-ummyndanir/verkefni-2/"><span>Næsta síða →</span><strong>Verkefni 2</strong></a></nav></article></main>
