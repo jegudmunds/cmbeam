@@ -179,7 +179,10 @@
 <span class="n">y_sine</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">freq</span> <span class="o">*</span> <span class="n">time</span><span class="p">)</span>
 <span class="n">plot_time_freq</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">y_sine</span><span class="p">)</span>
 
-<span class="c1"># Við sjáum að það eru 32 stök í tímaröðinn, sbr $2^5 = 32$, og það eru einmitt 32 stök sem birtast á hægri hlið grafsins. Ath: Við getum einfaldlega talið punktana en það er líka hægt að breyta fallinu `plot_time_freq` svo að það prenti út fjöld staka í Fourier-ummynduninni.</span>
+<span class="c1"># Við sjáum að það eru 32 stök í tímaröðinn, sbr $2^5 = 32$, og það eru einmitt 32 stök</span>
+<span class="c1"># sem birtast á hægri hlið grafsins. Ath: Við getum einfaldlega talið punktana en það er</span>
+<span class="c1"># líka hægt að breyta fallinu `plot_time_freq` svo að það prenti út fjöld staka í</span>
+<span class="c1"># Fourier-ummynduninni.</span>
 </pre></div>
 </div></details></div>
 <div class="cell border-box-sizing text_cell rendered"><div class="inner_cell">
@@ -198,7 +201,13 @@
 </div>
 </div>
 </div>
-<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="c1"># Horfum á kóðann og gröfin fyrir neðan. Við tökum eftir því að topparnarir tveir í kringum tíðnina 1 og -1 hafa hækkað (þeir virðast vera tvöfalt hærri) og þar að auki virðast axlirnar, þ.e.a.s. punktarnir í kringum toppana, vera hlutfallslega minni. Það lítur út fyrir að lá tíðniupplausn valdi því að hluti af tíðninni sem að merkið inniheldur í raun og veru sé að leka út í aðrar tíðnir. Þetta er hugsanlega tengt fyrirbærinu sem við köllum tíðnileka (e. spectral leakage) sem fjallað er um í Jupyter vinnubókinni.</span>
+<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="c1"># Horfum á kóðann og gröfin fyrir neðan. Við tökum eftir því að topparnarir tveir í</span>
+<span class="c1"># kringum tíðnina 1 og -1 hafa hækkað (þeir virðast vera tvöfalt hærri) og þar að auki</span>
+<span class="c1"># virðast axlirnar, þ.e.a.s. punktarnir í kringum toppana, vera hlutfallslega minni. Það</span>
+<span class="c1"># lítur út fyrir að lá tíðniupplausn valdi því að hluti af tíðninni sem að merkið</span>
+<span class="c1"># inniheldur í raun og veru sé að leka út í aðrar tíðnir. Þetta er hugsanlega tengt</span>
+<span class="c1"># fyrirbærinu sem við köllum tíðnileka (e. spectral leakage) sem fjallað er um í Jupyter</span>
+<span class="c1"># vinnubókinni.</span>
 
 <span class="n">time</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="o">**</span><span class="mi">6</span><span class="p">)</span>
 <span class="n">y_sine</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">freq</span> <span class="o">*</span> <span class="n">time</span><span class="p">)</span>
