@@ -196,8 +196,8 @@
 
 <span class="c1"># Við sjáum að suðið, leitnin og sínusbylgjan birtast öll í Fourier-ummynduninni.</span>
 
-<span class="c1"># FFT er línuleg: FFT(a+b+c) = FFT(a)+FFT(b)+FFT(c).</span>
-<span class="c1"># Tölugildi FFT-liðanna leggjast hins vegar ekki almennt saman.</span>
+<span class="c1"># FFT er línuleg aðgerð, þ.e.a.s.: FFT(a+b+c) = FFT(a)+FFT(b)+FFT(c)</span>
+<span class="c1"># en athugið að tölugildi FFT-liðanna leggjast hins vegar ekki almennt saman.</span>
 </pre></div>
 </div></details></div>
 <div class="cell border-box-sizing text_cell rendered"><div class="inner_cell">
@@ -215,17 +215,15 @@
 </div>
 </div>
 <details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="c1"># Byrjum á því að auka styrk sínusbylgjunnar (leitnin hverfur næstum í samanburði):</span>
-
 <span class="n">noisy_signal</span> <span class="o">=</span> <span class="mi">10</span><span class="o">*</span><span class="n">y_sine</span> <span class="o">+</span> <span class="n">y_trend</span> <span class="o">+</span> <span class="n">y_noise</span>
 <span class="n">plot_time_freq</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">noisy_signal</span><span class="p">)</span>
 
-<span class="c1"># Næst keyrum við leitnina upp (við sjáum að sínusbylgjurnar og suðið hverfa næstum því í samanburði):</span>
-
+<span class="c1"># Næst keyrum við leitnina upp (við sjáum að sínusbylgjurnar</span>
+<span class="c1"># og suðið hverfa næstum því í samanburði):</span>
 <span class="n">noisy_signal</span> <span class="o">=</span> <span class="n">y_sine</span> <span class="o">+</span> <span class="mi">50</span><span class="o">*</span><span class="n">y_trend</span> <span class="o">+</span> <span class="n">y_noise</span>
 <span class="n">plot_time_freq</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">noisy_signal</span><span class="p">)</span>
 
 <span class="c1"># Og svo að lokum er suðið skrúfað upp í 11:</span>
-
 <span class="n">noisy_signal</span> <span class="o">=</span> <span class="n">y_sine</span> <span class="o">+</span> <span class="n">y_trend</span> <span class="o">+</span> <span class="mi">11</span><span class="o">*</span><span class="n">y_noise</span>
 <span class="n">plot_time_freq</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">noisy_signal</span><span class="p">)</span>
 </pre></div>
@@ -245,7 +243,6 @@
 </div>
 </div>
 <details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="c1"># Nú erum við komin með tvo toppa. Annars vegar í tíðninni 1.5 og hins vegar í tíðninni 5.7.</span>
-
 <span class="n">freq1</span><span class="p">,</span> <span class="n">freq2</span> <span class="o">=</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mf">5.7</span>
 <span class="n">y_sine</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">freq1</span> <span class="o">*</span> <span class="n">time</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">freq2</span> <span class="o">*</span> <span class="n">time</span><span class="p">)</span>
 <span class="n">noisy_signal</span> <span class="o">=</span> <span class="n">y_sine</span> <span class="o">+</span> <span class="n">y_trend</span> <span class="o">+</span> <span class="n">y_noise</span>
