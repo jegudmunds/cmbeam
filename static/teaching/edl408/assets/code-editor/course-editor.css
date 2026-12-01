@@ -1,6 +1,6 @@
 /* Shared editable Python cell appearance. */
-.CodeMirror { height: auto; min-height: 5em; font: 14px/1.6 var(--font-code, ui-monospace, monospace); background: #f1f5fa; color: #192640; border: 1px solid #ccd8e7; border-radius: 6px; }
-.CodeMirror-scroll { min-height: 5em; }
+.CodeMirror { height: auto; min-height: 0; font: 14px/1.6 var(--font-code, ui-monospace, monospace); background: #f1f5fa; color: #192640; border: 1px solid #ccd8e7; border-radius: 6px; }
+.CodeMirror-scroll { min-height: 0; }
 .CodeMirror pre.CodeMirror-line, .CodeMirror pre.CodeMirror-line-like { border: 0; background: transparent; padding: 0 8px; margin: 0; font: inherit; color: inherit; }
 .CodeMirror-gutters { background: #e8eef6; border-right: 1px solid #ccd8e7; }
 .CodeMirror-linenumber { color: #66758a; }
