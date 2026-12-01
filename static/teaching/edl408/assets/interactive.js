@@ -243,7 +243,7 @@ runAllButton?.addEventListener('click', async () => {
   setStatus('Keyri alla Python-reiti í röð…');
   for (const record of interactiveCells) await runCell(record, true);
   setBusy(false);
-  setStatus('Öllum Python-reitum hefur verið keyrt.');
+  setStatus('Allar kóðablokkir hafa verið keyrðar');
 });
 resetButton?.addEventListener('click', () => window.location.reload());
 
