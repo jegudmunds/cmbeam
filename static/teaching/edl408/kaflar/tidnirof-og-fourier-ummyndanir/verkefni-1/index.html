@@ -190,7 +190,13 @@
 </div>
 </div>
 </div>
-</div>
+<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="c1"># Leggjum saman þessa þrjá liði tímaraðarinnar til þess að fá eftirfarandi</span>
+<span class="n">noisy_signal</span> <span class="o">=</span> <span class="n">y_sine</span> <span class="o">+</span> <span class="n">y_trend</span> <span class="o">+</span> <span class="n">y_noise</span>
+<span class="n">plot_time_freq</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">noisy_signal</span><span class="p">);</span>
+<span class="c1"># FFT er línuleg: FFT(a+b+c) = FFT(a)+FFT(b)+FFT(c).</span>
+<span class="c1"># Tölugildin abs(FFT(...)) leggjast hins vegar ekki almennt saman.</span>
+</pre></div>
+</div></details></div>
 <div class="cell border-box-sizing text_cell rendered"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="skref-2">Skref 2<a class="anchor-link" href="#Skref-2">¶</a></h2><p>Breytið styrk (e. amplitude) hvers liðar í summunni sem að þið skilgreinduð fyrir ofan þannig að sá liður sé stærri en hinir tveir liðirnir sem að mynda tímaröðina. Hvernig breytist Fourier-ummyndun?</p>
@@ -205,7 +211,15 @@
 </div>
 </div>
 </div>
-</div>
+<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="n">noisy_signal</span> <span class="o">=</span> <span class="mi">10</span><span class="o">*</span><span class="n">y_sine</span> <span class="o">+</span> <span class="n">y_trend</span> <span class="o">+</span> <span class="n">y_noise</span>
+<span class="n">plot_time_freq</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">noisy_signal</span><span class="p">)</span>
+<span class="n">noisy_signal</span> <span class="o">=</span> <span class="n">y_sine</span> <span class="o">+</span> <span class="mi">50</span><span class="o">*</span><span class="n">y_trend</span> <span class="o">+</span> <span class="n">y_noise</span>
+<span class="n">plot_time_freq</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">noisy_signal</span><span class="p">)</span>
+<span class="n">noisy_signal</span> <span class="o">=</span> <span class="n">y_sine</span> <span class="o">+</span> <span class="n">y_trend</span> <span class="o">+</span> <span class="mi">11</span><span class="o">*</span><span class="n">y_noise</span>
+<span class="n">plot_time_freq</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">noisy_signal</span><span class="p">)</span>
+<span class="c1"># Stærri stuðull skalar FFT viðkomandi liðar og gerir hann ráðandi.</span>
+</pre></div>
+</div></details></div>
 <div class="cell border-box-sizing text_cell rendered"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="skref-3">Skref 3<a class="anchor-link" href="#Skref-3">¶</a></h2><p>Breytið sínusbylgju liðnum í tvær sínusbylgjur með ólíkar tíðnir og reiknið Fourier-ummyndanirnar. Hvernig breytist Fourier-ummyndunin?</p>
@@ -220,7 +234,15 @@
 </div>
 </div>
 </div>
-</div>
+<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="n">freq1</span><span class="p">,</span> <span class="n">freq2</span> <span class="o">=</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mf">5.7</span>
+<span class="n">y_sine</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">freq1</span> <span class="o">*</span> <span class="n">time</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">freq2</span> <span class="o">*</span> <span class="n">time</span><span class="p">)</span>
+<span class="n">noisy_signal</span> <span class="o">=</span> <span class="n">y_sine</span> <span class="o">+</span> <span class="n">y_trend</span> <span class="o">+</span> <span class="n">y_noise</span>
+<span class="n">plot_time_freq</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">noisy_signal</span><span class="p">)</span>
+
+<span class="c1"># Raunverulegt merki gefur samhverfa toppa nálægt +/-1.5 og +/-5.7.</span>
+<span class="c1"># Tíðnirnar falla ekki nákvæmlega á FFT-netið, svo tíðnileki sést.</span>
+</pre></div>
+</div></details></div>
 </div><nav class="pager"><a class="prev" href="/teaching/edl408/kaflar/tidnirof-og-fourier-ummyndanir/verkefni-0/"><span>← Fyrri síða</span><strong>Verkefni 0</strong></a><a class="next" href="/teaching/edl408/kaflar/tidnirof-og-fourier-ummyndanir/verkefni-2/"><span>Næsta síða →</span><strong>Verkefni 2</strong></a></nav></article></main>
     <aside class="page-toc" aria-label="Efnisyfirlit síðunnar"><p>Á þessari síðu</p><nav aria-label="Kaflar og undirkaflar"><a class="toc-level-1" href="#verkefni-1">Verkefni 1</a><a class="toc-level-1" href="#skref-1">Skref 1</a><a class="toc-level-2" href="#skref-2">Skref 2</a><a class="toc-level-2" href="#skref-3">Skref 3</a></nav></aside>
   </div>

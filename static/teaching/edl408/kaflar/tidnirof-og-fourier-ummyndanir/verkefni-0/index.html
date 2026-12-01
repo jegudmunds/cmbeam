@@ -68,7 +68,24 @@
 </div>
 </div>
 </div>
-</div>
+<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="c1"># X_k = summa_n x_n * exp(-2*pi*i*k*n/4).</span>
+<span class="c1"># omega = exp(-2*pi*i/4) = -i.</span>
+<span class="c1"># Raðir DFT-fylkisins eru:</span>
+<span class="c1"># (1, 1, 1, 1), (1, -i, -1, i),</span>
+<span class="c1"># (1, -1, 1, -1), (1, i, -1, -i).</span>
+<span class="c1"># X0 = (1+2i)+(3-i)+7i+5 = 9+8i.</span>
+<span class="c1"># X1 = (1+2i)+(-1-3i)-7i+5i = -3i.</span>
+<span class="c1"># X2 = (1+2i)-(3-i)+7i-5 = -7+10i.</span>
+<span class="c1"># X3 = (1+2i)+(1+3i)-7i-5i = 2-7i.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="o">+</span><span class="mi">2</span><span class="n">j</span><span class="p">,</span> <span class="mi">3</span><span class="o">-</span><span class="mi">1</span><span class="n">j</span><span class="p">,</span> <span class="mi">7</span><span class="n">j</span><span class="p">,</span> <span class="mi">5</span><span class="p">])</span>
+<span class="n">n</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+<span class="n">F</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="n">j</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">/</span><span class="n">x</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">F</span> <span class="o">@</span> <span class="n">x</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'DFT:'</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="mi">12</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Samanburður við FFT:'</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fft</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+</pre></div>
+</div></details></div>
 </div><nav class="pager"><a class="prev" href="/teaching/edl408/kaflar/tidnirof-og-fourier-ummyndanir/"><span>← Fyrri síða</span><strong>Tíðniróf og Fourier-ummyndanir</strong></a><a class="next" href="/teaching/edl408/kaflar/tidnirof-og-fourier-ummyndanir/verkefni-1/"><span>Næsta síða →</span><strong>Verkefni 1</strong></a></nav></article></main>
     <aside class="page-toc" aria-label="Efnisyfirlit síðunnar"><p>Á þessari síðu</p><nav aria-label="Kaflar og undirkaflar"><a class="toc-level-1" href="#verkefni-0">Verkefni 0</a></nav></aside>
   </div>

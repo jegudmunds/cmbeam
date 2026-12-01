@@ -175,7 +175,19 @@
 </div>
 </div>
 </div>
-</div>
+<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="n">time</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="o">**</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">freq</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">y_sine</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">*</span><span class="n">freq</span><span class="o">*</span><span class="n">time</span><span class="p">)</span>
+<span class="n">plot_time_freq</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">y_sine</span><span class="p">)</span>
+<span class="n">Y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fft</span><span class="p">(</span><span class="n">y_sine</span><span class="p">)</span>
+<span class="n">dt</span> <span class="o">=</span> <span class="n">time</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">time</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Fjöldi tímasýna:'</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">time</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Fjöldi FFT-staka:'</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">Y</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Mælitíðni: </span><span class="si">{</span><span class="mi">1</span><span class="o">/</span><span class="n">dt</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1"> Hz'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Nyquist-tíðni: </span><span class="si">{</span><span class="mi">1</span><span class="o">/</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">dt</span><span class="p">)</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1"> Hz'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Tíðnibil FFT: </span><span class="si">{</span><span class="mi">1</span><span class="o">/</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">time</span><span class="p">)</span><span class="o">*</span><span class="n">dt</span><span class="p">)</span><span class="si">:</span><span class="s1">.6f</span><span class="si">}</span><span class="s1"> Hz'</span><span class="p">)</span>
+</pre></div>
+</div></details></div>
 <div class="cell border-box-sizing text_cell rendered"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="skref-2">Skref 2<a class="anchor-link" href="#Skref-2">¶</a></h2><p>Endurtakið leikinn en í þetta skiptið skuluð þið nota tvöfalt hærri tíðniupplausn með því að skrifa:</p>
@@ -192,7 +204,28 @@
 </div>
 </div>
 </div>
-</div>
+<details class="cell-solution"><summary><span class="solution-show">Sýna lausn</span><span class="solution-hide">Fela lausn</span></summary><div class="solution-content"><p>Tillaga að lausn — berðu saman við þinn eigin kóða.</p><div class="highlight"><pre><span></span><span class="n">time</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="o">**</span><span class="mi">6</span><span class="p">)</span>
+<span class="n">freq</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">y_sine</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">*</span><span class="n">freq</span><span class="o">*</span><span class="n">time</span><span class="p">)</span>
+<span class="n">plot_time_freq</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">y_sine</span><span class="p">)</span>
+<span class="n">Y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fft</span><span class="p">(</span><span class="n">y_sine</span><span class="p">)</span>
+<span class="n">dt</span> <span class="o">=</span> <span class="n">time</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">time</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Fjöldi tímasýna:'</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">time</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Fjöldi FFT-staka:'</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">Y</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Mælitíðni: </span><span class="si">{</span><span class="mi">1</span><span class="o">/</span><span class="n">dt</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1"> Hz'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Nyquist-tíðni: </span><span class="si">{</span><span class="mi">1</span><span class="o">/</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">dt</span><span class="p">)</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1"> Hz'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Tíðnibil FFT: </span><span class="si">{</span><span class="mi">1</span><span class="o">/</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">time</span><span class="p">)</span><span class="o">*</span><span class="n">dt</span><span class="p">)</span><span class="si">:</span><span class="s1">.6f</span><span class="si">}</span><span class="s1"> Hz'</span><span class="p">)</span>
+<span class="c1"># Fjöldinn fer úr 32 í 64; FFT hefur jafnmörg stök og inntakið.</span>
+<span class="c1"># Mælitíðni og Nyquist-tíðni hækka en mælitímabilið helst um 5 s.</span>
+<span class="c1"># Delta f er því áfram um 0.2 Hz, ekki helmingi minna.</span>
+<span class="c1"># Með linspace sem inniheldur báða endapunkta er Delta f</span>
+<span class="c1"># 31/160 = 0.19375 Hz og 63/320 = 0.196875 Hz.</span>
+<span class="c1"># Óstaðlaðir FFT-toppar hækka um það bil í hlutfalli við fjölda sýna.</span>
+<span class="c1"># Hlutfallslegur tíðnileki breytist líka vegna þess að 1 Hz liggur</span>
+<span class="c1"># mislangt frá FFT-tíðnistökunum. Meiri raunveruleg tíðniupplausn</span>
+<span class="c1"># fæst fyrst og fremst með lengra mælitímabili.</span>
+</pre></div>
+</div></details></div>
 </div><nav class="pager"><a class="prev" href="/teaching/edl408/kaflar/tidnirof-og-fourier-ummyndanir/verkefni-1/"><span>← Fyrri síða</span><strong>Verkefni 1</strong></a><a class="next" href="/teaching/edl408/kaflar/tidnirof-og-fourier-ummyndanir/verkefni-3/"><span>Næsta síða →</span><strong>Verkefni 3</strong></a></nav></article></main>
     <aside class="page-toc" aria-label="Efnisyfirlit síðunnar"><p>Á þessari síðu</p><nav aria-label="Kaflar og undirkaflar"><a class="toc-level-1" href="#verkefni-2">Verkefni 2</a><a class="toc-level-2" href="#tiniupplausn-e-time-resolution">Tíðniupplausn (e. time resolution)</a><a class="toc-level-2" href="#skref-1">Skref 1</a><a class="toc-level-2" href="#skref-2">Skref 2</a></nav></aside>
   </div>
