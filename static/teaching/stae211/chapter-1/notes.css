@@ -103,3 +103,19 @@
     overflow-wrap: anywhere;
   }
 }
+
+.lecture-notes .handwritten-figure {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-block: .6rem 1rem;
+}
+
+.lecture-notes .run-in-intro h2,
+.lecture-notes .run-in-intro p {
+  display: inline;
+}
+
+.lecture-notes .run-in-intro h2 {
+  margin-inline-end: .2em;
+}
