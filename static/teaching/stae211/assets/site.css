@@ -11,6 +11,31 @@
 .notes-help{margin-bottom:0}
 
 
+.chapter-files {
+  margin: 1rem 0;
+  padding-inline-start: 1.5rem;
+}
+
+.chapter-files small {
+  font-size: .875rem;
+  white-space: nowrap;
+}
+
+.reading-section h2 {
+  margin: 2rem 0 1rem;
+  padding-bottom: .4rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.75rem;
+  line-height: 1.2;
+  letter-spacing: -.018em;
+}
+
+.reading-section p {
+  max-width: 48rem;
+}
+
+.chapter-files [id],
+.reading-section[id],
 .notebook-page :is(h2, h3, h4)[id] {
   scroll-margin-top: 5.5rem;
 }

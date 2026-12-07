@@ -22,7 +22,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap'))panel
 (() => {
   if (!/\/chapter-[0-9]+\/?$/.test(location.pathname)) return;
   const layout = document.querySelector('.layout');
-  const headings = layout?.querySelectorAll('.notebook-page :is(h2, h3, h4)[id]');
+  const headings = layout?.querySelectorAll('.notebook-page :is(h2, h3, h4)[id], .chapter-files a[id]');
   if (!headings?.length) return;
 
   const toc = document.createElement('aside');
@@ -45,7 +45,8 @@ document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap'))panel
     label.querySelectorAll('.anchor-link').forEach(anchor => anchor.remove());
 
     const link = document.createElement('a');
-    link.className = 'toc-level-' + heading.tagName.slice(1);
+    const level = heading.matches('a') ? 2 : heading.tagName.slice(1);
+    link.className = 'toc-level-' + level;
     // Notebook exports can contain literal percent escapes in heading IDs.
     link.href = '#' + encodeURIComponent(heading.id);
     link.textContent = label.textContent.trim();
