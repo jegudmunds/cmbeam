@@ -1,0 +1,92 @@
+.lecture-notes {
+  max-width: 48rem;
+}
+
+.lecture-notes h2 small {
+  display: block;
+  margin-top: .25rem;
+  color: var(--muted);
+  font: normal 1rem/1.45 var(--font-body);
+}
+
+.lecture-notes h3 {
+  margin: 1.75rem 0 .5rem;
+  font-size: 1.3rem;
+  line-height: 1.35;
+}
+
+.lecture-notes h4 {
+  margin: 1.5rem 0 .4rem;
+  font-size: 1.1rem;
+}
+
+.lecture-notes p {
+  margin-block: .6rem;
+}
+
+.lecture-notes ul,
+.lecture-notes ol {
+  padding-inline-start: 1.5rem;
+}
+
+.lecture-notes li + li {
+  margin-block-start: .25rem;
+}
+
+.lecture-notes .ink-note,
+.lecture-notes .margin-note {
+  color: #805009;
+  font-size: .94rem;
+}
+
+.lecture-notes .margin-note {
+  margin-block: .65rem .85rem;
+  border-inline-start: 2px solid #ce9c4b;
+  padding-inline-start: .85rem;
+}
+
+.lecture-notes .margin-note p {
+  margin-block: .15rem;
+}
+
+.lecture-notes .further-questions {
+  border-color: #5a947e;
+  color: #27634d;
+}
+
+.lecture-notes .ink-red {
+  border-color: #ba7070;
+  color: #8c3535;
+}
+
+.model-examples {
+  border-collapse: collapse;
+  color: #805009;
+  font-size: .94rem;
+}
+
+.model-examples th,
+.model-examples td {
+  padding: .1rem .85rem .1rem 0;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.model-examples thead th {
+  border-bottom: 1px solid currentColor;
+}
+
+.model-examples tbody th {
+  font-weight: 500;
+}
+
+.lecture-notes .calculation {
+  margin-block: .8rem;
+  padding: .25rem 0 .25rem 1rem;
+  border-inline-start: 2px solid var(--line);
+  line-height: 1.9;
+}
+
+.lecture-notes math {
+  font-family: math;
+}
