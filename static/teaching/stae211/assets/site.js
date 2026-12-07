@@ -16,7 +16,7 @@ const matches=(window.SEARCH_INDEX||[]).filter(x=>x.title.toLocaleLowerCase('is'
 for(const item of matches){const a=document.createElement('a');a.href=item.url;const strong=document.createElement('strong');strong.textContent=item.title;const small=document.createElement('small');small.textContent=item.chapter;a.append(strong,small);panel.append(a)}
 if(!matches.length){const p=document.createElement('p');p.textContent='Ekkert fannst.';panel.append(p)}
 });
-document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap'))panel.hidden=true});
+document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap')||e.target.closest('#search-results a'))panel.hidden=true});
 })();
 
 (() => {
