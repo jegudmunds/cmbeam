@@ -34,6 +34,32 @@
   max-width: 48rem;
 }
 
+.practice-question summary {
+  padding-block: .2rem;
+  color: var(--blue);
+  cursor: pointer;
+}
+
+.practice-question summary:hover {
+  text-decoration: underline;
+}
+
+.practice-question summary:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.practice-question .question-body {
+  padding-inline-start: 1.25rem;
+  margin-block: .5rem 1rem;
+  /* Leave the summary visible below the sticky header on direct links. */
+  scroll-margin-top: 8rem;
+}
+
+.practice-question .question-body p {
+  margin-block: .5rem;
+}
+
 .chapter-files [id],
 .reading-section[id],
 .notebook-page :is(h2, h3, h4)[id] {
