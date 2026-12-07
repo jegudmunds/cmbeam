@@ -90,3 +90,16 @@
 .lecture-notes math {
   font-family: math;
 }
+
+/* Keep the long Icelandic chapter titles within a narrow screen. */
+@media (max-width: 440px) {
+  .notebook h1 {
+    font-size: clamp(1.5rem, 7.5vw, 2.125rem);
+    overflow-wrap: anywhere;
+  }
+
+  .lecture-notes h2 {
+    font-size: clamp(1.375rem, 7vw, 1.75rem);
+    overflow-wrap: anywhere;
+  }
+}
