@@ -253,6 +253,15 @@ async function showNewsGrid(target, asPreview) {
      const feature = previewPage.querySelector('img.featured-image');
      if (feature) { feature.src='/legacy/post/2026_absorber_paper/featured.gif'; feature.removeAttribute('srcset'); }
    }
+   if (/^\/post\/2026_phd_position\/?$/.test(url.pathname)) {
+     const feature = previewPage.querySelector('img.featured-image');
+     if (feature) {
+       // Preserve the uploaded photo's resolution and colour profile.
+       feature.src='/post/2026_phd_position/featured.webp';
+       feature.removeAttribute('srcset');
+       feature.alt='Members of the research group in the Skuggsjá laboratory';
+     }
+   }
    if (/^\/projects-preview\/?$/.test(url.pathname)) { previewPage.classList.add('projects-preview-page'); addProjectsCollage(previewPage); }
    if (/^\/contact\/?$/.test(url.pathname)) {
      document.getElementById('preview-title').textContent='Contact';
