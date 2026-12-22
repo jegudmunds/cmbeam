@@ -121,7 +121,7 @@ function makeCellsEditable() {
   }).filter(Boolean);
 }
 
-function renderOutput(record, text, images, error = false) {
+function renderOutput(record, text, images, error = false, audioClips = []) {
   record.output.replaceChildren();
   record.output.classList.toggle('is-error', error);
   if (text) {
@@ -135,7 +135,18 @@ function renderOutput(record, text, images, error = false) {
     image.alt = `Graf úr Python-reit ${index + 1}`;
     record.output.appendChild(image);
   });
-  record.output.hidden = !text && images.length === 0;
+  audioClips.forEach(({ data, label }, index) => {
+    const title = document.createElement('p');
+    title.textContent = label || `Hljóðdæmi ${index + 1}`;
+    const audio = document.createElement('audio');
+    audio.controls = true;
+    audio.preload = 'metadata';
+    audio.setAttribute('aria-label', title.textContent);
+    audio.style.maxWidth = '100%';
+    audio.src = `data:audio/wav;base64,${data}`;
+    record.output.append(title, audio);
+  });
+  record.output.hidden = !text && images.length === 0 && audioClips.length === 0;
 }
 
 async function captureFigures() {
@@ -180,6 +191,7 @@ async function runCell(record, keepBusy = false) {
   pyodide.setStderr({ batched: (text) => stderr.push(text) });
 
   try {
+    pyodide.runPython('_course_audio_clips.clear()');
     const code = browserCompatibleCode(record.editor.value);
     await pyodide.loadPackagesFromImports(code);
     const result = await pyodide.runPythonAsync(code);
@@ -187,13 +199,43 @@ async function runCell(record, keepBusy = false) {
     if (result && typeof result.destroy === 'function') result.destroy();
     const images = await captureFigures();
     const text = [...stdout, ...stderr, resultText].filter(Boolean).join('\n');
-    renderOutput(record, text, images);
+    const audioClips = JSON.parse(String(pyodide.runPython('_course_audio_json.dumps(_course_audio_clips)')));
+    renderOutput(record, text, images, false, audioClips);
   } catch (error) {
     renderOutput(record, String(error), [], true);
   } finally {
     record.runButton.textContent = 'Keyra';
     if (!keepBusy) setBusy(false);
   }
+}
+
+function enableWavUpload() {
+  const input = document.querySelector('[data-course-wav-upload]');
+  const status = document.querySelector('[data-course-wav-status]');
+  if (!input || !status) return;
+  input.disabled = false;
+  status.textContent = 'Veljið skrá til að greina.';
+  input.addEventListener('change', async () => {
+    const file = input.files?.[0];
+    if (!file) return;
+    if (file.size > 30 * 1024 * 1024 || !/\.wav$/i.test(file.name)) {
+      status.textContent = 'Veljið WAV-skrá sem er minni en 30 MB.';
+      return;
+    }
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    try {
+      if (running) {
+        status.textContent = 'Bíðið þar til kóðakeyrslu lýkur og veljið skrána aftur.';
+        input.value = '';
+        return;
+      }
+      // Only write into Pyodide's in-memory filesystem, never upload.
+      pyodide.FS.writeFile('upptaka.wav', bytes);
+      status.textContent = 'Skráin er tilbúin: upptaka.wav';
+    } catch (error) {
+      status.textContent = String(error);
+    }
+  });
 }
 
 async function enablePython() {
@@ -212,6 +254,31 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import matplotlib.cm as cm
 import warnings as _warnings
+import base64 as _course_audio_base64
+import io as _course_audio_io
+import json as _course_audio_json
+import wave as _course_audio_wave
+
+_course_audio_clips = []
+
+def course_audio(samples, sample_rate, label=""):
+    samples = np.asarray(samples, dtype=float)
+    if samples.ndim != 1 or samples.size == 0:
+        raise ValueError("Hljóðmerkið þarf að vera einvítt og ekki tómt.")
+    if not 8000 <= int(sample_rate) <= 192000 or samples.size > 60 * int(sample_rate):
+        raise ValueError("Hljóðdæmi má vera mest 60 sekúndur og söfnunartíðni 8–192 kHz.")
+    pcm = (np.clip(np.nan_to_num(samples), -1, 1) * 32767).astype("<i2")
+    buffer = _course_audio_io.BytesIO()
+    with _course_audio_wave.open(buffer, "wb") as wav:
+        wav.setnchannels(1)
+        wav.setsampwidth(2)
+        wav.setframerate(int(sample_rate))
+        wav.writeframes(pcm.tobytes())
+    _course_audio_clips.append({
+        'data': _course_audio_base64.b64encode(buffer.getvalue()).decode('ascii'),
+        'label': str(label)
+    })
+
 from matplotlib import MatplotlibDeprecationWarning as _MatplotlibDeprecationWarning
 _warnings.filterwarnings(
     "ignore",
@@ -226,6 +293,7 @@ _warnings.filterwarnings(
 )
     `);
     makeCellsEditable();
+    enableWavUpload();
     enableButton.hidden = true;
     sessionTools.hidden = false;
     setStatus('Python er tilbúið. Reitirnir deila sömu keyrslulotu; keyrðu þá í réttri röð.');
@@ -246,4 +314,5 @@ runAllButton?.addEventListener('click', async () => {
   setStatus('Allar kóðablokkir hafa verið keyrðar');
 });
 resetButton?.addEventListener('click', () => window.location.reload());
+
 
