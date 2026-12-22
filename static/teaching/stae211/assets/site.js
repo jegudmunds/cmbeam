@@ -1,11 +1,19 @@
 (()=>{
 const menu=document.querySelector('.menu-button'),scrim=document.querySelector('.sidebar-scrim'),input=document.getElementById('search'),panel=document.getElementById('search-results');
 document.querySelectorAll('#course-sidebar .course-title').forEach(x=>x.textContent='Stærðfræði fyrir eðlisfræðinga I');
-const sidebar=document.querySelector('#course-sidebar .sidebar-inner');
-const examsLabel=[...document.querySelectorAll('#course-sidebar .sidebar-label')].find(x=>x.textContent.trim()==='Próf');
-const homeworkUrl='/teaching/stae211/heimadaemi/';
-if(sidebar&&examsLabel&&!sidebar.querySelector(`a[href="${homeworkUrl}"]`)){const a=document.createElement('a');a.className='nav-link';a.href=homeworkUrl;const label=document.createElement('span');label.textContent='Heimadæmi';a.append(label);if(location.pathname.replace(/\/?$/,'/')===homeworkUrl){a.classList.add('active');a.setAttribute('aria-current','page')}examsLabel.before(a)}
-if(Array.isArray(window.SEARCH_INDEX)&&!window.SEARCH_INDEX.some(x=>x.url===homeworkUrl)){window.SEARCH_INDEX.push({title:'Heimadæmi',chapter:'Stæ211',url:homeworkUrl,text:'Skammtur 1 Skammtur 2 Skammtur 3'})}
+const archiveUrl='/teaching/stae211/old-exams/';
+const archiveTitle='Gömul próf og heimadæmi';
+const archiveLink=document.querySelector('#course-sidebar a[href="'+archiveUrl+'"]');
+if(archiveLink){
+  archiveLink.querySelector('span').textContent=archiveTitle;
+  const label=archiveLink.previousElementSibling;
+  if(label?.matches('.sidebar-label')) label.textContent='Æfingaefni';
+}
+if(Array.isArray(window.SEARCH_INDEX)){
+  const entry=window.SEARCH_INDEX.find(item=>item.url===archiveUrl);
+  if(entry) entry.title=archiveTitle;
+  else window.SEARCH_INDEX.push({title:archiveTitle,chapter:'Stæ211',url:archiveUrl,text:''});
+}
 function closeNav(){document.body.classList.remove('nav-open');menu.setAttribute('aria-expanded','false')}
 menu.addEventListener('click',()=>{const open=document.body.classList.toggle('nav-open');menu.setAttribute('aria-expanded',String(open))});
 scrim.addEventListener('click',closeNav);
