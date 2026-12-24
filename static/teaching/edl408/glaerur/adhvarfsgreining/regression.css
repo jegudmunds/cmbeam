@@ -1,0 +1,145 @@
+/* Layout of the interactive least-squares example. */
+.demo main {
+  padding-top: 32px;
+}
+
+.demo h2 {
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.plot-panel {
+  min-width: 0;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-top: 12px;
+  font-size: 19px;
+  color: var(--muted);
+}
+
+.key {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
+.line {
+  width: 26px;
+  height: 3px;
+  background: var(--blue-dark);
+}
+
+.resid {
+  width: 22px;
+  height: 0;
+  border-top: 2px dashed var(--cyan);
+}
+
+.demo-controls {
+  border: 1px solid var(--line);
+  background: var(--canvas);
+  padding: 23px;
+  border-radius: 8px;
+}
+
+.demo-controls h3 {
+  margin-bottom: 13px;
+  font-size: 26px;
+}
+
+.equation {
+  font-family: var(--font-heading);
+  font-size: 35px;
+  font-weight: 600;
+  margin: 8px 0 17px;
+}
+
+.slider-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 22px;
+  margin-top: 12px;
+}
+
+input[type=range] {
+  width: 100%;
+  accent-color: var(--blue);
+  margin: 10px 0 14px;
+  cursor: pointer;
+}
+
+.metric {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin: 6px 0 13px;
+}
+
+.metric-label {
+  display: block;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+#sse {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 37px;
+  color: var(--blue-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.action {
+  border: 1px solid var(--blue);
+  border-radius: 6px;
+  padding: 11px 15px;
+  font-size: 19px;
+  background: var(--blue);
+  color: white;
+  font-weight: 700;
+}
+
+.action.secondary {
+  color: var(--blue);
+  background: white;
+}
+
+.caption {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.4;
+}

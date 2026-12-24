@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EÐL408 – Aðhvarfsgreining</title>
+<!-- Shared course typography, palette and slide layout. -->
+<link rel="stylesheet" href="../../assets/course.css">
+<link rel="stylesheet" href="../shared/slides.css">
+<link rel="stylesheet" href="regression.css">
+<script defer src="../shared/slides.js"></script>
+<script defer src="regression.js"></script>
+</head>
+<body>
+<div id="view"><div id="frame"><div id="deck">
+
+<!-- To add a slide, duplicate a section and edit its content and data-title.
+     The shared runtime fills the slide number and updates navigation automatically. -->
+<section class="slide cover active" data-title="Aðhvarfsgreining" aria-label="Titilsíða">
+  <header class="banner">Aðhvarfsgreining</header>
+  <main>
+    <p class="kicker">Háskóli Íslands</p>
+    <h1>Stærðfræði fyrir<br>eðlisfræðinga II (EÐL408)</h1>
+    <p class="subtitle">Aðhvarfsgreining</p>
+    <div class="accent-rule"></div>
+    <p class="name">Jón Emil Guðmundsson</p>
+    <p class="contact"><a href="mailto:jegudmunds@hi.is">jegudmunds@hi.is</a></p>
+    <p class="contact">Stofa 104, VR-III</p>
+  </main>
+</section>
+<section class="slide" data-title="Markmið dagsins">
+  <header class="banner">Aðhvarfsgreining</header>
+  <main>
+    <h2>Markmið dagsins</h2>
+    <p class="intro">Eftir daginn í dag viljum við:</p>
+    <ul>
+      <li>Kynnast mismunandi aðferðum við aðhvarfsgreiningu og læra að beita þeim með verkfærum úr SciPy-forritasafninu.</li>
+      <li>Þekkja muninn á línulegum (e. linear regression) og ólínulegum aðhvarfsgreiningarverkefnum (e. non-linear regression).</li>
+      <li>Skilja í grófum dráttum muninn á bestunar- og aðhvarfsgreiningarverkefnum.</li>
+    </ul>
+  </main>
+  <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
+</section>
+<section class="slide" data-title="Gagnleg hugtök">
+  <header class="banner">Aðhvarfsgreining</header>
+  <main>
+    <h2>Gagnleg hugtök</h2>
+    <div class="columns">
+      <div>
+        <h3>Aðferðir og hugtök</h3>
+        <ul>
+          <li>Munurinn á algrímum sem leita að há- eða lággildi</li>
+          <li>Línuleg verkefni og eiginleikar fylkja</li>
+          <li>Ástandstala fylkis (e. condition number)</li>
+          <li>Mikilvægi fyrstu ágiskunar</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Verkefni og SciPy</h3>
+        <ul>
+          <li>Dæmi um aðhvarfsgreiningarverkefni</li>
+          <li>Dæmi um bestunarverkefni</li>
+          <li>Hvað er keyword argument?</li>
+          <li>Hvernig virkar <code>scipy.optimize.leastsq</code>?</li>
+          <li>Hvernig virkar <code>scipy.optimize.curve_fit</code>?</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
+</section>
+<section class="slide demo" data-title="Línuleg aðhvarfsgreining">
+  <header class="banner">Aðhvarfsgreining</header>
+  <main>
+    <h2>Línuleg aðhvarfsgreining</h2>
+    <div class="demo-grid">
+      <div class="plot-panel">
+        <canvas id="plot" width="1000" height="500" role="img" aria-label="Punktar, lína og lóðrétt frávik frá líkani"></canvas>
+        <div class="legend"><span class="key"><i class="dot"></i> Mælipunktar</span><span class="key"><i class="line"></i> Líkan</span><span class="key"><i class="resid"></i> Frávik</span></div>
+        <p class="caption">Tilbúin gögn. Prófið að lágmarka summu fervika með því að breyta hallatölunni og skurðpunktinum.</p>
+      </div>
+      <div class="demo-controls">
+        <h3>Líkanið</h3>
+        <div class="equation">ŷ = ax + b</div>
+        <label class="slider-row" for="slider-a">Hallatala, a <strong id="value-a"></strong></label>
+        <input id="slider-a" type="range" min="0" max="1.8" step="0.001" value="0.55">
+        <label class="slider-row" for="slider-b">Skurðpunktur, b <strong id="value-b"></strong></label>
+        <input id="slider-b" type="range" min="-1" max="3.5" step="0.001" value="2.2">
+        <div class="metric">
+          <span class="metric-label">Summa fervika, Σ(yᵢ − ŷᵢ)²</span>
+          <output id="sse" aria-live="polite"></output>
+        </div>
+        <div class="actions"><button id="fit" class="action">Besta lína</button><button id="reset" class="action secondary">Endurræsa</button></div>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
+</section>
+
+</div></div></div>
+<div id="overview" aria-label="Yfirlit yfir glærur"><h2>Efnisyfirlit</h2><div id="overview-list"></div></div>
+<nav id="toolbar" aria-label="Glærustýring">
+  <a class="nav-button nav-link-button" href="../" title="Fyrirlestrarglærur">Glærur</a>
+  <button class="nav-button" id="prev" title="Fyrri glæra (←)" aria-label="Fyrri glæra">←</button>
+  <span id="counter" aria-live="polite"></span>
+  <button class="nav-button" id="next" title="Næsta glæra (→)" aria-label="Næsta glæra">→</button>
+  <button class="nav-button" id="overview-button" title="Efnisyfirlit (O)">Yfirlit</button>
+  <button class="nav-button" id="fullscreen" title="Allur skjár (F)">Allur skjár</button>
+  <button class="nav-button print-button" id="print" title="Prenta eða vista PDF">PDF</button>
+</nav>
+
+</body>
+</html>
