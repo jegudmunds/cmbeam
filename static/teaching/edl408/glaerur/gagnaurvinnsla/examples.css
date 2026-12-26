@@ -1,0 +1,30 @@
+/* Chapter 1 examples use the shared Chapter 2 layout and course palette. */
+pre {
+  font: 24px/1.38 var(--font-code);
+  padding: 14px 20px;
+  background: #eef4fc;
+  color: var(--blue-dark);
+  border-left: 4px solid var(--cyan);
+  margin: 15px 0 20px;
+}
+.columns pre { font-size: 22px; }
+.formula {
+  font: 35px/1.3 "Cambria Math", "DejaVu Serif", serif;
+  margin: 18px 0 24px;
+  color: var(--blue-dark);
+}
+.columns .formula { font-size: 30px; }
+.controls { display: flex; gap: 12px; margin: 5px 0 17px; }
+main button.nav-button { height: 43px; font-size: 21px; padding: 0 16px; }
+main button[aria-pressed="true"] { background: var(--blue); color: white; }
+svg { display: block; width: 100%; font: 20px var(--font-body); }
+svg text { fill: var(--ink); }
+.result { visibility: hidden; }
+.answer[aria-expanded="true"] + .result { visibility: visible; }
+@media print {
+  .answer { display: none; }
+  .result { visibility: visible; }
+}
+main:has(svg) h2 { margin-bottom: 14px; }
+main:has(svg) .intro { font-size: 26px; }
+.controls { margin-bottom: 10px; }

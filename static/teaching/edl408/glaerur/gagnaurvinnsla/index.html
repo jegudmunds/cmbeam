@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EÐL408 – Gagnaúrvinnsla og tímaraðir</title>
+<!-- Shared course typography, palette and slide layout. -->
+<link rel="stylesheet" href="../../assets/course.css">
+<link rel="stylesheet" href="../shared/slides.css">
+<link rel="stylesheet" href="examples.css">
+<script defer src="../shared/slides.js"></script>
+<script defer src="samples.js"></script>
+<script defer src="examples.js"></script>
+</head>
+<body>
+<div id="view"><div id="frame"><div id="deck">
+
+<!-- To add a slide, duplicate a section and edit its content and data-title.
+     The shared runtime fills the slide number and updates navigation automatically. -->
+<section class="slide cover active" data-title="Gagnaúrvinnsla og tímaraðir" aria-label="Titilsíða">
+  <header class="banner">Gagnaúrvinnsla og tímaraðir</header>
+  <main>
+    <p class="kicker">Háskóli Íslands</p>
+    <h1>Stærðfræði fyrir<br>eðlisfræðinga II (EÐL408)</h1>
+    <p class="subtitle">Gagnaúrvinnsla og tímaraðir</p>
+    <div class="accent-rule"></div>
+    <p class="name">Jón Emil Guðmundsson</p>
+    <p class="contact"><a href="mailto:jegudmunds@hi.is">jegudmunds@hi.is</a></p>
+    <p class="contact">Stofa 104, VR-III</p>
+  </main>
+</section>
+
+<!-- 0–5 mín. Sýnið mælinguna áður en þið ræðið hvernig á að vinna úr henni. -->
+
+<section class="slide" data-title="Hvað gerist við t ≈ 6,2?">
+  <header class="banner">Gagnaúrvinnsla og tímaraðir</header>
+  <main>
+    <h2>Hvað gerist við t ≈ 6,2?</h2>
+    <svg id="raw" role="img" aria-label="Mæling úr verkefni 3 með sveiflum, leitni og stökum toppum." viewBox="0 0 1156 305"></svg>
+    <p class="intro">Hvað endurtekur sig? Hvað breytist hægt? Hvað mynduð þið athuga áður en þið fjarlægðuð einn mælipunkt?</p>
+  </main>
+  <footer class="footer"><span>Kafli 1 · Gagnaúrvinnsla og tímaraðir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-title="Markmið dagsins">
+  <header class="banner">Gagnaúrvinnsla og tímaraðir</header>
+  <main>
+    <h2>Markmið dagsins</h2>
+    <p class="intro">Við ætlum að vinna með mælingar í Python og svara þremur spurningum.</p>
+    <ul>
+      <li>Hvernig veljum við mælipunkta í NumPy án þess að breyta upprunalegu gögnunum?</li>
+      <li>Hvernig metum við spennu á milli tveggja mælinga og hvað vitum við um nákvæmni matsins?</li>
+      <li>Hvernig greinum við leitni, reglulegar sveiflur og suð í tímaröð?</li>
+    </ul>
+  </main>
+  <footer class="footer"><span>Kafli 1 · Gagnaúrvinnsla og tímaraðir</span><span class="slide-number"></span></footer>
+</section>
+
+<!-- 5–17 mín. Teiknið fylkið á töfluna. Látið nemendur spá fyrir um úttakið. -->
+
+<section class="slide" data-title="Hvað gerir margföldun með tveimur?">
+  <header class="banner">Gagnaúrvinnsla og tímaraðir</header>
+  <main>
+    <h2>Hvað gerir margföldun með tveimur?</h2>
+    <pre>import numpy as np
+x = [1, 2, 3]
+y = np.array(x)
+print(2 * x)
+print(2 * y)</pre>
+    <button class="nav-button answer">Sýna svar</button>
+    <div class="result"><pre>[1, 2, 3, 1, 2, 3]
+[2 4 6]</pre><p class="intro">Listinn endurtekur sig. NumPy margfaldar hvert stak með tveimur.</p></div>
+  </main>
+  <footer class="footer"><span>Kafli 1 · Gagnaúrvinnsla og tímaraðir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-title="Listi, tvennd og NumPy-fylki">
+  <header class="banner">Gagnaúrvinnsla og tímaraðir</header>
+  <main>
+    <h2>Listi, tvennd og NumPy-fylki</h2>
+    <div class="columns">
+      <div>
+        <h3>Python</h3><pre>x = [2, 5]
+x[0] = 3
+
+punktur = (2, 5)</pre><ul>
+          <li>Við getum breytt staki í lista.</li>
+          <li>Við getum tekið tvenndina í sundur með <code>t, y = punktur</code>. Stökunum í tvenndinni sjálfri er ekki hægt að skipta út.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>NumPy</h3><pre>y = np.array([2., 5.])
+print(y.shape, y.dtype)
+
+(2,) float64</pre><ul>
+          <li>Fylkið hefur eina vídd og tvö stök af sömu gagnagerð.</li>
+          <li>Hver er munurinn á <code>(2,)</code> og <code>(2, 1)</code>?</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 1 · Gagnaúrvinnsla og tímaraðir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-title="Úr vigri í fylki">
+  <header class="banner">Gagnaúrvinnsla og tímaraðir</header>
+  <main>
+    <h2>Úr vigri í fylki</h2>
+    <div class="columns">
+      <div>
+        <h3>Tuttugu mæligildi</h3><pre>x = np.arange(20)
+A = x.reshape(4, 5)
+print(A)</pre><pre>[[ 0  1  2  3  4]
+ [ 5  6  7  8  9]
+ [10 11 12 13 14]
+ [15 16 17 18 19]]</pre>
+      </div>
+      <div>
+        <h3>Fjórir tímar, fimm nemar</h3><ul>
+          <li>Röð svarar til eins tíma og dálkur til eins nema.</li>
+          <li>Fyrsta stakið er <code>A[0, 0]</code>. Hvar er talan 13?</li>
+          <li>Hvað gerist ef við prófum <code>x.reshape(3, 7)</code>?</li>
+        </ul>
+      </div>
+    </div>
+    <p class="intro">Margfeldi víddanna verður að vera jafnt fjölda staka.</p>
+  </main>
+  <footer class="footer"><span>Kafli 1 · Gagnaúrvinnsla og tímaraðir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-title="Hvaða stök veljum við?">
+  <header class="banner">Gagnaúrvinnsla og tímaraðir</header>
+  <main>
+    <h2>Hvaða stök veljum við?</h2>
+    <div class="columns">
+      <div>
+        <pre>[[ 0  1  2  3  4]
+ [ 5  6  7  8  9]
+ [10 11 12 13 14]
+ [15 16 17 18 19]]</pre><pre>A[:, 2]
+A[::2, :]
+A[1:3, 2:5]</pre>
+      </div>
+      <div>
+        <h3>Merkið stök á töflunni</h3><button class="nav-button answer">Sýna svar</button>
+        <div class="result"><pre>[ 2  7 12 17]
+
+[[ 0  1  2  3  4]
+ [10 11 12 13 14]]
+
+[[ 7  8  9]
+ [12 13 14]]</pre></div>
+      </div>
+    </div>
+    <p class="intro">Í sneiðinni <code>upphaf:endi:skref</code> er stakið með vísinn <code>endi</code> ekki tekið með.</p>
+  </main>
+  <footer class="footer"><span>Kafli 1 · Gagnaúrvinnsla og tímaraðir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-title="Hvaða mælingar standast skilyrðið?">
+  <header class="banner">Gagnaúrvinnsla og tímaraðir</header>
+  <main>
+    <h2>Hvaða mælingar standast skilyrðið?</h2>
+    <div class="columns">
+      <div>
+        <h3>Eitt skilyrði á hvert stak</h3><pre>t = np.arange(5)
+y = np.array([1, 8, 2, 9, 3])
+velja = (y &gt; 1) &amp; (y &lt; 8)
+
+print(velja)
+print(t[velja], y[velja])</pre>
+      </div>
+      <div>
+        <h3>Hvenær og hvað mældist?</h3><button class="nav-button answer">Sýna svar</button>
+        <div class="result"><pre>[False False True False True]
+[2 4] [2 3]</pre><ul>
+          <li>Sama skilyrði velur tímana og samsvarandi mæligildi.</li>
+          <li>Hvað breytist ef við skrifum <code>y &lt;= 8</code>?</li>
+        </ul></div>
+      </div>
+    </div>
+    <p class="intro"><a href="../../kaflar/gagnaurvinnsla/verkefni-1/" target="_blank" rel="noopener">Verkefni 1</a> · Veljið stök úr tvívíðu fylki með rökskilyrðum.</p>
+  </main>
+  <footer class="footer"><span>Kafli 1 · Gagnaúrvinnsla og tímaraðir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-title="Sýn eða afrit?">
+  <header class="banner">Gagnaúrvinnsla og tímaraðir</header>
+  <main>
+    <h2>Sýn eða afrit?</h2>
+    <div class="columns">
+      <div>
+        <h3>Hvað verður um x?</h3><pre>x = np.arange(6)
+y = x[2:5]
+y[:] = 0
+print(x)</pre><button class="nav-button answer">Sýna svar</button>
+        <div class="result"><pre>[0 1 0 0 0 5]</pre></div>
+      </div>
+      <div>
+        <h3>Endurtökum með afriti</h3><pre>x = np.arange(6)
+y = x[2:5].copy()
+y[:] = 0
+print(x)</pre><button class="nav-button answer">Sýna svar</button>
+        <div class="result"><pre>[0 1 2 3 4 5]</pre></div>
+      </div>
+    </div>
+    <p class="intro">Sneiðin deilir gögnum með x. Með <code>copy()</code> fáum við sjálfstætt afrit.</p>
+  </main>
+  <footer class="footer"><span>Kafli 1 · Gagnaúrvinnsla og tímaraðir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-title="Útvíkkun og meðaltöl eftir ásum">
+  <header class="banner">Gagnaúrvinnsla og tímaraðir</header>
+  <main>
+    <h2>Útvíkkun og meðaltöl eftir ásum</h2>
+    <div class="columns">
+      <div>
+        <h3>Núllstaða hvers nema</h3><pre>A = np.arange(12).reshape(3, 4)
+b = np.array([1, 2, 3, 4])
+B = A - b</pre><button class="nav-button answer">Sýna svar</button>
+        <div class="result"><pre>[[-1 -1 -1 -1]
+ [ 3  3  3  3]
+ [ 7  7  7  7]]</pre></div>
+      </div>
+      <div>
+        <h3>Þrír tímar, fjórir nemar</h3><ul>
+          <li>Við drögum sömu fjögur gildin frá hverri röð.</li>
+          <li><code>B.mean(axis=0)</code> gefur eitt meðaltal fyrir hvern nema.</li>
+          <li><code>B.mean(axis=1)</code> gefur eitt meðaltal fyrir hvern tíma.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="intro">Hvaða lögun þarf b að hafa til að leiðrétta hverja röð fyrir sig?</p>
+  </main>
+  <footer class="footer"><span>Kafli 1 · Gagnaúrvinnsla og tímaraðir</span><span class="slide-number"></span></footer>
+</section>
+
+<!-- 17–25 mín. Leiðið jöfnu línunnar út á töflunni. -->
+
+<section class="slide" data-title="Hver var spennan eftir þrjár sekúndur?">
+  <header class="banner">Gagnaúrvinnsla og tímaraðir</header>
+  <main>
+    <h2>Hver var spennan eftir þrjár sekúndur?</h2>
+    <svg id="two" role="img" aria-label="Tvær spennumælingar og áætlað gildi á milli þeirra." viewBox="0 0 1156 305"></svg>
+    <div class="controls" id="point">
+      <button class="nav-button">Mælingar</button>
+      <button class="nav-button">Draga línu</button>
+      <button class="nav-button">Lesa af línunni</button>
+    </div>
+    <p class="intro">Við mælum 1 V við 2 s og 7 V við 5 s. Hvaða forsendu þurfum við?</p>
+  </main>
+  <footer class="footer"><span>Kafli 1 · Gagnaúrvinnsla og tímaraðir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-title="Línuleg brúun">
+  <header class="banner">Gagnaúrvinnsla og tímaraðir</header>
+  <main>
+    <h2>Línuleg brúun</h2>
+    <p class="intro">Við gerum ráð fyrir föstum halla milli tveggja samliggjandi mælipunkta.</p>
+    <p class="formula">α = (t − tᵢ) / (tᵢ₊₁ − tᵢ)</p>
+    <p class="formula">y(t) = (1 − α) yᵢ + α yᵢ₊₁</p>
+    <ul>
+      <li>Við t = 3 s erum við komin þriðjung leiðarinnar frá 2 s til 5 s.</li>
+      <li>Því fæst y(3 s) = ⅔ · 1 V + ⅓ · 7 V = 3 V.</li>
+      <li>Hvað táknar α &gt; 1? Hvaða hætta fylgir því að nota sömu línu þar?</li>
+    </ul>
+  </main>
+  <footer class="footer"><span>Kafli 1 · Gagnaúrvinnsla og tímaraðir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-title="Óreglulegar mælingar á reglulegt net">
+  <header class="banner">Gagnaúrvinnsla og tímaraðir</header>
+  <main>
+    <h2>Óreglulegar mælingar á reglulegt net</h2>
+    <p class="intro"><a href="../../kaflar/gagnaurvinnsla/verkefni-2/" target="_blank" rel="noopener">Verkefni 2</a> · Tímabilin milli spennumælinga eru mislöng.</p>
+    <pre>from scipy.interpolate import interp1d
+
+t = np.linspace(t_irreg[0], t_irreg[-1], 500)
+y_lin = np.interp(t, t_irreg, series_irreg)
+f = interp1d(t_irreg, series_irreg, kind=&quot;cubic&quot;)
+y_cub = f(t)</pre>
+    <ul>
+      <li>Tímarnir í <code>t_irreg</code> eru í vaxandi röð. Við höldum okkur innan mælibilsins.</li>
+      <li>Við fáum 500 gildi úr 51 mælingu. Hversu margar nýjar mælingar höfum við gert?</li>
+    </ul>
+  </main>
+  <footer class="footer"><span>Kafli 1 · Gagnaúrvinnsla og tímaraðir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-title="Er sléttari ferill alltaf betri?">
+  <header class="banner">Gagnaúrvinnsla og tímaraðir</header>
+  <main>
+    <h2>Er sléttari ferill alltaf betri?</h2>
+    <svg id="interp" role="img" aria-label="Spennumælingar úr verkefni 2 og brúun milli þeirra." viewBox="0 0 1156 305"></svg>
+    <div class="controls" id="method">
+      <button class="nav-button">Mælingar</button>
+      <button class="nav-button">Línuleg brúun</button>
+      <button class="nav-button">Þriðja stigs brúun</button>
+      <button class="nav-button">Bera saman</button>
+      <button class="nav-button">Frávik frá sin(t)</button>
+    </div>
+    <p class="intro">Hvar víkja ferlarnir mest frá sínusbylgjunni? Getur brúun fylgt suðinu?</p>
+  </main>
+  <footer class="footer"><span>Kafli 1 · Gagnaúrvinnsla og tímaraðir</span><span class="slide-number"></span></footer>
+</section>
+
+<!-- 25–35 mín. Teiknið liðina þrjá og summuna á töfluna. -->
+
+<section class="slide" data-title="Hvað gerir mælingar að tímaröð?">
+  <header class="banner">Gagnaúrvinnsla og tímaraðir</header>
+  <main>
+    <h2>Hvað gerir mælingar að tímaröð?</h2>
+    <p class="intro">Við mælum sömu stærð á tímum t₁, t₂, …, tₙ og varðveitum röð mælinganna.</p>
+    <div class="columns">
+      <div>
+        <h3>Tími og vísir</h3><pre>t = np.arange(1000) / 100
+print(t[:4])
+
+[0.   0.01 0.02 0.03]</pre><ul>
+          <li>Við 100 Hz líða 10 ms milli mælinga. Hve langur tími líður milli fyrstu og síðustu mælingar?</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Slembistærð og mæligildi</h3><ul>
+          <li>Yᵢ lýsir mögulegum útkomum mælingar númer i.</li>
+          <li>yᵢ er gildið sem við fengum í þessari tilteknu mælingu.</li>
+          <li>Hvað tapast ef við röðum gildunum eftir stærð?</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 1 · Gagnaúrvinnsla og tímaraðir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-title="Sömu mæligildi í annarri röð">
+  <header class="banner">Gagnaúrvinnsla og tímaraðir</header>
+  <main>
+    <h2>Sömu mæligildi í annarri röð</h2>
+    <svg id="shuffle" role="img" aria-label="Sama safn mæligilda í tímaröð og eftir stokkun." viewBox="0 0 1156 305"></svg>
+    <div class="controls" id="order">
+      <button class="nav-button">Tímaröð</button>
+      <button class="nav-button">Stokka gildin</button>
+      <button class="nav-button">Raða eftir stærð</button>
+    </div>
+    <p class="intro">Hvað verður um meðaltal, staðalfrávik og stuðlarit? Hvað verður um tengsl grannpunkta?</p>
+  </main>
+  <footer class="footer"><span>Kafli 1 · Gagnaúrvinnsla og tímaraðir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-title="Hvaða þættir mynda tímaröðina?">
+  <header class="banner">Gagnaúrvinnsla og tímaraðir</header>
+  <main>
+    <h2>Hvaða þættir mynda tímaröðina?</h2>
+    <p class="formula">yₜ = gₜ + sₜ + εₜ</p>
+    <ul>
+      <li><b>Leitni gₜ.</b> Núllstaða spennumælis rekur hægt þegar tækið hitnar.</li>
+      <li><b>Regluleg sveifla sₜ.</b> Snúningur mótors veldur endurtekinni truflun í mælingunni.</li>
+      <li><b>Suð εₜ.</b> Mæligildin eru breytileg jafnvel þótt við höldum aðstæðum föstum.</li>
+    </ul>
+    <p class="intro">Hvaða lið viljum við mæla ef markmiðið er að ákvarða snúningshraðann?</p>
+  </main>
+  <footer class="footer"><span>Kafli 1 · Gagnaúrvinnsla og tímaraðir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-title="Búum til tímaröð með þekktum eiginleikum">
+  <header class="banner">Gagnaúrvinnsla og tímaraðir</header>
+  <main>
+    <h2>Búum til tímaröð með þekktum eiginleikum</h2>
+    <pre>rng = np.random.default_rng(408)
+t = np.arange(1000) / 100
+g = 0.5 * t
+s = 2 * np.sin(2 * np.pi * t)
+e = rng.normal(0, 0.5, size=t.size)
+y = g + s + e</pre>
+    <ul>
+      <li>Hver er sveifluvíddin? Hve mörg sýni fást á hverri lotu?</li>
+      <li>Hvernig myndi grafið breytast ef við tvöfölduðum staðalfrávik suðsins?</li>
+    </ul>
+  </main>
+  <footer class="footer"><span>Kafli 1 · Gagnaúrvinnsla og tímaraðir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-title="Frá einstökum þáttum að mælingu">
+  <header class="banner">Gagnaúrvinnsla og tímaraðir</header>
+  <main>
+    <h2>Frá einstökum þáttum að mælingu</h2>
+    <svg id="model" role="img" aria-label="Leitni, sveifla, suð og summa þeirra." viewBox="0 0 1156 305"></svg>
+    <div class="controls" id="component">
+      <button class="nav-button">Leitni</button>
+      <button class="nav-button">Sveifla</button>
+      <button class="nav-button">Suð</button>
+      <button class="nav-button">Leitni og sveifla</button>
+      <button class="nav-button">Allir liðir</button>
+      <button class="nav-button">Tvöfalt suð</button>
+    </div>
+    <p class="intro">Halli leitninnar er 0,5 V/s. Hvers vegna mælum við stundum lægri spennu en sekúndu áður?</p>
+  </main>
+  <footer class="footer"><span>Kafli 1 · Gagnaúrvinnsla og tímaraðir</span><span class="slide-number"></span></footer>
+</section>
+
+<!-- 35–45 mín. Ræðið jafnvægi áður en eiginfylgnin er sýnd. -->
+
+<section class="slide" data-title="Hvenær er tímaröð í veiku jafnvægi?">
+  <header class="banner">Gagnaúrvinnsla og tímaraðir</header>
+  <main>
+    <h2>Hvenær er tímaröð í veiku jafnvægi?</h2>
+    <p class="intro">Fyrir slembiferli með endanlegt annað vægi gilda þá eftirfarandi skilyrði.</p>
+    <div class="columns">
+      <div>
+        <h3>Skilyrði</h3><p class="formula">E[Yₜ] = μ</p><p class="formula">Var(Yₜ) = σ²</p><p class="formula">Cov(Yₜ, Yₜ₊ₖ) = γ(k)</p>
+      </div>
+      <div>
+        <h3>Túlkun</h3><ul>
+          <li>Væntigildið breytist ekki með tíma.</li>
+          <li>Dreifnin er föst. Þetta er einnig skilyrðið á samdreifnina við k = 0.</li>
+          <li>Samdreifnin ræðst aðeins af töfinni k, óháð því hvar við byrjum.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="intro">Skilyrðin eiga við ferlið. Meðaltöl stuttra búta úr einni mælingu geta verið ólík.</p>
+  </main>
+  <footer class="footer"><span>Kafli 1 · Gagnaúrvinnsla og tímaraðir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-title="Hvaða ferli gætu verið í jafnvægi?">
+  <header class="banner">Gagnaúrvinnsla og tímaraðir</header>
+  <main>
+    <h2>Hvaða ferli gætu verið í jafnvægi?</h2>
+    <svg id="process" role="img" aria-label="Fjórar tímaraðir með ólík tölfræðileg einkenni." viewBox="0 0 1156 305"></svg>
+    <div class="controls" id="case">
+      <button class="nav-button">Röð A</button>
+      <button class="nav-button">Röð B</button>
+      <button class="nav-button">Röð C</button>
+      <button class="nav-button">Röð D</button>
+    </div>
+    <p class="intro">Berið saman fyrri og seinni helming. Breytist staðsetning gildanna, breidd dreifingarinnar eða hvorugt?</p>
+  </main>
+  <footer class="footer"><span>Kafli 1 · Gagnaúrvinnsla og tímaraðir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-title="Jafnvægi útilokar ekki fylgni">
+  <header class="banner">Gagnaúrvinnsla og tímaraðir</header>
+  <main>
+    <h2>Jafnvægi útilokar ekki fylgni</h2>
+    <div class="columns">
+      <div>
+        <h3>A og D eru í jafnvægi</h3><ul>
+          <li><b>A.</b> Óháð suð með sömu dreifingu á hverjum tíma.</li>
+          <li><b>D.</b> Við leggjum saman tvö samliggjandi suðgildi og deilum með √2. Grannpunktar deila einu suðgildi.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>B og C eru ekki í jafnvægi</h3><ul>
+          <li><b>B.</b> Við bættum beinni línu við suðið. Væntigildið breytist með tíma.</li>
+          <li><b>C.</b> Við margfölduðum suðið með vaxandi tölu. Dreifnin vex þótt væntigildið sé áfram núll.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="intro">Hvernig getum við mælt muninn á A og D?</p>
+  </main>
+  <footer class="footer"><span>Kafli 1 · Gagnaúrvinnsla og tímaraðir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-title="Eiginfylgni við töf k">
+  <header class="banner">Gagnaúrvinnsla og tímaraðir</header>
+  <main>
+    <h2>Eiginfylgni við töf k</h2>
+    <p class="intro">Við skoðum tengsl mælinga sem eru k tímaskrefum hvor frá annarri.</p>
+    <p class="formula">ρ(k) = γ(k) / γ(0)</p>
+    <pre>z = y - y.mean()
+k = 1
+r = np.dot(z[:-k], z[k:]) / np.dot(z, z)</pre>
+    <ul>
+      <li>Fyrir jákvæða töf pöruðum við saman tvær jafnlangar sneiðar. Hér er <code>r</code> mat á eiginfylgninni.</li>
+      <li>Við töf núll er ρ(0) = 1 ef dreifnin er jákvæð. Hvað fæst við töf eitt?</li>
+    </ul>
+  </main>
+  <footer class="footer"><span>Kafli 1 · Gagnaúrvinnsla og tímaraðir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-title="Hvítt suð og suð með eiginfylgni">
+  <header class="banner">Gagnaúrvinnsla og tímaraðir</header>
+  <main>
+    <h2>Hvítt suð og suð með eiginfylgni</h2>
+    <svg id="acf" role="img" aria-label="Metin eiginfylgni við tafir frá núlli upp í tólf tímaskref." viewBox="0 0 1156 305"></svg>
+    <div class="controls" id="acfChoice">
+      <button class="nav-button">A · Hvítt suð</button>
+      <button class="nav-button">D · Suð með eiginfylgni</button>
+      <button class="nav-button">Bera saman</button>
+    </div>
+    <p class="intro">Hvítt suð hefur enga eiginfylgni við k ≠ 0. Hvers vegna liggja punktarnir fyrir A þá ekki allir á núllinu fyrir k ≥ 1?</p>
+  </main>
+  <footer class="footer"><span>Kafli 1 · Gagnaúrvinnsla og tímaraðir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-title="Af hverju er ρ(1) = ½ í röð D?">
+  <header class="banner">Gagnaúrvinnsla og tímaraðir</header>
+  <main>
+    <h2>Af hverju er ρ(1) = ½ í röð D?</h2>
+    <p class="intro">Látum εₜ vera óháð suð með væntigildi núll og dreifni 1.</p>
+    <p class="formula">Yₜ = (εₜ₋₁ + εₜ) / √2</p>
+    <p class="formula">Yₜ₊₁ = (εₜ + εₜ₊₁) / √2</p>
+    <ul>
+      <li>Dreifni hvors gildis er (1 + 1) / 2 = 1.</li>
+      <li>Eini sameiginlegi liðurinn er εₜ / √2. Samdreifnin er því ½.</li>
+      <li>Við töf tvö skarast summurnar ekki lengur. Þá er ρ(2) = 0.</li>
+    </ul>
+  </main>
+  <footer class="footer"><span>Kafli 1 · Gagnaúrvinnsla og tímaraðir</span><span class="slide-number"></span></footer>
+</section>
+
+<!-- 45–55 mín. Leiðið út óvissu meðaltals og prófið mismunandi glugga. -->
+
+<section class="slide" data-title="Hvað vinnst með fleiri mælingum?">
+  <header class="banner">Gagnaúrvinnsla og tímaraðir</header>
+  <main>
+    <h2>Hvað vinnst með fleiri mælingum?</h2>
+    <p class="intro">Við mælum fasta spennu N sinnum. Hver mæling hefur staðalfrávik σ og mælivillurnar eru óháðar.</p>
+    <p class="formula">Ȳ = (Y₁ + Y₂ + ⋯ + Y<sub>N</sub>) / N</p>
+    <p class="formula">Var(Ȳ) = Nσ² / N² = σ² / N</p>
+    <p class="formula">σ<sub>Ȳ</sub> = σ / √N</p>
+    <p class="intro">Hversu margar mælingar þarf til að minnka staðalfrávikið tífalt miðað við eina mælingu?</p>
+  </main>
+  <footer class="footer"><span>Kafli 1 · Gagnaúrvinnsla og tímaraðir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-title="Tífalt minni óvissa krefst 100 mælinga">
+  <header class="banner">Gagnaúrvinnsla og tímaraðir</header>
+  <main>
+    <h2>Tífalt minni óvissa krefst 100 mælinga</h2>
+    <div class="columns">
+      <div>
+        <h3>Ein mæling hefur σ = 0,5 V</h3><ul>
+          <li>N = 1 gefur 0,5 V.</li>
+          <li>N = 4 gefur 0,25 V.</li>
+          <li>N = 25 gefur 0,10 V.</li>
+          <li>N = 100 gefur 0,05 V.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Hvað ef mælivillurnar fylgjast að?</h3><ul>
+          <li>Fyrir tvær mælingar með sömu dreifni og fylgni ρ fæst</li>
+        </ul><p class="formula">Var(Ȳ) = σ²(1 + ρ) / 2</p><ul>
+          <li>Ef ρ = 1 minnkar óvissan ekkert.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="intro">Getum við minnkað fasta skekkju í kvörðun mælisins með því að mæla oftar?</p>
+  </main>
+  <footer class="footer"><span>Kafli 1 · Gagnaúrvinnsla og tímaraðir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-title="Hlaupandi meðaltal">
+  <header class="banner">Gagnaúrvinnsla og tímaraðir</header>
+  <main>
+    <h2>Hlaupandi meðaltal</h2>
+    <p class="intro">Við færum glugga um eitt sæti í senn og reiknum meðaltal innan hans.</p>
+    <div class="columns">
+      <div>
+        <h3>Þrjú gildi í hverjum glugga</h3><pre>y = np.array([2, 4, 6, 8, 1])
+w = np.ones(3) / 3
+np.convolve(y, w, mode=&quot;valid&quot;)</pre><button class="nav-button answer">Sýna svar</button>
+        <div class="result"><pre>array([4., 6., 5.])</pre></div>
+      </div>
+      <div>
+        <h3>Hvað deila gluggarnir?</h3><p class="formula">(<b>2</b> + 4 + 6) / 3 = 4</p><p class="formula">(4 + 6 + <b>8</b>) / 3 = 6</p><ul>
+          <li>Gildin 4 og 6 koma fyrir í báðum summum.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="intro">Úttakið getur haft sterka eiginfylgni þótt inntakið sé hvítt suð.</p>
+  </main>
+  <footer class="footer"><span>Kafli 1 · Gagnaúrvinnsla og tímaraðir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-title="Hvar á tímaásnum liggur meðaltalið?">
+  <header class="banner">Gagnaúrvinnsla og tímaraðir</header>
+  <main>
+    <h2>Hvar á tímaásnum liggur meðaltalið?</h2>
+    <pre>M = 20
+w = np.ones(M) / M
+y_avg = np.convolve(y, w, mode=&quot;valid&quot;)
+t_avg = (t[:len(y_avg)] + t[M-1:]) / 2</pre>
+    <ul>
+      <li>Við notum aftur röðina með 1.000 gildum. Aðeins heilir gluggar komast að, svo úttakið hefur 1.000 − 20 + 1 = 981 gildi.</li>
+      <li>Fyrsti glugginn nær frá 0 til 0,19 s. Við teiknum meðaltalið við 0,095 s.</li>
+      <li>Hvað verður um 1 Hz sveiflu ef glugginn nær yfir heila lotu?</li>
+    </ul>
+  </main>
+  <footer class="footer"><span>Kafli 1 · Gagnaúrvinnsla og tímaraðir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-title="Hve mikið má slétta merkið?">
+  <header class="banner">Gagnaúrvinnsla og tímaraðir</header>
+  <main>
+    <h2>Hve mikið má slétta merkið?</h2>
+    <svg id="smooth" role="img" aria-label="Spennumæling og hlaupandi meðaltal með stillanlegri gluggalengd." viewBox="0 0 1156 305"></svg>
+    <div class="controls" id="windowSize">
+      <button class="nav-button">M = 1</button>
+      <button class="nav-button">M = 5</button>
+      <button class="nav-button">M = 20</button>
+      <button class="nav-button">M = 100</button>
+      <button class="nav-button">M = 200</button>
+    </div>
+    <p class="intro">Hvað hverfur ásamt suðinu þegar M vex úr 20 í 100?</p>
+  </main>
+  <footer class="footer"><span>Kafli 1 · Gagnaúrvinnsla og tímaraðir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-title="Hvert fór sveiflan?">
+  <header class="banner">Gagnaúrvinnsla og tímaraðir</header>
+  <main>
+    <h2>Hvert fór sveiflan?</h2>
+    <p class="intro">Meðaltal sínusbylgju yfir eina heila lotu er núll, sama hvar glugginn byrjar.</p>
+    <div class="columns">
+      <div>
+        <h3>M = 20</h3><ul>
+          <li>Glugginn spannar fimmtung úr lotu.</li>
+          <li>Við drögum úr suðinu og sjáum enn greinilega sveiflu.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>M = 100 eða 200</h3><ul>
+          <li>Glugginn inniheldur nákvæmlega eina eða tvær lotur.</li>
+          <li>Jákvæð og neikvæð frávik eyða hvert öðru. Eftir sitja leitni og sléttað suð.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="intro">Hvaða glugga mynduð þið velja til að meta leitnina? En til að mæla sveifluvíddina?</p>
+  </main>
+  <footer class="footer"><span>Kafli 1 · Gagnaúrvinnsla og tímaraðir</span><span class="slide-number"></span></footer>
+</section>
+
+<!-- 55–60 mín. Skoðið sömu mælingu og í upphafi. Látið nemendur velja þröskuld. -->
+
+<section class="slide" data-title="Aftur að mælingunni úr verkefni 3">
+  <header class="banner">Gagnaúrvinnsla og tímaraðir</header>
+  <main>
+    <h2>Aftur að mælingunni úr verkefni 3</h2>
+    <svg id="diff" role="img" aria-label="Upprunaleg mæling og mismunur samliggjandi gilda." viewBox="0 0 1156 305"></svg>
+    <div class="controls" id="difference">
+      <button class="nav-button">Mæling</button>
+      <button class="nav-button">np.diff(y)</button>
+      <button class="nav-button">Stækka fyrsta topp</button>
+      <button class="nav-button">Mismunur við fyrsta topp</button>
+    </div>
+    <p class="intro">Hvers vegna gefur einn stakur toppur bæði stórt jákvætt og stórt neikvætt gildi í mismunaröðinni?</p>
+  </main>
+  <footer class="footer"><span>Kafli 1 · Gagnaúrvinnsla og tímaraðir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-title="Tólf stórar breytingar en sex toppar">
+  <header class="banner">Gagnaúrvinnsla og tímaraðir</header>
+  <main>
+    <h2>Tólf stórar breytingar en sex toppar</h2>
+    <pre>dy = np.diff(y)
+i = np.flatnonzero(np.abs(dy) &gt; 1)
+print(i[:4])
+# [310 311 352 353]</pre>
+    <ul>
+      <li>Fyrsta stóra breytingin er <code>y[311] - y[310]</code> ≈ 2,02. Sú næsta er um −1,96. Hvaða stak mynduð þið skoða?</li>
+      <li>Hvernig myndi varanlegt stökk í núllstöðu birtast í mismunaröðinni?</li>
+    </ul>
+    <p class="intro"><a href="../../kaflar/gagnaurvinnsla/verkefni-3/" target="_blank" rel="noopener">Verkefni 3</a> · Finnið toppana og metið hvað ætti að koma í stað þeirra.</p>
+  </main>
+  <footer class="footer"><span>Kafli 1 · Gagnaúrvinnsla og tímaraðir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-title="Hvaða spurningu eigum við að spyrja fyrst?">
+  <header class="banner">Gagnaúrvinnsla og tímaraðir</header>
+  <main>
+    <h2>Hvaða spurningu eigum við að spyrja fyrst?</h2>
+    <p class="intro">Hvað í mælingunni skiptir máli fyrir eðlisfræðina sem við viljum rannsaka?</p>
+    <ul>
+      <li>Áður en við veljum stök þurfum við að vita hvað ásar fylkisins tákna.</li>
+      <li>Brúun gefur mat milli mælipunkta. Fjöldi óháðra mælinga helst óbreyttur.</li>
+      <li>Sléttun getur eytt einmitt þeirri sveiflu sem við leitum að. Skoðum því alltaf frumgögnin.</li>
+    </ul>
+    <p class="intro"><a href="../../kaflar/gagnaurvinnsla/verkefni-4/" target="_blank" rel="noopener">Verkefni 4</a> · Dularfull mæling &nbsp; · &nbsp; <a href="../../kaflar/gagnaurvinnsla/verkefni-5/" target="_blank" rel="noopener">Verkefni 5</a> · Listar, tvenndir og fylki</p>
+  </main>
+  <footer class="footer"><span>Kafli 1 · Gagnaúrvinnsla og tímaraðir</span><span class="slide-number"></span></footer>
+</section>
+
+</div></div></div>
+<div id="overview" aria-label="Yfirlit yfir glærur"><h2>Efnisyfirlit</h2><div id="overview-list"></div></div>
+<nav id="toolbar" aria-label="Glærustýring">
+  <a class="nav-button nav-link-button" href="../" title="Fyrirlestrarglærur">Glærur</a>
+  <button class="nav-button" id="prev" title="Fyrri glæra (←)" aria-label="Fyrri glæra">←</button>
+  <span id="counter" aria-live="polite"></span>
+  <button class="nav-button" id="next" title="Næsta glæra (→)" aria-label="Næsta glæra">→</button>
+  <button class="nav-button" id="overview-button" title="Efnisyfirlit (O)">Yfirlit</button>
+  <button class="nav-button" id="fullscreen" title="Allur skjár (F)">Allur skjár</button>
+  <button class="nav-button print-button" id="print" title="Prenta eða vista PDF">PDF</button>
+</nav>
+
+</body>
+</html>
