@@ -10,6 +10,11 @@
 <link rel="stylesheet" href="regression.css">
 <script defer src="../shared/slides.js"></script>
 <script defer src="regression.js"></script>
+<link rel="stylesheet" href="../shared/experiments.css">
+<script>window.MathJax = {options: {enableMenu: false}, chtml: {scale: 1}};</script>
+<script defer src="../../assets/mathjax/tex-mml-chtml.js"></script>
+<script defer src="../shared/experiments.js"></script>
+<script defer src="examples.js"></script>
 </head>
 <body>
 <div id="view"><div id="frame"><div id="deck">
@@ -28,48 +33,39 @@
     <p class="contact">Stofa 104, VR-III</p>
   </main>
 </section>
-<section class="slide" data-title="Markmið dagsins">
+
+<!-- 0–8 mín. Byrjið á mælingunni og biðjið um ágiskanir áður en besta línan er sýnd. -->
+
+<section class="slide" data-time="0–8" data-title="Hvað er góð lína?">
+  <header class="banner">Aðhvarfsgreining</header>
+  <main>
+    <h2>Hvað er góð lína?</h2>
+    <p class="intro">Við mælum kraft á vagn við mismunandi hröðun. Mælirinn sýnir örlítinn kraft jafnvel þegar ekkert togar í vagninn.</p>
+    <div class="math">\[F=ma+b\]</div>
+    <ul>
+      <li>Hvaða eðlisfræðilegu stærð gefur hallatala línunnar?</li>
+      <li>Hvað getum við lært af skurðpunkti hennar við lóðrétta ásinn?</li>
+    </ul>
+    <p class="prompt">Mynduð þið þvinga línuna í gegnum upphafspunktinn?</p>
+  </main>
+  <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="0–8" data-title="Markmið dagsins">
   <header class="banner">Aðhvarfsgreining</header>
   <main>
     <h2>Markmið dagsins</h2>
-    <p class="intro">Eftir daginn í dag viljum við:</p>
     <ul>
-      <li>Kynnast mismunandi aðferðum við aðhvarfsgreiningu og læra að beita þeim með verkfærum úr SciPy-forritasafninu.</li>
-      <li>Þekkja muninn á línulegum (e. linear regression) og ólínulegum aðhvarfsgreiningarverkefnum (e. non-linear regression).</li>
-      <li>Skilja í grófum dráttum muninn á bestunar- og aðhvarfsgreiningarverkefnum.</li>
+      <li>Velja líkan og skilgreina hvernig við metum samræmi þess við gögn.</li>
+      <li>Þekkja hvenær verkefni er línulegt í þeim stikum sem við leitum að og leysa það með aðferð minnstu fervika.</li>
+      <li>Kanna hvernig óvissa mælinga og val á upphafsgildum hafa áhrif á niðurstöðuna.</li>
     </ul>
+    <p class="prompt">Hvað þyrftum við að sjá til að hafna líkani sem virðist passa vel?</p>
   </main>
   <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
 </section>
-<section class="slide" data-title="Gagnleg hugtök">
-  <header class="banner">Aðhvarfsgreining</header>
-  <main>
-    <h2>Gagnleg hugtök</h2>
-    <div class="columns">
-      <div>
-        <h3>Aðferðir og hugtök</h3>
-        <ul>
-          <li>Munurinn á algrímum sem leita að há- eða lággildi</li>
-          <li>Línuleg verkefni og eiginleikar fylkja</li>
-          <li>Ástandstala fylkis (e. condition number)</li>
-          <li>Mikilvægi fyrstu ágiskunar</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Verkefni og SciPy</h3>
-        <ul>
-          <li>Dæmi um aðhvarfsgreiningarverkefni</li>
-          <li>Dæmi um bestunarverkefni</li>
-          <li>Hvað er keyword argument?</li>
-          <li>Hvernig virkar <code>scipy.optimize.leastsq</code>?</li>
-          <li>Hvernig virkar <code>scipy.optimize.curve_fit</code>?</li>
-        </ul>
-      </div>
-    </div>
-  </main>
-  <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
-</section>
-<section class="slide demo" data-title="Línuleg aðhvarfsgreining">
+
+<section data-time="0–8" class="slide demo" data-title="Línuleg aðhvarfsgreining">
   <header class="banner">Aðhvarfsgreining</header>
   <main>
     <h2>Línuleg aðhvarfsgreining</h2>
@@ -77,7 +73,7 @@
       <div class="plot-panel">
         <canvas id="plot" width="1000" height="500" role="img" aria-label="Punktar, lína og lóðrétt frávik frá líkani"></canvas>
         <div class="legend"><span class="key"><i class="dot"></i> Mælipunktar</span><span class="key"><i class="line"></i> Líkan</span><span class="key"><i class="resid"></i> Frávik</span></div>
-        <p class="caption">Tilbúin gögn. Prófið að lágmarka summu fervika með því að breyta hallatölunni og skurðpunktinum.</p>
+        <p class="caption">Breytið hallatölu og skurðpunkti. Hve lágt kemst summan?</p>
       </div>
       <div class="demo-controls">
         <h3>Líkanið</h3>
@@ -97,7 +93,126 @@
   <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
 </section>
 
-<section class="slide" data-title="Verkefni 1: Aðferð minnstu fervika">
+<section class="slide" data-time="0–8" data-title="Hversu langt frá línunni?">
+  <header class="banner">Aðhvarfsgreining</header>
+  <main>
+    <h2>Hversu langt frá línunni?</h2>
+    <p class="intro">Lóðréttu strikin sýndu leifarnar. Við tökum hér sem gefið að óvissan í x sé hverfandi.</p>
+    <div class="math">\[e_i=y_i-f(x_i),\qquad R=\sum_{i=1}^{m} e_i^2\]</div>
+    <p class="prompt">Tvær leifar eru +2 og −2. Hver er summan? En kvaðratrót meðalfervikanna?</p>
+    <button class="nav-button answer" aria-expanded="false">Sýna svar</button>
+    <div class="solution">Summan er núll en \(\mathrm{RMSE}=\sqrt{(2^2+(-2)^2)/2}=2\). Með því að hefja leifarnar í annað veldi komum við í veg fyrir að þær eyði hver annarri.</div>
+  </main>
+  <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
+</section>
+
+<!-- 8–17 mín. Berið saman bestun og aðhvarfsgreiningu. Teiknið eina ítrun á töfluna. -->
+
+<section class="slide" data-time="8–17" data-title="Aðhvarfsgreining og bestun">
+  <header class="banner">Aðhvarfsgreining</header>
+  <main>
+    <h2>Aðhvarfsgreining og bestun</h2>
+    <div class="columns">
+      <div>
+        <h3>Aðhvarfsgreining</h3>
+        <ul>
+          <li>Hvaða gildi á massa og núllstöðu samræmast mælingunum best?</li>
+          <li>Við veljum líkan fyrir mælingarnar og gerum ráð fyrir tiltekinni hegðun mælivillna.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Bestun</h3>
+        <ul>
+          <li>Hvaða stikar gefa lægsta gildi á markfallinu \(R\)?</li>
+          <li>Við getum líka lágmarkað massa burðarvirkis án þess að máta líkan við gögn.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="prompt">Hvernig breytum við leit að hágildi í leit að lággildi?</p>
+  </main>
+  <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="8–17" data-title="Skref í átt að lággildi">
+  <header class="banner">Aðhvarfsgreining</header>
+  <main>
+    <h2>Skref í átt að lággildi</h2>
+    <p class="intro">Fyrir fall af einni breytu segir formerki afleiðunnar í hvora áttina fallið hækkar.</p>
+    <div class="math">\[x_{j+1}=x_j-\alpha R'(x_j)\]</div>
+    <ul>
+      <li>Prófum \(R(x)=(x-2)^2\). Þá er \(R'(x)=2(x-2)\).</li>
+      <li>Byrjum í \(x_0=5\) og veljum \(\alpha=0{,}25\).</li>
+    </ul>
+    <p class="prompt">Reiknið næstu tvö gildi á töflunni. Hvað ef við tvöföldum skrefstuðulinn?</p>
+    <button class="nav-button answer" aria-expanded="false">Sýna svar</button>
+    <div class="solution">Við fáum 3,5 og 2,75. Með stuðlinum 0,5 lendum við í lággildispunktinum í fyrsta skrefi.</div>
+  </main>
+  <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="8–17" data-title="Hve stórt má skrefið vera?">
+  <header class="banner">Aðhvarfsgreining</header>
+  <main>
+    <h2>Hve stórt má skrefið vera?</h2>
+    <div class="experiment" id="descent">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Bláa línan sýnir markfallið. Appelsínugulu punktarnir sýna leiðina frá upphafsgildinu 5."></canvas>
+        <figcaption>Bláa línan sýnir markfallið. Appelsínugulu punktarnir sýna leiðina frá upphafsgildinu 5.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Prófið α = 0,5 og α = 1. Hvað breytist?</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="8–17" data-title="Er fleygbogi línulegt líkan?">
+  <header class="banner">Aðhvarfsgreining</header>
+  <main>
+    <h2>Er fleygbogi línulegt líkan?</h2>
+    <div class="math">\[f(x)=ax^2+bx+c\]</div>
+    <p class="intro">Við köllum líkan línulegt í stikunum ef við getum skrifað það sem línulega samantekt þekktra falla.</p>
+    <div class="math">\[f(x)=\sum_{j=1}^n c_j f_j(x)\]</div>
+    <p class="prompt">Hvaða þrjú föll þurfum við hér? Hver þeirra ráðast af óþekktum stikum?</p>
+    <button class="nav-button answer" aria-expanded="false">Sýna svar</button>
+    <div class="solution">Grunnföllin eru \(x^2\), \(x\) og \(1\). Þau eru öll þekkt þegar x er gefið.</div>
+  </main>
+  <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="8–17" data-title="Hvað gerist ef tíðnin er óþekkt?">
+  <header class="banner">Aðhvarfsgreining</header>
+  <main>
+    <h2>Hvað gerist ef tíðnin er óþekkt?</h2>
+    <div class="columns">
+      <div>
+        <h3>Tíðnin er þekkt</h3>
+        <div class="math">\[A\sin(\omega t)+B\cos(\omega t)\]</div>
+        <ul>
+          <li>Við leitum að A og B.</li>
+          <li>Dálkana tvo má reikna áður en við skoðum mæligildin.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Tíðnin er óþekkt</h3>
+        <div class="math">\[A\sin(\omega t)+B\cos(\omega t)\]</div>
+        <ul>
+          <li>Nú leitum við líka að \(\omega\).</li>
+          <li>Fyrir hvert nýtt gildi á \(\omega\) breytast báðir dálkarnir.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="prompt">Gætum við leyst línulegt verkefni í hvert sinn sem við prófum nýja tíðni?</p>
+  </main>
+  <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
+</section>
+
+<!-- 17–31 mín. Setjið upp A og leiðið út normaljöfnurnar. Gefið eina mínútu til að reikna stikana. -->
+
+<section data-time="17–31" class="slide" data-title="Verkefni 1: Aðferð minnstu fervika">
   <header class="banner">Aðhvarfsgreining</header>
   <main>
     <h2>Verkefni 1: Aðferð minnstu fervika</h2>
@@ -119,13 +234,399 @@
       <div>
         <h3>Skref verkefnisins</h3>
         <ul>
-          <li>Finnið margliðu sem fer í gegnum fyrstu þrjá punktana. Er lausnin ótvíræð?</li>
+          <li>Finnið annars stigs margliðu sem fer í gegnum fyrstu þrjá punktana. Er lausnin ótvíræð?</li>
           <li>Teiknið gögnin með suði og fleygboga sem passar vel við þau.</li>
-          <li>Skilgreinið <i>f</i> með <code>kwargs</code> og reiknið summu fervika.</li>
-          <li>Prófið 10 gildi á <i>a</i> með <code>for</code>-lykkju. Hvernig finnum við bestu gildi allra stikanna?</li>
+          <li>Skilgreinið <i>f</i> með <code>**kwargs</code> og reiknið summu fervika.</li>
+          <li>Prófið tíu gildi á <i>a</i> í lykkju. Hvernig finnum við alla stikana í einu?</li>
         </ul>
       </div>
     </div>
+  </main>
+  <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="17–31" data-title="Fjórar mælingar, þrír stikar">
+  <header class="banner">Aðhvarfsgreining</header>
+  <main>
+    <h2>Fjórar mælingar, þrír stikar</h2>
+    <p class="intro">Röð í fylkinu svarar til einnar mælingar. Dálkur svarar til eins grunnfalls.</p>
+    <div class="math">\[A=\begin{pmatrix}0&amp;0&amp;1\\1&amp;1&amp;1\\4&amp;2&amp;1\\9&amp;3&amp;1\end{pmatrix},\quad \mathbf c=\begin{pmatrix}a\\b\\c\end{pmatrix},\quad \mathbf y=\begin{pmatrix}1.07\\3.90\\14.80\\26.80\end{pmatrix}\]</div>
+    <p class="prompt">Hvað táknar þriðja stakið í \(A\mathbf c\)?</p>
+    <button class="nav-button answer" aria-expanded="false">Sýna svar</button>
+    <div class="solution">Spá líkansins við \(x=2\) er \(4a+2b+c\). Leifin er mismunurinn á 14,80 og spánni.</div>
+  </main>
+  <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="17–31" data-title="Á hvaða vigra er leifavigurinn hornréttur?">
+  <header class="banner">Aðhvarfsgreining</header>
+  <main>
+    <h2>Á hvaða vigra er leifavigurinn hornréttur?</h2>
+    <p class="intro">Veljum dálk \(\mathbf a_j\) í A og breytum aðeins samsvarandi stika um h. Nýi leifavigurinn verður \(\mathbf e-h\mathbf a_j\).</p>
+    <div class="math">\[R(h)=\|\mathbf e\|^2-2h\mathbf a_j^T\mathbf e+h^2\|\mathbf a_j\|^2\]</div>
+    <ul>
+      <li>Í lággildi verður afleiðan við \(h=0\) að vera núll.</li>
+      <li>Því er \(\mathbf a_j^T\mathbf e=0\) fyrir sérhvern dálk.</li>
+    </ul>
+    <p class="prompt">Hvað leiðir af þessu ef öll stök eins dálks eru 1?</p>
+  </main>
+  <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="17–31" data-title="Normaljöfnurnar">
+  <header class="banner">Aðhvarfsgreining</header>
+  <main>
+    <h2>Normaljöfnurnar</h2>
+    <div class="math">\[A^T(\mathbf y-A\hat{\mathbf c})=\mathbf 0\]</div>
+    <div class="math">\[A^TA\hat{\mathbf c}=A^T\mathbf y\]</div>
+    <ul>
+      <li>Ef dálkarnir eru línulega óháðir er lausnin ótvíræð.</li>
+      <li>Ef fastaliður er í líkaninu er summa leifanna núll við óvegna mátun.</li>
+    </ul>
+    <p class="prompt">Hvers vegna er lítið gagn í að athuga eingöngu meðaltal leifanna?</p>
+  </main>
+  <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="17–31" data-title="Leysum verkefnið í NumPy">
+  <header class="banner">Aðhvarfsgreining</header>
+  <main>
+    <h2>Leysum verkefnið í NumPy</h2>
+    <pre>import numpy as np
+x = np.arange(4.)
+y = np.array([1.07, 3.90, 14.80, 26.80])
+A = np.column_stack((x**2, x, np.ones_like(x)))
+c, _, rank, s = np.linalg.lstsq(A, y, rcond=None)
+e = y - A @ c
+print(c, A.T @ e)</pre>
+    <p class="prompt">Hvaða þrjár tölur eigum við að sjá í síðari vigrinum?</p>
+    <button class="nav-button answer" aria-expanded="false">Sýna svar</button>
+    <div class="solution">Þær eiga að vera núll innan reikninákvæmni. Stikarnir eru 2,2925, 1,9315 og 0,7215.</div>
+  </main>
+  <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="17–31" data-title="Hvað gerist ef við breytum aðeins a?">
+  <header class="banner">Aðhvarfsgreining</header>
+  <main>
+    <h2>Hvað gerist ef við breytum aðeins a?</h2>
+    <div class="experiment" id="parabola">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Gögn úr verkefni 1. Neðri myndin sýnir summu fervika þegar aðeins stuðullinn við x² breytist."></canvas>
+        <figcaption>Gögn úr verkefni 1. Neðri myndin sýnir summu fervika þegar aðeins stuðullinn við x² breytist.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Hvar er lággildið ef b og c eru föst?</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="17–31" data-title="Hvenær verður mátunin viðkvæm?">
+  <header class="banner">Aðhvarfsgreining</header>
+  <main>
+    <h2>Hvenær verður mátunin viðkvæm?</h2>
+    <p class="intro">Tvær mælingar á línu gefa hallatöluna</p>
+    <div class="math">\[a=\frac{y_2-y_1}{x_2-x_1}.\]</div>
+    <p class="prompt">Breytum seinna mæligildinu um 0,01. Hversu mikið breytist hallatalan ef bilið milli x-gildanna er 1? En 0,001?</p>
+    <button class="nav-button answer" aria-expanded="false">Sýna svar</button>
+    <div class="solution">Breytingin er 0,01 í fyrra tilvikinu og 10 í því síðara. Lítill munur á mæligildum getur skipt sköpum þegar mælipunktarnir liggja þétt.</div>
+  </main>
+  <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="17–31" data-title="Svipuð gögn, ólíkar spár">
+  <header class="banner">Aðhvarfsgreining</header>
+  <main>
+    <h2>Svipuð gögn, ólíkar spár</h2>
+    <div class="experiment" id="sensitivity">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Bláa línan er viðmið. Appelsínugula línan fæst þegar við hliðrum seinni mælingunni lóðrétt."></canvas>
+        <figcaption>Bláa línan er viðmið. Appelsínugula línan fæst þegar við hliðrum seinni mælingunni lóðrétt.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Minnkið bilið milli mælinganna.</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="17–31" data-title="Ástandstala fylkis">
+  <header class="banner">Aðhvarfsgreining</header>
+  <main>
+    <h2>Ástandstala fylkis</h2>
+    <p class="intro">Ef dálkar A eru næstum línulega háðir er erfitt að greina áhrif eins stika frá áhrifum annars.</p>
+    <div class="math">\[\kappa_2(A)=\frac{\sigma_{\max}(A)}{\sigma_{\min}(A)}\]</div>
+    <pre>print(rank, s)
+print(np.linalg.cond(A))</pre>
+    <ul>
+      <li>Tölurnar í hlutfallinu eru kvaðratrætur stærsta og minnsta eigingildis \(A^TA\). Stór ástandstala varar við næmi fyrir truflunum.</li>
+      <li>Ef dálkar A eru línulega óháðir gildir \(\kappa_2(A^TA)=\kappa_2(A)^2\). Leysum því verkefnið beint með <code>lstsq</code>.</li>
+    </ul>
+  </main>
+  <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
+</section>
+
+<!-- 31–42 mín. Óvissa, vægi og leifar. Biðjið nemendur að túlka myndirnar áður en skipt er um líkan. -->
+
+<section class="slide" data-time="31–42" data-title="Eiga allar mælingar að vega jafnt?">
+  <header class="banner">Aðhvarfsgreining</header>
+  <main>
+    <h2>Eiga allar mælingar að vega jafnt?</h2>
+    <p class="intro">Tvö tæki mæla sömu spennu. Fyrra tækið gefur 4,0 ± 0,1 V og hitt 5,0 ± 0,5 V. Mælivillurnar eru óháðar.</p>
+    <div class="math">\[\chi^2(\mu)=\sum_i\left(\frac{y_i-\mu}{\sigma_i}\right)^2\]</div>
+    <p class="prompt">Hversu mikið vægi fær fyrri mælingin miðað við þá síðari?</p>
+    <button class="nav-button answer" aria-expanded="false">Sýna svar</button>
+    <div class="solution">Vægið er í öfugu hlutfalli við dreifnina. Hlutfallið er 25 á móti 1 og vegið meðaltal er 4,04 V.</div>
+  </main>
+  <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="31–42" data-title="Óvissa eins punkts breytir línunni">
+  <header class="banner">Aðhvarfsgreining</header>
+  <main>
+    <h2>Óvissa eins punkts breytir línunni</h2>
+    <div class="experiment" id="weights">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Strikin sýna eina staðalóvissu í hvora átt. Bláa línan er óvegin og sú appelsínugula er vegin."></canvas>
+        <figcaption>Strikin sýna eina staðalóvissu í hvora átt. Bláa línan er óvegin og sú appelsínugula er vegin.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Hvenær ráða aðrir punktar mestu um hallann?</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="31–42" data-title="Hvernig vigtum við í Python?">
+  <header class="banner">Aðhvarfsgreining</header>
+  <main>
+    <h2>Hvernig vigtum við í Python?</h2>
+    <p class="intro">Deilum hverri jöfnu með staðalóvissu viðkomandi mælingar. Vigurinn <code>sigma</code> hefur eitt gildi í hverri röð.</p>
+    <pre>Aw = A / sigma[:, None]
+yw = y / sigma
+c = np.linalg.lstsq(Aw, yw, rcond=None)[0]
+z = (y - A @ c) / sigma
+chi2 = z @ z</pre>
+    <p class="prompt">Hvers vegna deilum við með \(\sigma_i\) þótt vægið sé \(1/\sigma_i^2\)?</p>
+    <button class="nav-button answer" aria-expanded="false">Sýna svar</button>
+    <div class="solution">Við hefjum leifina í annað veldi í markfallinu. Þar kemur seinni þátturinn inn.</div>
+  </main>
+  <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="31–42" data-title="Leifarnar segja aðra sögu">
+  <header class="banner">Aðhvarfsgreining</header>
+  <main>
+    <h2>Leifarnar segja aðra sögu</h2>
+    <div class="experiment" id="residuals">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Sömu mælingar með tveimur líkönum. Neðra grafið sýnir mæligildi að frádreginni spá líkansins."></canvas>
+        <figcaption>Sömu mælingar með tveimur líkönum. Neðra grafið sýnir mæligildi að frádreginni spá líkansins.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Hvaða mynstur er eftir í leifunum?</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="31–42" data-title="Hvað segir kí-kvaðrat á hverja frígráðu?">
+  <header class="banner">Aðhvarfsgreining</header>
+  <main>
+    <h2>Hvað segir kí-kvaðrat á hverja frígráðu?</h2>
+    <p class="intro">Fyrir línulegt líkan með n óháðum dálkum, m mælingum og þekktum, óháðum Gauss-dreifðum villum skoðum við</p>
+    <div class="math">\[\chi^2_\nu=\frac{\chi^2}{m-n}.\]</div>
+    <ul>
+      <li>Ef líkanið er rétt er væntigildið einn. Dreifnin er \(2/(m-n)\).</li>
+      <li>Hátt gildi getur bent til rangs líkans eða vanmetinnar óvissu.</li>
+    </ul>
+    <p class="prompt">Í verkefni 1 höfum við fjórar mælingar og þrjá stika. Hve mikið segir ein frígráða okkur?</p>
+  </main>
+  <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
+</section>
+
+<!-- 42–55 mín. Ólínuleg mátun, upphafsgildi og SciPy. -->
+
+<section class="slide" data-time="42–55" data-title="Gauss-ferill með óþekkta breidd">
+  <header class="banner">Aðhvarfsgreining</header>
+  <main>
+    <h2>Gauss-ferill með óþekkta breidd</h2>
+    <div class="math">\[f(x)=A\exp\left[-\frac{(x-\mu)^2}{2\sigma^2}\right]+b\]</div>
+    <ul>
+      <li>A mælir hæð toppsins yfir bakgrunni b. Miðjan er í \(\mu\).</li>
+      <li>Við fjarlægðina \(\sigma\) frá miðju er hæðin um 61% af A.</li>
+    </ul>
+    <p class="prompt">Hvaða stika getum við fundið með línulegri aðhvarfsgreiningu ef miðja og breidd eru þekktar?</p>
+    <button class="nav-button answer" aria-expanded="false">Sýna svar</button>
+    <div class="solution">A og b. Dálkarnir eru þá þekktur Gauss-ferill og fastafallið 1.</div>
+  </main>
+  <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="42–55" data-title="Hvar er hálft hámark?">
+  <header class="banner">Aðhvarfsgreining</header>
+  <main>
+    <h2>Hvar er hálft hámark?</h2>
+    <div class="experiment" id="gaussian">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Strikalínan er í hálfri hæð yfir bakgrunni. Bilið milli punktanna tveggja er hálfgildisbreiddin."></canvas>
+        <figcaption>Strikalínan er í hálfri hæð yfir bakgrunni. Bilið milli punktanna tveggja er hálfgildisbreiddin.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Breytir hæð toppsins breidd hans?</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="42–55" data-title="Mátun með curve_fit">
+  <header class="banner">Aðhvarfsgreining</header>
+  <main>
+    <h2>Mátun með curve_fit</h2>
+    <p class="intro">Hér eru <code>x</code>, <code>y</code> og <code>dy</code> mælistaðir, mæligildi og staðalóvissa. Gerum ráð fyrir einum jákvæðum toppi.</p>
+    <pre>from scipy.optimize import curve_fit
+def peak(x, A, mu, width, b):
+    return b + A * np.exp(-0.5 * ((x - mu) / width)**2)
+
+guess = [np.ptp(y), x[np.argmax(y)], 1., y.min()]
+p, cov = curve_fit(peak, x, y, p0=guess, sigma=dy,
+                   absolute_sigma=True,
+                   bounds=([0, -np.inf, 1e-8, -np.inf], np.inf))</pre>
+    <p class="prompt">Af hverju setjum við neðri mörk á breiddina?</p>
+  </main>
+  <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="42–55" data-title="Hvað merkja viðföngin?">
+  <header class="banner">Aðhvarfsgreining</header>
+  <main>
+    <h2>Hvað merkja viðföngin?</h2>
+    <div class="columns">
+      <div>
+        <h3>Nefnd viðföng</h3>
+        <ul>
+          <li><code>p0=guess</code> gefur upphafsgildin í sömu röð og stikarnir í fallinu.</li>
+          <li><code>absolute_sigma=True</code> lætur uppgefna óvissu ráða kvarða samdreifnifylkisins.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Sama kall með orðabók</h3>
+        <pre>opts = dict(p0=guess, sigma=dy,
+            absolute_sigma=True)
+p, cov = curve_fit(peak, x, y,
+                   **opts)</pre>
+        <ul>
+          <li><code>**opts</code> sendir hvert lykilorð og gildi þess sem nefnt viðfang.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="prompt">Hvaða skorðu úr síðasta dæmi slepptum við hér?</p>
+  </main>
+  <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="42–55" data-title="Óvissa stikanna">
+  <header class="banner">Aðhvarfsgreining</header>
+  <main>
+    <h2>Óvissa stikanna</h2>
+    <pre>dp = np.sqrt(np.diag(cov))
+rho = cov[0, 2] / (dp[0] * dp[2])</pre>
+    <ul>
+      <li>Hornalínan gefur mat á dreifni hvers stika. Önnur stök lýsa samdreifni.</li>
+      <li>Hér er <code>rho</code> mat á fylgni hæðar og breiddar.</li>
+      <li>Fyrir ólínuleg líkön byggist matið á línulegri nálgun við lausnina.</li>
+    </ul>
+    <p class="prompt">Ef við mælum aðeins nálægt toppnum, hvað vitum við þá um breidd hans?</p>
+  </main>
+  <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="42–55" data-title="Hvað ef við byrjum á rangri tíðni?">
+  <header class="banner">Aðhvarfsgreining</header>
+  <main>
+    <h2>Hvað ef við byrjum á rangri tíðni?</h2>
+    <div class="experiment" id="minima">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Við mátum sin(2πft) við tveggja sekúndna röð. Neðra grafið sýnir summu fervika sem fall af tíðni."></canvas>
+        <figcaption>Við mátum sin(2πft) við tveggja sekúndna röð. Neðra grafið sýnir summu fervika sem fall af tíðni.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Leitið að fleiri en einu lággildi.</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="42–55" data-title="Hvaða fall á að nota?">
+  <header class="banner">Aðhvarfsgreining</header>
+  <main>
+    <h2>Hvaða fall á að nota?</h2>
+    <div class="columns">
+      <div>
+        <h3>Línulegt í stikunum</h3>
+        <ul>
+          <li><code>scipy.linalg.lstsq</code> tekur við fylki og mælivigri.</li>
+          <li><code>scipy.stats.linregress</code> hentar þegar máta á beina línu við eina skýribreytu.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Ólínulegt í stikunum</h3>
+        <ul>
+          <li><code>curve_fit</code> tekur við líkaninu og mælingunum.</li>
+          <li><code>scipy.optimize.leastsq</code> tekur við falli sem skilar leifavigri. Við skilgreinum sjálf hvernig leifarnar eru reiknaðar.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="prompt">Hvað glatast ef við skilum aðeins summu fervikanna í stað leifavigursins?</p>
+  </main>
+  <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
+</section>
+
+<!-- 55–60 mín. Endið á ákvörðun um líkan og verkefnavali. -->
+
+<section class="slide" data-time="55–60" data-title="Frá einum toppi að tveimur">
+  <header class="banner">Aðhvarfsgreining</header>
+  <main>
+    <h2>Frá einum toppi að tveimur</h2>
+    <p class="intro"><a href="../../kaflar/adhvarfsgreining/verkefni-2/" target="_blank" rel="noopener">Verkefni 2</a> fjallar um summu tveggja Gauss-ferla.</p>
+    <div class="math">\[f(x)=A_1e^{-x^2/(2\sigma_1^2)}+A_2e^{-x^2/(2\sigma_2^2)}\]</div>
+    <p class="prompt">Ef við víxlum bæði hæð og breidd ferlanna, hvað verður um spána? Hvað gerist ef breiddirnar eru jafnar?</p>
+    <button class="nav-button answer" aria-expanded="false">Sýna svar</button>
+    <div class="solution">Við víxlun fæst sama spá. Ef breiddirnar eru jafnar getum við aðeins metið summu hæðanna, jafnvel með fullkomnum mælingum.</div>
+  </main>
+  <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="55–60" data-title="Hvað mynduð þið gera næst?">
+  <header class="banner">Aðhvarfsgreining</header>
+  <main>
+    <h2>Hvað mynduð þið gera næst?</h2>
+    <ul>
+      <li><a href="../../kaflar/adhvarfsgreining/verkefni-1/" target="_blank" rel="noopener">Verkefni 1</a> og <a href="../../kaflar/adhvarfsgreining/verkefni-3/" target="_blank" rel="noopener">Verkefni 3</a>. Setjið upp fylkið, reiknið stikana og sannreynið að leifavigurinn sé hornréttur á dálkana.</li>
+      <li><a href="../../kaflar/adhvarfsgreining/verkefni-2/" target="_blank" rel="noopener">Verkefni 2</a> og <a href="../../kaflar/adhvarfsgreining/verkefni-4/" target="_blank" rel="noopener">Verkefni 4</a>. Veljið upphafsgildi fyrir Gauss-ferla og kannið hvort ólík upphafsgildi gefi sömu niðurstöðu.</li>
+    </ul>
+    <p class="prompt">Snúum aftur að vagninum. Lína gegnum upphafspunktinn skilur eftir jákvæðar leifar við litla hröðun og neikvæðar við mikla. Hvað prófið þið fyrst?</p>
+    <button class="nav-button answer" aria-expanded="false">Sýna svar</button>
+    <div class="solution">Leyfum fastalið og athugum núllstöðu kraftmælisins sérstaklega. Skoðum síðan hvort mynstrið er enn til staðar.</div>
   </main>
   <footer class="footer"><span>Kafli 2 · Aðhvarfsgreining</span><span class="slide-number"></span></footer>
 </section>

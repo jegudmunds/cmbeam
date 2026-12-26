@@ -1,0 +1,181 @@
+/* Supplements to the common 1280 × 720 lecture layout. */
+main:has(.experiment) {
+  padding-top: 32px;
+}
+main:has(.experiment) h2 {
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+}
+main .intro,
+.prompt {
+  font-size: 27px;
+  line-height: 1.36;
+  margin: 0 0 19px;
+}
+.prompt {
+  margin-top: 22px;
+  color: var(--blue-dark);
+  font-weight: 560;
+}
+.columns .intro {
+  font-size: 24px;
+  margin-top: 16px;
+}
+main pre {
+  font: 24px/1.4 var(--font-code);
+  margin: 15px 0 20px;
+  padding: 15px 21px;
+  background: #eef4fc;
+  color: var(--blue-dark);
+  border-left: 4px solid var(--cyan);
+}
+.columns pre {
+  font-size: 21px;
+}
+.math {
+  font-size: 31px;
+  color: var(--blue-dark);
+  margin: 25px 0;
+}
+.columns .math {
+  font-size: 27px;
+}
+.math mjx-container[display='true'] {
+  margin: 0 !important;
+}
+main .answer {
+  font-size: 21px;
+  height: 42px;
+  color: var(--blue);
+  padding: 0 17px;
+}
+.solution {
+  margin-top: 14px;
+  font-size: 25px;
+  line-height: 1.35;
+  color: var(--ink);
+  padding: 12px 20px;
+  background: #eef8f9;
+  border-left: 4px solid var(--cyan);
+}
+.answer[aria-expanded='false'] + .solution {
+  visibility: hidden;
+}
+.experiment {
+  display: grid;
+  grid-template-columns: 728px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+.experiment figure {
+  margin: 0;
+}
+.experiment canvas {
+  display: block;
+  width: 728px;
+  height: 352px;
+  border: 0;
+  border-radius: 0;
+}
+.experiment figcaption {
+  font-size: 21px;
+  color: #46566e;
+  line-height: 1.35;
+  padding-top: 12px;
+}
+.settings {
+  border: 1px solid var(--line);
+  background: var(--canvas);
+  padding: 20px 22px;
+  border-radius: 8px;
+}
+.settings h3 {
+  font-size: 26px;
+  margin: 0 0 16px;
+  line-height: 1.23;
+}
+.settings label {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 21px;
+}
+.settings strong,
+.settings output {
+  font-variant-numeric: tabular-nums;
+}
+.settings input[type='range'] {
+  display: block;
+  width: 100%;
+  margin: 7px 0 12px;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+.settings .options {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 10px 0 12px;
+}
+.settings button {
+  font-size: 18px;
+  padding: 0 10px;
+  height: 37px;
+}
+.settings button[aria-pressed='true'] {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+.settings output {
+  display: block;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  font-size: 21px;
+  line-height: 1.32;
+  color: var(--blue-dark);
+  font-weight: 600;
+  white-space: pre-line;
+}
+@media print {
+  .answer {
+    display: none;
+  }
+  .answer[aria-expanded] + .solution {
+    visibility: visible;
+  }
+}
+.slide:not(.cover) main {
+  padding-top: 32px;
+}
+main h2 {
+  margin-bottom: 21px;
+  padding-bottom: 18px;
+}
+main li {
+  font-size: 27px;
+  line-height: 1.35;
+  margin-bottom: 18px;
+}
+main:has(.answer) .math {
+  margin: 18px 0;
+}
+main:has(.answer) .prompt {
+  margin: 16px 0 12px;
+}
+main pre {
+  font-size: 23px;
+  line-height: 1.33;
+}
+.solution {
+  margin-top: 10px;
+  padding: 10px 18px;
+  font-size: 24px;
+}
+.demo .caption {
+  margin-top: 9px;
+  font-size: 17px;
+}
+.demo .demo-controls {
+  padding: 16px 20px;
+}

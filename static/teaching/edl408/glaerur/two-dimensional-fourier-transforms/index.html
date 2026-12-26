@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EÐL408 – Tvívíðar Fourier-ummyndanir</title>
+<!-- Shared course typography, palette and slide layout. -->
+<link rel="stylesheet" href="../../assets/course.css">
+<link rel="stylesheet" href="../shared/slides.css">
+<script defer src="../shared/slides.js"></script>
+<link rel="stylesheet" href="../shared/experiments.css">
+<script>window.MathJax = {options: {enableMenu: false}, chtml: {scale: 1}};</script>
+<script defer src="../../assets/mathjax/tex-mml-chtml.js"></script>
+<script defer src="../shared/experiments.js"></script>
+<script defer src="examples.js"></script>
+</head>
+<body>
+<div id="view"><div id="frame"><div id="deck">
+
+<!-- To add a slide, duplicate a section and edit its content and data-title.
+     The shared runtime fills the slide number and updates navigation automatically. -->
+<section class="slide cover active" data-title="Tvívíðar Fourier-ummyndanir" aria-label="Titilsíða">
+  <header class="banner">Tvívíðar Fourier-ummyndanir</header>
+  <main>
+    <p class="kicker">Háskóli Íslands</p>
+    <h1>Stærðfræði fyrir<br>eðlisfræðinga II (EÐL408)</h1>
+    <p class="subtitle">Tvívíðar Fourier-ummyndanir</p>
+    <div class="accent-rule"></div>
+    <p class="name">Jón Emil Guðmundsson</p>
+    <p class="contact"><a href="mailto:jegudmunds@hi.is">jegudmunds@hi.is</a></p>
+    <p class="contact">Stofa 104, VR-III</p>
+  </main>
+</section>
+
+<!-- 0–9 mín. Byrjið á truflaðri mynd. Sýnið rófið eftir að nemendur hafa teiknað spá. -->
+
+<section class="slide" data-time="0–9" data-title="Getum við losnað við rendurnar?">
+  <header class="banner">Tvívíðar Fourier-ummyndanir</header>
+  <main>
+    <h2>Getum við losnað við rendurnar?</h2>
+    <div class="experiment" id="interference">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Reglulegar rendur leggjast yfir myndina. Skoðið tíðnirófið og prófið að fjarlægja eitt par af stuðlum."></canvas>
+        <figcaption>Reglulegar rendur leggjast yfir myndina. Skoðið tíðnirófið og prófið að fjarlægja eitt par af stuðlum.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Hvar leitum við að trufluninni?</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 5 · Tvívíðar Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="0–9" data-title="Markmið dagsins">
+  <header class="banner">Tvívíðar Fourier-ummyndanir</header>
+  <main>
+    <h2>Markmið dagsins</h2>
+    <ul>
+      <li>Spá fyrir um staðsetningu toppa í tvívíðu tíðnirófi út frá stefnu og bili milli randa.</li>
+      <li>Greina hvað stærð og fasi Fourier-stuðlanna segja um myndina.</li>
+      <li>Velja tíðnir sem við viljum halda eftir og kanna hvaða ummerki síunin skilur eftir.</li>
+    </ul>
+    <p class="prompt">Þegar við eyðum röndunum, getum við verið viss um að varðveita öll smáatriði myndarinnar?</p>
+  </main>
+  <footer class="footer"><span>Kafli 5 · Tvívíðar Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="0–9" data-title="Tvö hnit í stað eins">
+  <header class="banner">Tvívíðar Fourier-ummyndanir</header>
+  <main>
+    <h2>Tvö hnit í stað eins</h2>
+    <p class="intro">Í tímaröð segjum við hve margar lotur líða á sekúndu. Í mynd teljum við lotur á hverja lengdareiningu.</p>
+    <div class="math">\[g(x,y)=A\cos[2\pi(u_0 x+v_0 y)+\phi]\]</div>
+    <ul>
+      <li>\(u_0\) lýsir breytingu þegar við færum okkur í x-stefnu og \(v_0\) breytingu í y-stefnu.</li>
+      <li>Í dæmunum vex x til hægri og y upp. Í <code>imshow</code> setjum við röð 0 neðst með <code>origin="lower"</code>.</li>
+    </ul>
+    <p class="prompt">Ef \(v_0=0\), í hvaða átt liggja rendurnar?</p>
+  </main>
+  <footer class="footer"><span>Kafli 5 · Tvívíðar Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="0–9" data-title="Snúum grindinni">
+  <header class="banner">Tvívíðar Fourier-ummyndanir</header>
+  <main>
+    <h2>Snúum grindinni</h2>
+    <div class="experiment" id="grating">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Tölurnar telja lotur yfir breidd og hæð myndarinnar. Hægra megin sjást topparnir tveir í miðjuðu tíðnirófi."></canvas>
+        <figcaption>Tölurnar telja lotur yfir breidd og hæð myndarinnar. Hægra megin sjást topparnir tveir í miðjuðu tíðnirófi.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Prófið fyrst v = 0 og síðan u = 0.</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 5 · Tvívíðar Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="0–9" data-title="Rúmtíðnivigurinn er hornréttur á rendurnar">
+  <header class="banner">Tvívíðar Fourier-ummyndanir</header>
+  <main>
+    <h2>Rúmtíðnivigurinn er hornréttur á rendurnar</h2>
+    <p class="intro">Á einni ljósri rönd er fasinn fastur. Sé gengið eftir röndinni um \((\Delta x,\Delta y)\) fæst</p>
+    <div class="math">\[u_0\Delta x+v_0\Delta y=0.\]</div>
+    <ul>
+      <li>Fyrir \((u_0,v_0)=(3,4)\) er \((-4,3)\) stefna eftir röndinni.</li>
+      <li>Stærð vigursins er 5 lotur á lengdareiningu. Bilið þvert á rendurnar er því 1/5 úr lengdareiningu.</li>
+    </ul>
+    <p class="prompt">Fáum við annað mynstur ef við skiptum um formerki á báðum tíðnum og fasinn er núll?</p>
+    <button class="nav-button answer" aria-expanded="false">Sýna svar</button>
+    <div class="solution">Nei. Báðir vigrarnir lýsa sömu grind því \(\cos(-x)=\cos(x)\).</div>
+  </main>
+  <footer class="footer"><span>Kafli 5 · Tvívíðar Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<!-- 9–21 mín. Setjið upp kjarnann, reiknið ásana og teiknið tvö pör. -->
+
+<section class="slide" data-time="9–21" data-title="Samfelld ummyndun í tveimur víddum">
+  <header class="banner">Tvívíðar Fourier-ummyndanir</header>
+  <main>
+    <h2>Samfelld ummyndun í tveimur víddum</h2>
+    <p class="intro">Við mælum rúmtíðni í lotum á lengdareiningu. Þess vegna stendur \(2\pi\) inni í veldinu.</p>
+    <div class="math">\[F(u,v)=\iint f(x,y)e^{-i2\pi(ux+vy)}\,dx\,dy\]</div>
+    <div class="math">\[f(x,y)=\iint F(u,v)e^{i2\pi(ux+vy)}\,du\,dv\]</div>
+    <p class="prompt">Hvað gefur \(F(0,0)\)? Hvaða tengsl eru milli þess og meðalbirtu á svæði með þekkt flatarmál?</p>
+  </main>
+  <footer class="footer"><span>Kafli 5 · Tvívíðar Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="9–21" data-title="Ein ummyndun í hvora átt">
+  <header class="banner">Tvívíðar Fourier-ummyndanir</header>
+  <main>
+    <h2>Ein ummyndun í hvora átt</h2>
+    <div class="math">\[e^{-i2\pi(ux+vy)}=e^{-i2\pi ux}e^{-i2\pi vy}\]</div>
+    <p class="intro">Ummyndum fyrst hverja röð og síðan hvern dálk í útkomunni.</p>
+    <pre>import numpy as np
+rows = np.fft.fft(image, axis=1)
+both = np.fft.fft(rows, axis=0)
+print(np.allclose(both, np.fft.fft2(image)))</pre>
+    <p class="prompt">Þarf myndin sjálf að vera margfeldi tveggja einvíðra falla?</p>
+    <button class="nav-button answer" aria-expanded="false">Sýna svar</button>
+    <div class="solution">Nei. Það er kjarni ummyndunarinnar sem þáttast. Þetta gildir um hvaða mynd sem er.</div>
+  </main>
+  <footer class="footer"><span>Kafli 5 · Tvívíðar Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="9–21" data-title="Hvaða vísir tilheyrir hvorum ás?">
+  <header class="banner">Tvívíðar Fourier-ummyndanir</header>
+  <main>
+    <h2>Hvaða vísir tilheyrir hvorum ás?</h2>
+    <p class="intro">Myndin <code>image[m, n]</code> hefur M raðir og N dálka. Röð m svarar til y-hnits en dálkur n til x-hnits.</p>
+    <div class="math">\[F[k,\ell]=\sum_{m=0}^{M-1}\sum_{n=0}^{N-1}f[m,n]e^{-i2\pi(km/M+\ell n/N)}\]</div>
+    <ul>
+      <li>k telur lotur í lóðrétta stefnu og \(\ell\) lotur í lárétta stefnu.</li>
+      <li>\(F[0,0]\) er summa allra gilda í myndinni.</li>
+    </ul>
+    <p class="prompt">Hvar er meðalbirtan í fylkinu eftir að við deilum með MN og beitum <code>fftshift</code>?</p>
+  </main>
+  <footer class="footer"><span>Kafli 5 · Tvívíðar Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="9–21" data-title="Rúmtíðni í réttum einingum">
+  <header class="banner">Tvívíðar Fourier-ummyndanir</header>
+  <main>
+    <h2>Rúmtíðni í réttum einingum</h2>
+    <pre>M, N = image.shape
+u = np.fft.fftshift(np.fft.fftfreq(N, d=dx))
+v = np.fft.fftshift(np.fft.fftfreq(M, d=dy))
+F = np.fft.fftshift(np.fft.fft2(image))</pre>
+    <ul>
+      <li>Látum N = 256 og \(\Delta x=0{,}25\) mm. Breiddin er þá 64 mm.</li>
+    </ul>
+    <p class="prompt">Toppur liggur 16 dálkum hægra megin við miðju. Hver er lárétta rúmtíðnin og hvert er bilið milli lóðréttra randa?</p>
+    <button class="nav-button answer" aria-expanded="false">Sýna svar</button>
+    <div class="solution">Tíðnin er 16/64 = 0,25 lotur/mm. Bilið er 4 mm eða 16 mynddílar.</div>
+  </main>
+  <footer class="footer"><span>Kafli 5 · Tvívíðar Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="9–21" data-title="Núlltíðnin færist, gögnin haldast">
+  <header class="banner">Tvívíðar Fourier-ummyndanir</header>
+  <main>
+    <h2>Núlltíðnin færist, gögnin haldast</h2>
+    <div class="experiment" id="shift">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Myndin er summa fasta og einnar grindar. Hægra megin sjást stærðir Fourier-stuðlanna með sama kvarða í báðum tilvikum."></canvas>
+        <figcaption>Myndin er summa fasta og einnar grindar. Hægra megin sjást stærðir Fourier-stuðlanna með sama kvarða í báðum tilvikum.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Finnið núlltíðnina fyrir og eftir hliðrun.</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 5 · Tvívíðar Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="9–21" data-title="Af hverju pör?">
+  <header class="banner">Tvívíðar Fourier-ummyndanir</header>
+  <main>
+    <h2>Af hverju pör?</h2>
+    <div class="math">\[A\cos(\theta+\phi)=\frac A2e^{i\phi}e^{i\theta}+\frac A2e^{-i\phi}e^{-i\theta}\]</div>
+    <p class="intro">Setjum \(\theta=2\pi(u_0x+v_0y)\). Annar liðurinn gefur topp í \((u_0,v_0)\) og hinn í \((-u_0,-v_0)\).</p>
+    <div class="math">\[F(-u,-v)=\overline{F(u,v)}\]</div>
+    <ul>
+      <li>Þetta er Hermitísk samhverfa raungildrar myndar.</li>
+      <li>Stuðullinn við núlltíðni er samoka sjálfum sér. Sama á við um ákveðna punkta á Nyquist-mörkunum.</li>
+    </ul>
+  </main>
+  <footer class="footer"><span>Kafli 5 · Tvívíðar Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<!-- 21–33 mín. Sýnið línuleika og fasahliðrun. Spyrjið um endurgerð áður en fasinn er fjarlægður. -->
+
+<section class="slide" data-time="21–33" data-title="Þrjár grindur á sömu mynd">
+  <header class="banner">Tvívíðar Fourier-ummyndanir</header>
+  <main>
+    <h2>Þrjár grindur á sömu mynd</h2>
+    <div class="experiment" id="sumGrids">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Hver grind bætir við einu pari. Breytið sveifluvídd síðustu grindarinnar án þess að breyta hinum tveimur."></canvas>
+        <figcaption>Hver grind bætir við einu pari. Breytið sveifluvídd síðustu grindarinnar án þess að breyta hinum tveimur.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Teljið pörin í rófinu.</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 5 · Tvívíðar Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="21–33" data-title="Búum til grind í NumPy">
+  <header class="banner">Tvívíðar Fourier-ummyndanir</header>
+  <main>
+    <h2>Búum til grind í NumPy</h2>
+    <pre>N = 128
+y, x = np.indices((N, N)) / N
+g = 2 * np.cos(2*np.pi*(3*x + 4*y) + np.pi/3)
+F = np.fft.fftshift(np.fft.fft2(g)) / N**2
+z = F[N//2 + 4, N//2 + 3]
+print(abs(z), np.angle(z, deg=True))</pre>
+    <p class="prompt">Hvaða tvær tölur búist þið við að fá? Hvað fæst ef við drögum 4 og 3 frá í stað þess að leggja við?</p>
+    <button class="nav-button answer" aria-expanded="false">Sýna svar</button>
+    <div class="solution">Stærðin er 1 í báðum tilvikum. Fasinn er fyrst 60° og síðan −60°.</div>
+  </main>
+  <footer class="footer"><span>Kafli 5 · Tvívíðar Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="21–33" data-title="Hvað verður um fasann við hliðrun?">
+  <header class="banner">Tvívíðar Fourier-ummyndanir</header>
+  <main>
+    <h2>Hvað verður um fasann við hliðrun?</h2>
+    <p class="intro">Ef við hliðrum mynd um \((a,b)\) án þess að breyta lögun hennar fæst</p>
+    <div class="math">\[g(x,y)=f(x-a,y-b)\]</div>
+    <div class="math">\[G(u,v)=e^{-i2\pi(ua+vb)}F(u,v).\]</div>
+    <ul>
+      <li>Margfaldarinn hefur tölugildið 1. Stærðarrófið helst því óbreytt.</li>
+      <li>Í stakræna dæminu hliðrum við um heilan fjölda mynddíla og látum það sem fer út um jaðar koma inn hinum megin.</li>
+    </ul>
+  </main>
+  <footer class="footer"><span>Kafli 5 · Tvívíðar Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="21–33" data-title="Sama stærðarróf, önnur staðsetning">
+  <header class="banner">Tvívíðar Fourier-ummyndanir</header>
+  <main>
+    <h2>Sama stærðarróf, önnur staðsetning</h2>
+    <div class="experiment" id="translate">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Berið saman stærð og fasa við mismunandi hliðrun. Í fasamyndinni táknar litur horn og daufir stuðlar eru myrkvaðir."></canvas>
+        <figcaption>Berið saman stærð og fasa við mismunandi hliðrun. Í fasamyndinni táknar litur horn og daufir stuðlar eru myrkvaðir.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Færið myndina til hægri.</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 5 · Tvívíðar Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="21–33" data-title="Hvað ræður lögun myndarinnar?">
+  <header class="banner">Tvívíðar Fourier-ummyndanir</header>
+  <main>
+    <h2>Hvað ræður lögun myndarinnar?</h2>
+    <div class="math">\[F(u,v)=|F(u,v)|e^{i\varphi(u,v)}\]</div>
+    <div class="columns">
+      <div>
+        <h3>Stærð</h3>
+        <ul>
+          <li>Hve mikið er af hverri grind?</li>
+          <li>Algengt er að teikna <code>np.log1p(np.abs(F))</code> svo að veikir stuðlar sjáist líka.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Fasi</h3>
+        <ul>
+          <li>Hvar liggja ljósar og dökkar rendur hverrar grindar?</li>
+          <li>Þar sem stærðin er núll hefur fasinn ekkert skilgreint gildi.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="prompt">Hvernig lítur myndin út ef við tökum stærðina úr einni mynd og fasann úr annarri?</p>
+  </main>
+  <footer class="footer"><span>Kafli 5 · Tvívíðar Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="21–33" data-title="Skiptum á fösum tveggja mynda">
+  <header class="banner">Tvívíðar Fourier-ummyndanir</header>
+  <main>
+    <h2>Skiptum á fösum tveggja mynda</h2>
+    <div class="experiment" id="exchange">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Veljið stærð og fasa óháð hvort öðru. Við endurgerðina er birtukvarðinn lagaður að útkomunni."></canvas>
+        <figcaption>Veljið stærð og fasa óháð hvort öðru. Við endurgerðina er birtukvarðinn lagaður að útkomunni.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Hvora myndina þekkið þið aftur?</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 5 · Tvívíðar Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="21–33" data-title="Endurgerð með andhverfri ummyndun">
+  <header class="banner">Tvívíðar Fourier-ummyndanir</header>
+  <main>
+    <h2>Endurgerð með andhverfri ummyndun</h2>
+    <pre>F = np.fft.fftshift(np.fft.fft2(image))
+z = np.fft.ifft2(np.fft.ifftshift(F))
+print(np.max(np.abs(z.imag)))
+print(np.allclose(z, image))</pre>
+    <ul>
+      <li><code>ifftshift</code> færir núlltíðnina aftur á réttan stað.</li>
+      <li>Ef við breytum rófinu skulum við skoða þvertöluhlutann áður en við tökum <code>z.real</code>.</li>
+    </ul>
+    <p class="prompt">Hvað gæti skýrt stóran þvertöluhluta?</p>
+    <button class="nav-button answer" aria-expanded="false">Sýna svar</button>
+    <div class="solution">Ef við eyðum aðeins öðrum toppnum í pari rofnar samhverfa rófsins.</div>
+  </main>
+  <footer class="footer"><span>Kafli 5 · Tvívíðar Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<!-- 33–47 mín. Síið sömu mynd með þremur grímum. Teiknið þversnið yfir skarpa brún. -->
+
+<section class="slide" data-time="33–47" data-title="Veljum tíðnir með grímu">
+  <header class="banner">Tvívíðar Fourier-ummyndanir</header>
+  <main>
+    <h2>Veljum tíðnir með grímu</h2>
+    <div class="math">\[G(u,v)=H(u,v)F(u,v)\]</div>
+    <pre>U, V = np.meshgrid(u, v)
+radius = np.hypot(U, V)
+H = radius &lt;= cutoff
+filtered = np.fft.ifft2(np.fft.ifftshift(H * F))</pre>
+    <ul>
+      <li>Hringur um miðjuna hleypir lágum rúmtíðnum í gegn.</li>
+      <li><code>cutoff</code> verður að vera í sömu einingum og u og v.</li>
+    </ul>
+    <p class="prompt">Hvenær verður hringur í raunverulegum tíðnihnitum að sporöskju ef við teiknum hann í fylkisvísum?</p>
+  </main>
+  <footer class="footer"><span>Kafli 5 · Tvívíðar Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="33–47" data-title="Hvaða smáatriði hverfa fyrst?">
+  <header class="banner">Tvívíðar Fourier-ummyndanir</header>
+  <main>
+    <h2>Hvaða smáatriði hverfa fyrst?</h2>
+    <div class="experiment" id="radial">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Vinstra megin sést upphaflega myndin. Hægra megin er síaða myndin. Í háhleypisíun táknar miðgrátt gildið núll."></canvas>
+        <figcaption>Vinstra megin sést upphaflega myndin. Hægra megin er síaða myndin. Í háhleypisíun táknar miðgrátt gildið núll.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Minnkið radíusinn smám saman.</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 5 · Tvívíðar Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="33–47" data-title="Síun og földun eru tengdar">
+  <header class="banner">Tvívíðar Fourier-ummyndanir</header>
+  <main>
+    <h2>Síun og földun eru tengdar</h2>
+    <div class="math">\[\mathcal F\{f*h\}=FH,\qquad h=\mathcal F^{-1}\{H\}\]</div>
+    <ul>
+      <li>Einn ljós punktur gefur okkur mynd af kjarnanum h eftir síun.</li>
+      <li>Þröng Gauss-sía í tíðnirúmi samsvarar breiðum Gauss-kjarna í myndrúmi.</li>
+      <li>Með <code>fft2</code> á óbreyttri myndstærð fæst hringföldun í báðar áttir.</li>
+    </ul>
+    <p class="prompt">Hvað gerist við ljósan punkt á vinstri jaðri ef við sléttum myndina þannig?</p>
+  </main>
+  <footer class="footer"><span>Kafli 5 · Tvívíðar Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="33–47" data-title="Getur sía búið til nýjar rendur?">
+  <header class="banner">Tvívíðar Fourier-ummyndanir</header>
+  <main>
+    <h2>Getur sía búið til nýjar rendur?</h2>
+    <div class="experiment" id="ringing">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Bláa línan er þversnið af ljósum fleti á dökkum grunni. Appelsínugult sýnir sniðið eftir síun með harðri eða mjúkri grímu."></canvas>
+        <figcaption>Bláa línan er þversnið af ljósum fleti á dökkum grunni. Appelsínugult sýnir sniðið eftir síun með harðri eða mjúkri grímu.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Skoðið sniðið yfir brúnina.</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 5 · Tvívíðar Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="33–47" data-title="Frá ljósopi að punktmynd">
+  <header class="banner">Tvívíðar Fourier-ummyndanir</header>
+  <main>
+    <h2>Frá ljósopi að punktmynd</h2>
+    <p class="intro">Í fjarsviði með einsleita lýsingu og föstum fasa er útslagið í hlutfalli við Fourier-ummynd ljósopsins P. Styrkurinn er í hlutfalli við annað veldi tölugildisins.</p>
+    <div class="math">\[I(\theta_x,\theta_y)\propto\left|\mathcal F\{P\}\!\left(\frac{\theta_x}{\lambda},\frac{\theta_y}{\lambda}\right)\right|^2\]</div>
+    <ul>
+      <li>Hér eru hornin lítil og gefin í radíönum.</li>
+      <li>Þvermál hringlaga ljósops er D. Fyrsti dimmi hringurinn liggur við \(\theta\simeq1{,}22\lambda/D\).</li>
+    </ul>
+    <p class="prompt">Hvað gerist ef við tvöföldum D en höldum bylgjulengdinni fastri?</p>
+  </main>
+  <footer class="footer"><span>Kafli 5 · Tvívíðar Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="33–47" data-title="Ljósop og beygjumynstur">
+  <header class="banner">Tvívíðar Fourier-ummyndanir</header>
+  <main>
+    <h2>Ljósop og beygjumynstur</h2>
+    <div class="experiment" id="pupil">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Vinstra megin er ljósopið. Hægra megin er miðja beygjumynstursins á lógaritmískum kvarða frá −45 dB upp í 0 dB."></canvas>
+        <figcaption>Vinstra megin er ljósopið. Hægra megin er miðja beygjumynstursins á lógaritmískum kvarða frá −45 dB upp í 0 dB.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Breytið stærð og lögun ljósopsins.</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 5 · Tvívíðar Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<!-- 47–55 mín. Greinið á milli tíðnileka og tíðnispeglunar. -->
+
+<section class="slide" data-time="47–55" data-title="Þegar jaðrarnir passa ekki saman">
+  <header class="banner">Tvívíðar Fourier-ummyndanir</header>
+  <main>
+    <h2>Þegar jaðrarnir passa ekki saman</h2>
+    <p class="intro">DFT lítur á myndina sem eina flís í óendanlegri röð mynda. Ef birtan stekkur við samskeytin myndast gervibrún.</p>
+    <div class="math">\[w[m,n]=w_y[m]\,w_x[n]\]</div>
+    <pre>wy = np.hanning(image.shape[0])
+wx = np.hanning(image.shape[1])
+windowed = image * wy[:, None] * wx[None, :]</pre>
+    <p class="prompt">Hvað tapast þegar við drögum úr vægi jaðranna? Hvenær væri slík gluggun óheppileg?</p>
+  </main>
+  <footer class="footer"><span>Kafli 5 · Tvívíðar Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="47–55" data-title="Heilar lotur og brot úr lotu">
+  <header class="banner">Tvívíðar Fourier-ummyndanir</header>
+  <main>
+    <h2>Heilar lotur og brot úr lotu</h2>
+    <div class="experiment" id="leak2">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Hægra megin er miðjað stærðarróf á lógaritmískum kvarða. Athugið bæði breidd toppanna og tíðnileka fjarri þeim."></canvas>
+        <figcaption>Hægra megin er miðjað stærðarróf á lógaritmískum kvarða. Athugið bæði breidd toppanna og tíðnileka fjarri þeim.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Prófið 8 og 8,5 lotur.</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 5 · Tvívíðar Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="47–55" data-title="Nyquist-mörk í tvær áttir">
+  <header class="banner">Tvívíðar Fourier-ummyndanir</header>
+  <main>
+    <h2>Nyquist-mörk í tvær áttir</h2>
+    <div class="math">\[|u|&lt;\frac{1}{2\Delta x},\qquad |v|&lt;\frac{1}{2\Delta y}\]</div>
+    <ul>
+      <li>Með jöfnu bili í báðar áttir er þetta ferningur í tíðnirúmi. Athugum hvorn þátt rúmtíðnivigursins fyrir sig.</li>
+      <li>Við fækkun mynddíla þarf fyrst að deyfa tíðnir sem nýja netið ræður ekki við.</li>
+    </ul>
+    <p class="prompt">Mynd er 32 dílar á breidd. Hvaða grind gefur sömu sýni og kósínusgrind með 19 lotum yfir breiddina?</p>
+    <button class="nav-button answer" aria-expanded="false">Sýna svar</button>
+    <div class="solution">Grind með 13 lotum. Tíðnivísirinn 19 jafngildir −13 á þessu neti og \(\cos(-x)=\cos(x)\).</div>
+  </main>
+  <footer class="footer"><span>Kafli 5 · Tvívíðar Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="47–55" data-title="Þegar fínar rendur verða grófar">
+  <header class="banner">Tvívíðar Fourier-ummyndanir</header>
+  <main>
+    <h2>Þegar fínar rendur verða grófar</h2>
+    <div class="experiment" id="alias2">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Sama grind á þéttu og gisnu neti. Hægra megin er hver mæling teiknuð sem heill dálkur svo sjáist hvaða sýni liggja fyrir."></canvas>
+        <figcaption>Sama grind á þéttu og gisnu neti. Hægra megin er hver mæling teiknuð sem heill dálkur svo sjáist hvaða sýni liggja fyrir.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Fækkið sýnum í lárétta stefnu.</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 5 · Tvívíðar Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<!-- 55–60 mín. Farið aftur á fyrstu mynd og ræðið kostnað þess að fjarlægja toppapar. -->
+
+<section class="slide" data-time="55–60" data-title="Aftur að röndóttu myndinni">
+  <header class="banner">Tvívíðar Fourier-ummyndanir</header>
+  <main>
+    <h2>Aftur að röndóttu myndinni</h2>
+    <p class="intro">Truflunin hefur 12 lotur í x-stefnu og 7 í y-stefnu. Rófið F er miðjað.</p>
+    <pre>m, n = np.array(F.shape) // 2
+G = F.copy()
+G[m + 7, n + 12] = 0
+G[m - 7, n - 12] = 0
+clean = np.fft.ifft2(np.fft.ifftshift(G))</pre>
+    <p class="prompt">Hvaða hluta upprunalegu myndarinnar eyddum við líka?</p>
+    <button class="nav-button answer" aria-expanded="false">Sýna svar</button>
+    <div class="solution">Við eyddum líka framlagi myndarinnar sjálfrar við þessar tvær tíðnir.</div>
+  </main>
+  <footer class="footer"><span>Kafli 5 · Tvívíðar Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="55–60" data-title="Hvað segjum við um óþekkta mynd?">
+  <header class="banner">Tvívíðar Fourier-ummyndanir</header>
+  <main>
+    <h2>Hvað segjum við um óþekkta mynd?</h2>
+    <ul>
+      <li><a href="../../kaflar/two-dimensional-fourier-transforms/verkefni-1/" target="_blank" rel="noopener">Verkefni 1</a>. Finnið stefnu og bil milli randa út frá toppunum. Sannreynið með mælingu í myndrúmi.</li>
+      <li><a href="../../kaflar/two-dimensional-fourier-transforms/verkefni-2/" target="_blank" rel="noopener">Verkefni 2</a>. Hliðrið mynd og kannið hvaða upplýsingar geymast í fasanum.</li>
+      <li><a href="../../kaflar/two-dimensional-fourier-transforms/verkefni-3/" target="_blank" rel="noopener">Verkefni 3</a>. Síið áður en þið fækkið sýnum. Berið saman við beina fækkun sýna.</li>
+    </ul>
+    <p class="prompt">Þið sjáið tvo bjarta punkta beint fyrir ofan og neðan miðju rófsins. Lýsið mynstrinu áður en þið skoðið myndina.</p>
+    <button class="nav-button answer" aria-expanded="false">Sýna svar</button>
+    <div class="solution">Láréttar rendur. Fjarlægð toppanna frá miðju gefur tíðnina en til að staðsetja rendurnar þurfum við fasann.</div>
+  </main>
+  <footer class="footer"><span>Kafli 5 · Tvívíðar Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+</div></div></div>
+<div id="overview" aria-label="Yfirlit yfir glærur"><h2>Efnisyfirlit</h2><div id="overview-list"></div></div>
+<nav id="toolbar" aria-label="Glærustýring">
+  <a class="nav-button nav-link-button" href="../" title="Fyrirlestrarglærur">Glærur</a>
+  <button class="nav-button" id="prev" title="Fyrri glæra (←)" aria-label="Fyrri glæra">←</button>
+  <span id="counter" aria-live="polite"></span>
+  <button class="nav-button" id="next" title="Næsta glæra (→)" aria-label="Næsta glæra">→</button>
+  <button class="nav-button" id="overview-button" title="Efnisyfirlit (O)">Yfirlit</button>
+  <button class="nav-button" id="fullscreen" title="Allur skjár (F)">Allur skjár</button>
+  <button class="nav-button print-button" id="print" title="Prenta eða vista PDF">PDF</button>
+</nav>
+
+</body>
+</html>

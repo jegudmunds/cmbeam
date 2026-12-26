@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EÐL408 – Tíðniróf og földun</title>
+<!-- Shared course typography, palette and slide layout. -->
+<link rel="stylesheet" href="../../assets/course.css">
+<link rel="stylesheet" href="../shared/slides.css">
+<script defer src="../shared/slides.js"></script>
+<link rel="stylesheet" href="../shared/experiments.css">
+<script>window.MathJax = {options: {enableMenu: false}, chtml: {scale: 1}};</script>
+<script defer src="../../assets/mathjax/tex-mml-chtml.js"></script>
+<script defer src="../shared/experiments.js"></script>
+<script defer src="examples.js"></script>
+</head>
+<body>
+<div id="view"><div id="frame"><div id="deck">
+
+<!-- To add a slide, duplicate a section and edit its content and data-title.
+     The shared runtime fills the slide number and updates navigation automatically. -->
+<section class="slide cover active" data-title="Tíðniróf og földun" aria-label="Titilsíða">
+  <header class="banner">Tíðniróf og földun</header>
+  <main>
+    <p class="kicker">Háskóli Íslands</p>
+    <h1>Stærðfræði fyrir<br>eðlisfræðinga II (EÐL408)</h1>
+    <p class="subtitle">Tíðniróf og földun</p>
+    <div class="accent-rule"></div>
+    <p class="name">Jón Emil Guðmundsson</p>
+    <p class="contact"><a href="mailto:jegudmunds@hi.is">jegudmunds@hi.is</a></p>
+    <p class="contact">Stofa 104, VR-III</p>
+  </main>
+</section>
+
+<!-- 0–9 mín. Teiknið inn- og úttak fyrir stakan púls. Berið saman margföldun og földun. -->
+
+<section class="slide" data-time="0–9" data-title="Hvernig bregst mælir við stuttum púlsi?">
+  <header class="banner">Tíðniróf og földun</header>
+  <main>
+    <h2>Hvernig bregst mælir við stuttum púlsi?</h2>
+    <div class="experiment" id="response">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Bláu strikin sýna tvo eins púlsa. Appelsínugula línan sýnir úttak mælis sem bregst við báðum á sama hátt."></canvas>
+        <figcaption>Bláu strikin sýna tvo eins púlsa. Appelsínugula línan sýnir úttak mælis sem bregst við báðum á sama hátt.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Hvað ef næsti púls kemur fyrr?</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 4 · Tíðniróf og földun</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="0–9" data-title="Markmið dagsins">
+  <header class="banner">Tíðniróf og földun</header>
+  <main>
+    <h2>Markmið dagsins</h2>
+    <ul>
+      <li>Reikna földun tveggja stuttra raða og túlka hvert úttaksgildi.</li>
+      <li>Útskýra hvenær margföldun í tíðnirúmi gefur sömu niðurstöðu og bein földun.</li>
+      <li>Hanna síu sem varðveitir sveifluna sem við viljum mæla og meta hvað sían gerir við suðið.</li>
+    </ul>
+    <p class="prompt">Hvaða eiginleika mælis þurfum við að þekkja til að spá fyrir um úttakið?</p>
+  </main>
+  <footer class="footer"><span>Kafli 4 · Tíðniróf og földun</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="0–9" data-title="Einn púls segir heila sögu">
+  <header class="banner">Tíðniróf og földun</header>
+  <main>
+    <h2>Einn púls segir heila sögu</h2>
+    <p class="intro">Látum \(h[n]\) vera svar kerfis við einingarpúlsi í \(n=0\).</p>
+    <div class="columns">
+      <div>
+        <h3>Línuleiki</h3>
+        <ul>
+          <li>Tvöfalt stærri púls gefur tvöfalt stærra svar.</li>
+          <li>Við getum lagt saman svör við einstökum púlsum.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Tímaóbreytni</h3>
+        <ul>
+          <li>Púls sem kemur k skrefum síðar gefur sama svar k skrefum síðar.</li>
+          <li>Svarið við honum er \(h[n-k]\).</li>
+        </ul>
+      </div>
+    </div>
+    <p class="prompt">Hvað fer úrskeiðis ef mælirinn mettast?</p>
+  </main>
+  <footer class="footer"><span>Kafli 4 · Tíðniróf og földun</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="0–9" data-title="Hvaða aðgerð eigum við við?">
+  <header class="banner">Tíðniróf og földun</header>
+  <main>
+    <h2>Hvaða aðgerð eigum við við?</h2>
+    <pre>import numpy as np
+x, h = np.array([1, 2, 3]), np.array([1, 1, 0])</pre>
+    <div class="columns">
+      <div>
+        <h3>Stakvís margföldun</h3>
+        <pre>x * h
+# [1, 2, 0]</pre>
+      </div>
+      <div>
+        <h3>Innfeldi</h3>
+        <pre>x @ h
+# 3</pre>
+      </div>
+    </div>
+    <p class="prompt">Hvað skilar <code>np.convolve(x, h)</code>?</p>
+    <button class="nav-button answer" aria-expanded="false">Sýna svar</button>
+    <div class="solution">Fimm stök. Földunin gefur [1, 3, 5, 3, 0]. Síðasta núllið er hluti af úttakinu.</div>
+  </main>
+  <footer class="footer"><span>Kafli 4 · Tíðniróf og földun</span><span class="slide-number"></span></footer>
+</section>
+
+<!-- 9–21 mín. Látið nemendur reikna einn dálk hver. Teiknið speglun kjarnans sérstaklega. -->
+
+<section class="slide" data-time="9–21" data-title="Skilgreining földunar">
+  <header class="banner">Tíðniróf og földun</header>
+  <main>
+    <h2>Skilgreining földunar</h2>
+    <p class="intro">Sýnið \(x[k]\) gefur framlagið \(x[k]h[n-k]\) við tíma n. Leggjum saman framlög frá öllum tímum.</p>
+    <div class="math">\[y[n]=(x*h)[n]=\sum_{k=-\infty}^{\infty}x[k]\,h[n-k]\]</div>
+    <ul>
+      <li>Höldum n föstu og látum k breytast. Þá lesum við kjarnann í öfugri röð.</li>
+      <li>Fyrir endanlegar raðir setjum við núll utan upphaflegu bilanna.</li>
+    </ul>
+    <p class="prompt">Hvaða liðir eru eftir þegar n = 0 og fyrsti vísir beggja raða er núll?</p>
+  </main>
+  <footer class="footer"><span>Kafli 4 · Tíðniróf og földun</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="9–21" data-title="Speglum, hliðrum og leggjum saman">
+  <header class="banner">Tíðniróf og földun</header>
+  <main>
+    <h2>Speglum, hliðrum og leggjum saman</h2>
+    <div class="experiment" id="slideSum">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Efst sjást x og hliðraði, speglaði kjarninn. Neðst sést földunin. Appelsínuguli punkturinn er summan við valið n."></canvas>
+        <figcaption>Efst sjást x og hliðraði, speglaði kjarninn. Neðst sést földunin. Appelsínuguli punkturinn er summan við valið n.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Færið n um eitt sæti í senn.</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 4 · Tíðniróf og földun</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="9–21" data-title="Prófum eina summu á töflunni">
+  <header class="banner">Tíðniróf og földun</header>
+  <main>
+    <h2>Prófum eina summu á töflunni</h2>
+    <p class="intro">Notum sömu raðir og á síðustu glæru. Fyrsti vísir er núll.</p>
+    <div class="math">\[x=[1,3,2,1],\quad h=[1,2,-1]\]</div>
+    <div class="math">\[y[2]=x[0]h[2]+x[1]h[1]+x[2]h[0]\]</div>
+    <p class="prompt">Hvað fæst ef við gleymum að snúa kjarnanum við?</p>
+    <button class="nav-button answer" aria-expanded="false">Sýna svar</button>
+    <div class="solution">Rétt röð gefur −1 + 6 + 2 = 7. Án speglunar fengjum við 1 + 6 − 2 = 5. Samhverfur kjarni hefði falið villuna.</div>
+  </main>
+  <footer class="footer"><span>Kafli 4 · Tíðniróf og földun</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="9–21" data-title="Hvað gerist við endana?">
+  <header class="banner">Tíðniróf og földun</header>
+  <main>
+    <h2>Hvað gerist við endana?</h2>
+    <div class="experiment" id="boundaries">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Daufu punktarnir sýna alla földunina. Bláu punktarnir eru gildin sem NumPy skilar fyrir valda stillingu."></canvas>
+        <figcaption>Daufu punktarnir sýna alla földunina. Bláu punktarnir eru gildin sem NumPy skilar fyrir valda stillingu.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Hvaða stök byggjast á heilum glugga?</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 4 · Tíðniróf og földun</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="9–21" data-title="Þrjár útgáfur af sömu földun">
+  <header class="banner">Tíðniróf og földun</header>
+  <main>
+    <h2>Þrjár útgáfur af sömu földun</h2>
+    <p class="intro">Gerum ráð fyrir að x hafi N stök og h hafi M stök, þar sem \(N\ge M\).</p>
+    <ul>
+      <li><code>full</code> skilar öllum \(N+M-1\) gildunum.</li>
+      <li><code>same</code> skilar N miðlægum gildum. Núll utan merkisins geta haft áhrif við endana.</li>
+      <li><code>valid</code> skilar \(N-M+1\) gildum þar sem allur kjarninn lendir á mælingum.</li>
+    </ul>
+    <p class="prompt">Af hverju lækkar hlaupandi meðaltal við endana á fastri röð með <code>same</code>?</p>
+    <button class="nav-button answer" aria-expanded="false">Sýna svar</button>
+    <div class="solution">Hluti vægisins lendir á núllum sem bætt var við utan raðarinnar.</div>
+  </main>
+  <footer class="footer"><span>Kafli 4 · Tíðniróf og földun</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="9–21" data-title="Frá summu að heildi">
+  <header class="banner">Tíðniróf og földun</header>
+  <main>
+    <h2>Frá summu að heildi</h2>
+    <div class="math">\[(f*g)(t)=\int_{-\infty}^{\infty} f(\tau)g(t-\tau)\,d\tau\]</div>
+    <ul>
+      <li>Heildunarbreytan er \(\tau\). Tíminn t velur einn punkt í úttakinu.</li>
+      <li>Ef bæði föllin eru tekin með skrefi \(\Delta t\) nálgum við heildið með summu rétthyrninga.</li>
+    </ul>
+    <pre>y = dt * np.convolve(f, g, mode="full")</pre>
+    <p class="prompt">Af hverju notuðum við engan þátt dt þegar við reiknuðum hlaupandi meðaltal?</p>
+    <button class="nav-button answer" aria-expanded="false">Sýna svar</button>
+    <div class="solution">Þar skilgreindum við stakrænu vogtölurnar þannig að summa þeirra væri einn.</div>
+  </main>
+  <footer class="footer"><span>Kafli 4 · Tíðniróf og földun</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="9–21" data-title="Tvö kassaföll mynda þríhyrning">
+  <header class="banner">Tíðniróf og földun</header>
+  <main>
+    <h2>Tvö kassaföll mynda þríhyrning</h2>
+    <div class="experiment" id="overlap">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Bæði kassaföllin taka gildið 1 innan bilsins. Skyggða svæðið sýnir hvar þeir skarast. Neðri ferillinn gefur lengd skörunarinnar."></canvas>
+        <figcaption>Bæði kassaföllin taka gildið 1 innan bilsins. Skyggða svæðið sýnir hvar þeir skarast. Neðri ferillinn gefur lengd skörunarinnar.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Hvar er flatarmálið mest?</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 4 · Tíðniróf og földun</span><span class="slide-number"></span></footer>
+</section>
+
+<!-- 21–34 mín. Leiðið út földunarregluna og prófið of stutta FFT-lengd. -->
+
+<section class="slide" data-time="21–34" data-title="Hvaða Fourier-rithátt notum við?">
+  <header class="banner">Tíðniróf og földun</header>
+  <main>
+    <h2>Hvaða Fourier-rithátt notum við?</h2>
+    <p class="intro">Í 3. kafla var þátturinn \(1/(2\pi)\) í framummynduninni. Í þessum kafla færum við hann í andhverfu ummyndunina.</p>
+    <div class="math">\[F(\omega)=\int_{-\infty}^{\infty} f(t)e^{-i\omega t}\,dt\]</div>
+    <div class="math">\[f(t)=\frac{1}{2\pi}\int_{-\infty}^{\infty} F(\omega)e^{i\omega t}\,d\omega\]</div>
+    <p class="prompt">Nýja F er \(2\pi\) sinnum fyrri ummyndin. Breytir þetta tíðninni þar sem toppurinn liggur?</p>
+  </main>
+  <footer class="footer"><span>Kafli 4 · Tíðniróf og földun</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="21–34" data-title="Földun verður að margföldun">
+  <header class="banner">Tíðniróf og földun</header>
+  <main>
+    <h2>Földun verður að margföldun</h2>
+    <p class="intro">Setjum skilgreininguna inn í Fourier-heildið. Hér gerum við ráð fyrir að heildi tölugilda fallanna séu endanleg svo að víxla megi röð heildanna.</p>
+    <div class="math">\[Y(\omega)=\int f(\tau)\left[\int g(t-\tau)e^{-i\omega t}\,dt\right]d\tau\]</div>
+    <p class="intro">Setjum \(u=t-\tau\). Innra heildið verður \(e^{-i\omega\tau}G(\omega)\).</p>
+    <div class="math">\[Y(\omega)=G(\omega)\int f(\tau)e^{-i\omega\tau}\,d\tau=F(\omega)G(\omega)\]</div>
+    <p class="prompt">Hvernig sæjum við nú að röð fallanna í földun skiptir ekki máli?</p>
+  </main>
+  <footer class="footer"><span>Kafli 4 · Tíðniróf og földun</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="21–34" data-title="Hvers vegna skiptir lengdin máli í FFT?">
+  <header class="banner">Tíðniróf og földun</header>
+  <main>
+    <h2>Hvers vegna skiptir lengdin máli í FFT?</h2>
+    <p class="intro">DFT lýsir einni lotu í lotubundinni framlengingu. Við margföldun tveggja L staka rófa fæst hringföldun.</p>
+    <div class="math">\[y[n]=\sum_{k=0}^{L-1}x[k]h[(n-k)\bmod L]\]</div>
+    <ul>
+      <li>Ef niðurstaðan er lengri en L bætist endinn við byrjunina.</li>
+      <li>Veljum \(L\ge N+M-1\) og fyllum báðar raðir með núllum upp í L stök.</li>
+    </ul>
+    <p class="prompt">Hve mörg stök þarf ef við höfum 1.000 mælingar og kjarna með 51 staki?</p>
+  </main>
+  <footer class="footer"><span>Kafli 4 · Tíðniróf og földun</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="21–34" data-title="Þegar endinn bætist við byrjunina">
+  <header class="banner">Tíðniróf og földun</header>
+  <main>
+    <h2>Þegar endinn bætist við byrjunina</h2>
+    <div class="experiment" id="wrap">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Efri myndin sýnir beina földun raðanna [1, 3, 2, 1] og [1, 2, −1]. Neðri myndin sýnir niðurstöðuna með FFT."></canvas>
+        <figcaption>Efri myndin sýnir beina földun raðanna [1, 3, 2, 1] og [1, 2, −1]. Neðri myndin sýnir niðurstöðuna með FFT.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Prófið lengdir frá 4 upp í 8.</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 4 · Tíðniróf og földun</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="21–34" data-title="Földun með þremur ummyndunum">
+  <header class="banner">Tíðniróf og földun</header>
+  <main>
+    <h2>Földun með þremur ummyndunum</h2>
+    <pre>x = np.array([1, 3, 2, 1])
+h = np.array([1, 2, -1])
+L = len(x) + len(h) - 1
+X = np.fft.rfft(x, n=L)
+H = np.fft.rfft(h, n=L)
+y = np.fft.irfft(X * H, n=L)
+print(np.allclose(y, np.convolve(x, h)))</pre>
+    <p class="prompt">Hvers vegna tilgreinum við L líka í <code>irfft</code>?</p>
+    <button class="nav-button answer" aria-expanded="false">Sýna svar</button>
+    <div class="solution">Tvær raðir, önnur af sléttri lengd og hin af oddatölulengd, geta gefið jafnmarga stuðla í <code>rfft</code>.</div>
+  </main>
+  <footer class="footer"><span>Kafli 4 · Tíðniróf og földun</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="21–34" data-title="Er FFT alltaf fljótlegri?">
+  <header class="banner">Tíðniróf og földun</header>
+  <main>
+    <h2>Er FFT alltaf fljótlegri?</h2>
+    <div class="columns">
+      <div>
+        <h3>Bein földun</h3>
+        <ul>
+          <li>Um NM margfaldanir fyrir N og M staka raðir.</li>
+          <li>Þegar M er lítið vex vinnan nær línulega með N.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Földun með FFT</h3>
+        <ul>
+          <li>Tvær framummyndanir, stakvís margföldun og ein andhverf ummyndun.</li>
+          <li>Vinnan vex eins og \(L\log L\) fyrir hentuga lengd L.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="prompt"><a href="../../kaflar/tidnirof-og-foldun/verkefni-0/" target="_blank" rel="noopener">Verkefni 0</a> og <a href="../../kaflar/tidnirof-og-foldun/verkefni-2/" target="_blank" rel="noopener">Verkefni 2</a>. Hvaða tveimur lengdum mynduð þið breyta í tímamælingu? Hvernig kannið þið að svörin séu sambærileg?</p>
+  </main>
+  <footer class="footer"><span>Kafli 4 · Tíðniróf og földun</span><span class="slide-number"></span></footer>
+</section>
+
+<!-- 34–44 mín. Prófið púlsmæli með endanlegan viðbragðstíma. Sýnið áhrif diffrunar og sannreynið Parseval. -->
+
+<section class="slide" data-time="34–44" data-title="Hvað gerir hægvirkur mælir við hrörnun?">
+  <header class="banner">Tíðniróf og földun</header>
+  <main>
+    <h2>Hvað gerir hægvirkur mælir við hrörnun?</h2>
+    <div class="experiment" id="decay">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Blái ferillinn er veldisvísishrörnun með tímastuðulinn 1 s. Appelsínuguli ferillinn sýnir svar mælis sem var í hvíld fyrir t = 0."></canvas>
+        <figcaption>Blái ferillinn er veldisvísishrörnun með tímastuðulinn 1 s. Appelsínuguli ferillinn sýnir svar mælis sem var í hvíld fyrir t = 0.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Aukið tímastuðul mælisins.</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 4 · Tíðniróf og földun</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="34–44" data-title="Tvær hrörnanir í einni mælingu">
+  <header class="banner">Tíðniróf og földun</header>
+  <main>
+    <h2>Tvær hrörnanir í einni mælingu</h2>
+    <p class="intro">Látum inntakið vera \(e^{-t/\tau_s}\) og svörun mælisins \(e^{-t/\tau_m}/\tau_m\) fyrir \(t\ge0\). Bæði föllin séu núll fyrr.</p>
+    <div class="math">\[y(t)=\frac{\tau_s}{\tau_s-\tau_m}\left(e^{-t/\tau_s}-e^{-t/\tau_m}\right),\quad \tau_s\ne\tau_m\]</div>
+    <ul>
+      <li>Svarið byrjar í núlli. Tækið þarf tíma til að bregðast við.</li>
+      <li>Ef \(\tau_s=\tau_m=\tau\) fæst \(y(t)=(t/\tau)e^{-t/\tau}\) með markgildistöku.</li>
+    </ul>
+    <p class="prompt">Hvaða tímastuðull ræður lögun ferilsins seint í mælingunni?</p>
+  </main>
+  <footer class="footer"><span>Kafli 4 · Tíðniróf og földun</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="34–44" data-title="Afleiða í tíðnirúmi">
+  <header class="banner">Tíðniróf og földun</header>
+  <main>
+    <h2>Afleiða í tíðnirúmi</h2>
+    <p class="intro">Hlutheildum og gerum ráð fyrir að f hverfi í báða enda.</p>
+    <div class="math">\[\mathcal F\{f'\}=\left[f(t)e^{-i\omega t}\right]_{-\infty}^{\infty}+i\omega F(\omega)=i\omega F(\omega)\]</div>
+    <ul>
+      <li>Hver tíðni fær vægi í hlutfalli við \(|\omega|\).</li>
+      <li>Fyrir nægilega slétt föll gildir \((f*g)'=f'*g=f*g'\).</li>
+    </ul>
+    <p class="prompt">Af hverju geta örlitlar hraðar sveiflur ráðið mestu um tölulega afleiðu?</p>
+  </main>
+  <footer class="footer"><span>Kafli 4 · Tíðniróf og földun</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="34–44" data-title="Smávægileg truflun verður áberandi">
+  <header class="banner">Tíðniróf og földun</header>
+  <main>
+    <h2>Smávægileg truflun verður áberandi</h2>
+    <div class="experiment" id="derivative">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Efri ferillinn er 1 Hz sveifla með veiku viðbótarmerki. Neðri ferillinn er nákvæm afleiða summunnar."></canvas>
+        <figcaption>Efri ferillinn er 1 Hz sveifla með veiku viðbótarmerki. Neðri ferillinn er nákvæm afleiða summunnar.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Aukið tíðni truflunarinnar.</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 4 · Tíðniróf og földun</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="34–44" data-title="Regla Parsevals">
+  <header class="banner">Tíðniróf og földun</header>
+  <main>
+    <h2>Regla Parsevals</h2>
+    <p class="intro">Ef heildarorka merkisins er endanleg fæst með rithætti þessa kafla</p>
+    <div class="math">\[\int |f(t)|^2dt=\frac{1}{2\pi}\int |F(\omega)|^2d\omega.\]</div>
+    <p class="intro">Í NumPy með sjálfgefinni kvörðun fæst</p>
+    <div class="math">\[\sum_{n=0}^{N-1}|x_n|^2=\frac{1}{N}\sum_{k=0}^{N-1}|X_k|^2.\]</div>
+    <p class="prompt">Hvað þarf að leiðrétta ef við notum <code>rfft</code> og sleppum neikvæðu tíðnunum?</p>
+  </main>
+  <footer class="footer"><span>Kafli 4 · Tíðniróf og földun</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="34–44" data-title="Orkan fyrir og eftir síun">
+  <header class="banner">Tíðniróf og földun</header>
+  <main>
+    <h2>Orkan fyrir og eftir síun</h2>
+    <div class="experiment" id="energy">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Efri myndin sýnir merkið eftir síun. Neðri myndin sýnir framlag hverrar jákvæðrar tíðni og spegiltíðni hennar til meðalkvaðratsins."></canvas>
+        <figcaption>Efri myndin sýnir merkið eftir síun. Neðri myndin sýnir framlag hverrar jákvæðrar tíðni og spegiltíðni hennar til meðalkvaðratsins.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Færið efri tíðnimörkin niður.</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 4 · Tíðniróf og földun</span><span class="slide-number"></span></footer>
+</section>
+
+<!-- 44–56 mín. Berið saman kjarna bæði í tíma og tíðni. Veljið síu út frá tiltekinni mælingu. -->
+
+<section class="slide" data-time="44–56" data-title="Tíðnisvörun síu">
+  <header class="banner">Tíðniróf og földun</header>
+  <main>
+    <h2>Tíðnisvörun síu</h2>
+    <p class="intro">Ef við sendum eina tvinntölusveiflu inn í línulegt, tímaóbreytt kerfi fáum við</p>
+    <div class="math">\[e^{i\omega t}*h(t)=H(\omega)e^{i\omega t}.\]</div>
+    <ul>
+      <li>Stærðin \(|H|\) segir hvernig sveifluvíddin breytist. Fasinn segir hve mikið sveiflan hliðrast í fasa.</li>
+      <li>Lághleypisía deyfir háar tíðnir. Háhleypisía deyfir lágar tíðnir. Bandhleypisía hleypir völdu bili í gegn.</li>
+    </ul>
+    <p class="prompt">Hvað segir \(H(0)\) um áhrif síunnar á meðaltal merkisins?</p>
+  </main>
+  <footer class="footer"><span>Kafli 4 · Tíðniróf og földun</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="44–56" data-title="Hvar hefur hlaupandi meðaltal núllstöð?">
+  <header class="banner">Tíðniróf og földun</header>
+  <main>
+    <h2>Hvar hefur hlaupandi meðaltal núllstöð?</h2>
+    <p class="intro">Fyrir M sýni með jafnt vægi er svörunin summa veldisliða. Setjum \(\nu=f/f_s\).</p>
+    <div class="math">\[H(\nu)=\frac1M\sum_{n=0}^{M-1}e^{-i2\pi\nu n},\qquad |H(\nu)|=\left|\frac{\sin(\pi M\nu)}{M\sin(\pi\nu)}\right|\]</div>
+    <ul>
+      <li>Við núlltíðni gefur markgildið 1.</li>
+      <li>Fyrsta jákvæða núllstöðin er við \(f_s/M\) fyrir \(M&gt;1\).</li>
+    </ul>
+    <p class="prompt">Sýnatökutíðnin er 100 Hz. Hvaða M gefur fyrsta núll við 5 Hz?</p>
+    <button class="nav-button answer" aria-expanded="false">Sýna svar</button>
+    <div class="solution">Tuttugu sýni. Glugginn inniheldur þá nákvæmlega eina lotu.</div>
+  </main>
+  <footer class="footer"><span>Kafli 4 · Tíðniróf og földun</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="44–56" data-title="Frá kassaglugga að Hann-glugga">
+  <header class="banner">Tíðniróf og földun</header>
+  <main>
+    <h2>Frá kassaglugga að Hann-glugga</h2>
+    <div class="experiment" id="tukey">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Tukey-gluggi með stillanlegum brúnum. Þegar α = 0 fæst kassagluggi og við α = 1 fæst Hann-gluggi. Sýnatökutíðnin er 100 Hz."></canvas>
+        <figcaption>Tukey-gluggi með stillanlegum brúnum. Þegar α = 0 fæst kassagluggi og við α = 1 fæst Hann-gluggi. Sýnatökutíðnin er 100 Hz.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Hvernig breytast hliðartopparnir?</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 4 · Tíðniróf og földun</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="44–56" data-title="Sami gluggi, tvær ólíkar aðgerðir">
+  <header class="banner">Tíðniróf og földun</header>
+  <main>
+    <h2>Sami gluggi, tvær ólíkar aðgerðir</h2>
+    <div class="columns">
+      <div>
+        <h3>Gluggun fyrir rófgreiningu</h3>
+        <pre>w = np.hanning(len(x))
+X = np.fft.rfft(w * x)</pre>
+        <ul>
+          <li>Við margföldum stak fyrir stak til að minnka áhrif endanna á rófið.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Síun með földun</h3>
+        <pre>h = np.hanning(51)
+h = h / h.sum()
+y = np.convolve(x, h, "same")</pre>
+        <ul>
+          <li>Við færum kjarnann eftir merkinu. Summa vogtalna er einn.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="prompt">Hvað gerist í hvoru tilviki ef öll stök x eru 1?</p>
+  </main>
+  <footer class="footer"><span>Kafli 4 · Tíðniróf og földun</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="44–56" data-title="Hvaða síu veljum við?">
+  <header class="banner">Tíðniróf og földun</header>
+  <main>
+    <h2>Hvaða síu veljum við?</h2>
+    <div class="experiment" id="filters">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Merkið inniheldur 1, 5 og 16 Hz. Blátt sýnir inntak og appelsínugult úttak. Hér eru mörkin skörp í tíðnirúmi."></canvas>
+        <figcaption>Merkið inniheldur 1, 5 og 16 Hz. Blátt sýnir inntak og appelsínugult úttak. Hér eru mörkin skörp í tíðnirúmi.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Einangrið sveifluna við 5 Hz.</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 4 · Tíðniróf og földun</span><span class="slide-number"></span></footer>
+</section>
+
+<!-- 56–60 mín. Tveir og tveir ræða val á síu og hvernig meta megi áhrif hennar. -->
+
+<section class="slide" data-time="56–60" data-title="Prófun áður en við síum mælingu">
+  <header class="banner">Tíðniróf og földun</header>
+  <main>
+    <h2>Prófun áður en við síum mælingu</h2>
+    <ul>
+      <li>Sendið fast merki í gegnum síuna. Athugið sérstaklega miðjuna og báða enda.</li>
+      <li>Sendið einn púls í gegnum hana. Hvar liggur hámarkið og hve breitt er svarið?</li>
+      <li>Prófið sveiflu af þekktri tíðni. Berið hlutfall sveifluvíddanna saman við \(|H|\).</li>
+    </ul>
+    <p class="prompt">Ef sveifluvíddin helmingast, hvað gerist þá við framlag sveiflunnar til orkunnar?</p>
+    <button class="nav-button answer" aria-expanded="false">Sýna svar</button>
+    <div class="solution">Það verður fjórðungur af því sem áður var því orkan er í hlutfalli við annað veldi sveifluvíddar.</div>
+  </main>
+  <footer class="footer"><span>Kafli 4 · Tíðniróf og földun</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="56–60" data-title="Hvað á að varðveita?">
+  <header class="banner">Tíðniróf og földun</header>
+  <main>
+    <h2>Hvað á að varðveita?</h2>
+    <ul>
+      <li><a href="../../kaflar/tidnirof-og-foldun/verkefni-1/" target="_blank" rel="noopener">Verkefni 1</a>. Veljið Tukey-glugga og mælið bæði breidd aðaltopps og hæð fyrsta hliðartopps.</li>
+      <li><a href="../../kaflar/tidnirof-og-foldun/verkefni-2/" target="_blank" rel="noopener">Verkefni 2</a>. Berið beina földun saman við FFT. Gætið þess að bera saman sömu hluta úttaksins.</li>
+      <li><a href="../../kaflar/tidnirof-og-foldun/verkefni-3/" target="_blank" rel="noopener">Verkefni 3</a>. Skoðið hvernig orka bleiks suðs dreifist á tíðnir.</li>
+    </ul>
+    <p class="prompt">Í upphafi sáum við tvo púlsa renna saman í mælinum. Hvað þyrftum við að vita um tíðnisvörunina áður en við reyndum að skilja þá að?</p>
+  </main>
+  <footer class="footer"><span>Kafli 4 · Tíðniróf og földun</span><span class="slide-number"></span></footer>
+</section>
+
+</div></div></div>
+<div id="overview" aria-label="Yfirlit yfir glærur"><h2>Efnisyfirlit</h2><div id="overview-list"></div></div>
+<nav id="toolbar" aria-label="Glærustýring">
+  <a class="nav-button nav-link-button" href="../" title="Fyrirlestrarglærur">Glærur</a>
+  <button class="nav-button" id="prev" title="Fyrri glæra (←)" aria-label="Fyrri glæra">←</button>
+  <span id="counter" aria-live="polite"></span>
+  <button class="nav-button" id="next" title="Næsta glæra (→)" aria-label="Næsta glæra">→</button>
+  <button class="nav-button" id="overview-button" title="Efnisyfirlit (O)">Yfirlit</button>
+  <button class="nav-button" id="fullscreen" title="Allur skjár (F)">Allur skjár</button>
+  <button class="nav-button print-button" id="print" title="Prenta eða vista PDF">PDF</button>
+</nav>
+
+</body>
+</html>

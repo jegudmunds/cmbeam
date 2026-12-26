@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EÐL408 – Tíðniróf og Fourier-ummyndanir</title>
+<!-- Shared course typography, palette and slide layout. -->
+<link rel="stylesheet" href="../../assets/course.css">
+<link rel="stylesheet" href="../shared/slides.css">
+<script defer src="../shared/slides.js"></script>
+<link rel="stylesheet" href="../shared/experiments.css">
+<script>window.MathJax = {options: {enableMenu: false}, chtml: {scale: 1}};</script>
+<script defer src="../../assets/mathjax/tex-mml-chtml.js"></script>
+<script defer src="../shared/experiments.js"></script>
+<script defer src="examples.js"></script>
+</head>
+<body>
+<div id="view"><div id="frame"><div id="deck">
+
+<!-- To add a slide, duplicate a section and edit its content and data-title.
+     The shared runtime fills the slide number and updates navigation automatically. -->
+<section class="slide cover active" data-title="Tíðniróf og Fourier-ummyndanir" aria-label="Titilsíða">
+  <header class="banner">Tíðniróf og Fourier-ummyndanir</header>
+  <main>
+    <p class="kicker">Háskóli Íslands</p>
+    <h1>Stærðfræði fyrir<br>eðlisfræðinga II (EÐL408)</h1>
+    <p class="subtitle">Tíðniróf og Fourier-ummyndanir</p>
+    <div class="accent-rule"></div>
+    <p class="name">Jón Emil Guðmundsson</p>
+    <p class="contact"><a href="mailto:jegudmunds@hi.is">jegudmunds@hi.is</a></p>
+    <p class="contact">Stofa 104, VR-III</p>
+  </main>
+</section>
+
+<!-- 0–8 mín. Sýnið fyrst bylgjuna eina. Spyrjið um lotu áður en þið sýnið rófið. -->
+
+<section class="slide" data-time="0–8" data-title="Hvað leynist í sveiflunni?">
+  <header class="banner">Tíðniróf og Fourier-ummyndanir</header>
+  <main>
+    <h2>Hvað leynist í sveiflunni?</h2>
+    <div class="experiment" id="mixture">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Grunntíðnin er 3 Hz. Breytið styrk yfirtónsins og berið lögun bylgjunnar saman við tíðnirófið."></canvas>
+        <figcaption>Grunntíðnin er 3 Hz. Breytið styrk yfirtónsins og berið lögun bylgjunnar saman við tíðnirófið.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Hve margar tíðnir greinið þið?</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 3 · Tíðniróf og Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="0–8" data-title="Markmið dagsins">
+  <header class="banner">Tíðniróf og Fourier-ummyndanir</header>
+  <main>
+    <h2>Markmið dagsins</h2>
+    <ul>
+      <li>Lesa tíðni, sveifluvídd og fasa úr Fourier-stuðlum.</li>
+      <li>Reikna stutta Fourier-ummyndun á töflunni og tengja hvern lið við úttak <code>np.fft.fft</code>.</li>
+      <li>Greina á milli áhrifa mælitíma og sýnatökutíðni á rófið.</li>
+    </ul>
+    <p class="prompt">Hvernig getur ein sveifla birst sem tveir toppar? Hvenær geta tvær sveiflur litið út eins og ein?</p>
+  </main>
+  <footer class="footer"><span>Kafli 3 · Tíðniróf og Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="0–8" data-title="Hvað segir ein lota okkur?">
+  <header class="banner">Tíðniróf og Fourier-ummyndanir</header>
+  <main>
+    <h2>Hvað segir ein lota okkur?</h2>
+    <div class="math">\[y(t)=A\sin(2\pi f t+\psi),\qquad T_0=1/f\]</div>
+    <ul>
+      <li>A er sveifluvídd, f er tíðni í hertsum og \(\psi\) er fasahorn í radíönum.</li>
+      <li>Horntíðnin \(\omega=2\pi f\) mælir hve hratt fasahornið vex.</li>
+    </ul>
+    <p class="prompt">Hversu mikið seinkar 5 Hz bylgju ef við drögum \(\pi/2\) frá fasahorninu?</p>
+    <button class="nav-button answer" aria-expanded="false">Sýna svar</button>
+    <div class="solution">Fjórðung úr lotu. Lotan er 0,2 s og seinkunin því 0,05 s.</div>
+  </main>
+  <footer class="footer"><span>Kafli 3 · Tíðniróf og Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="0–8" data-title="Frá snúningi að sveiflu">
+  <header class="banner">Tíðniróf og Fourier-ummyndanir</header>
+  <main>
+    <h2>Frá snúningi að sveiflu</h2>
+    <div class="experiment" id="rotation">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Lárétta hnitið er kósínus hornsins og lóðrétta hnitið er sínus þess. Fylgið punktinum á bylgjunni."></canvas>
+        <figcaption>Lárétta hnitið er kósínus hornsins og lóðrétta hnitið er sínus þess. Fylgið punktinum á bylgjunni.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Færið hornið um heilan hring.</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 3 · Tíðniróf og Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<!-- 8–18 mín. Teiknið tvo vigra sem snúast í gagnstæðar áttir. Útskýrið formerki og kvörðun. -->
+
+<section class="slide" data-time="8–18" data-title="Af hverju tvær tíðnir?">
+  <header class="banner">Tíðniróf og Fourier-ummyndanir</header>
+  <main>
+    <h2>Af hverju tvær tíðnir?</h2>
+    <div class="math">\[e^{i\theta}=\cos\theta+i\sin\theta\]</div>
+    <div class="math">\[A\cos(\omega t+\phi)=\frac{A}{2}e^{i\phi}e^{i\omega t}+\frac{A}{2}e^{-i\phi}e^{-i\omega t}\]</div>
+    <ul>
+      <li>Vigrarnir snúast í gagnstæðar áttir. Þvertöluhlutarnir eyða hvor öðrum.</li>
+      <li>Hvort framlag um sig hefur lengd A/2.</li>
+    </ul>
+    <p class="prompt">Hvað breytist ef við skiptum úr kósínus yfir í sínus með sömu tíðni?</p>
+  </main>
+  <footer class="footer"><span>Kafli 3 · Tíðniróf og Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="8–18" data-title="Getum við búið til horn með sínusbylgjum?">
+  <header class="banner">Tíðniróf og Fourier-ummyndanir</header>
+  <main>
+    <h2>Getum við búið til horn með sínusbylgjum?</h2>
+    <div class="experiment" id="harmonics">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Blái ferillinn er hlutsumma Fourier-raðar fyrir kassabylgju. Strikalínan sýnir markgildið utan stökksins."></canvas>
+        <figcaption>Blái ferillinn er hlutsumma Fourier-raðar fyrir kassabylgju. Strikalínan sýnir markgildið utan stökksins.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Bætið við einum lið í senn.</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 3 · Tíðniróf og Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="8–18" data-title="Fourier-röð lotubundins merkis">
+  <header class="banner">Tíðniróf og Fourier-ummyndanir</header>
+  <main>
+    <h2>Fourier-röð lotubundins merkis</h2>
+    <p class="intro">Fyrir lotubundið fall með lotu \(T_0\) nægja heiltölumargfeldi af grunntíðninni \(1/T_0\).</p>
+    <div class="math">\[y(t)=\sum_{k=-\infty}^{\infty}c_k e^{i2\pi kt/T_0}\]</div>
+    <div class="math">\[c_k=\frac{1}{T_0}\int_0^{T_0}y(t)e^{-i2\pi kt/T_0}\,dt\]</div>
+    <p class="prompt">Setjið k = 0. Hvaða kunnuglegu stærð fáið þið?</p>
+  </main>
+  <footer class="footer"><span>Kafli 3 · Tíðniróf og Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="8–18" data-title="Samfelld Fourier-ummyndun">
+  <header class="banner">Tíðniróf og Fourier-ummyndanir</header>
+  <main>
+    <h2>Samfelld Fourier-ummyndun</h2>
+    <p class="intro">Þegar lotan lengist þéttast tíðnirnar. Í markinu kemur heildi í stað summu. Við notum hér rithátt 3. kafla.</p>
+    <div class="math">\[F(\omega)=\frac{1}{2\pi}\int_{-\infty}^{\infty} f(t)e^{-i\omega t}\,dt\]</div>
+    <div class="math">\[f(t)=\int_{-\infty}^{\infty} F(\omega)e^{i\omega t}\,d\omega\]</div>
+    <p class="prompt">Hvor jafnan inniheldur þáttinn \(1/(2\pi)\)? Í næsta kafla færum við hann yfir í andhverfu ummyndunina.</p>
+  </main>
+  <footer class="footer"><span>Kafli 3 · Tíðniróf og Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="8–18" data-title="Rauf í tíma og breidd í tíðni">
+  <header class="banner">Tíðniróf og Fourier-ummyndanir</header>
+  <main>
+    <h2>Rauf í tíma og breidd í tíðni</h2>
+    <div class="experiment" id="aperture">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Efri myndin sýnir rétthyrndan púls. Neðri myndin sýnir ummyndina deilda með gildi hennar við núlltíðni."></canvas>
+        <figcaption>Efri myndin sýnir rétthyrndan púls. Neðri myndin sýnir ummyndina deilda með gildi hennar við núlltíðni.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Tvöfaldið lengd púlsins.</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 3 · Tíðniróf og Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<!-- 18–32 mín. Reiknið einn stuðul með höndunum. Látið aðra röð nemenda finna núlltíðnina. -->
+
+<section class="slide" data-time="18–32" data-title="Frá samfelldum tíma að N sýnum">
+  <header class="banner">Tíðniróf og Fourier-ummyndanir</header>
+  <main>
+    <h2>Frá samfelldum tíma að N sýnum</h2>
+    <pre>import numpy as np
+fs = 16
+N = 80
+t = np.arange(N) / fs
+x = np.cos(2 * np.pi * 3 * t)</pre>
+    <ul>
+      <li>Tímaskrefið er \(\Delta t=1/f_s\). Síðasta sýnið er við \((N-1)\Delta t\).</li>
+      <li>Við endurtekningu raðarinnar líða \(T=N\Delta t=5\) s á milli fyrsta sýnis og þess næsta sem samsvarar því.</li>
+    </ul>
+    <p class="prompt">Hve margar lotur af 3 Hz sveiflu komast fyrir á þessum tíma?</p>
+  </main>
+  <footer class="footer"><span>Kafli 3 · Tíðniróf og Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="18–32" data-title="Strjál Fourier-ummyndun">
+  <header class="banner">Tíðniróf og Fourier-ummyndanir</header>
+  <main>
+    <h2>Strjál Fourier-ummyndun</h2>
+    <div class="math">\[X_k=\sum_{n=0}^{N-1}x_n e^{-i2\pi kn/N}\]</div>
+    <ul>
+      <li>Vísirinn n telur tímaskref. Á N skrefum fer snúningsþátturinn k hringi réttsælis í tvinntalnaplaninu.</li>
+      <li>Í hverju skrefi margföldum við sýnið með tvinntölu af lengd einn.</li>
+    </ul>
+    <p class="prompt">Hvað verður um veldisfallið þegar k = 0?</p>
+    <button class="nav-button answer" aria-expanded="false">Sýna svar</button>
+    <div class="solution">Það er 1 fyrir öll n. Því er \(X_0\) summa sýnanna og \(X_0/N\) meðaltal þeirra.</div>
+  </main>
+  <footer class="footer"><span>Kafli 3 · Tíðniróf og Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="18–32" data-title="Þegar vigrarnir leggjast saman">
+  <header class="banner">Tíðniróf og Fourier-ummyndanir</header>
+  <main>
+    <h2>Þegar vigrarnir leggjast saman</h2>
+    <div class="experiment" id="phasors">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Við margföldum átta sýni úr kósínusbylgju með snúningsþættinum. Vinstra megin eru sýnin, hægra megin hlutsummur í tvinntalnaplaninu."></canvas>
+        <figcaption>Við margföldum átta sýni úr kósínusbylgju með snúningsþættinum. Vinstra megin eru sýnin, hægra megin hlutsummur í tvinntalnaplaninu.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Prófið k = 2 og k = 3.</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 3 · Tíðniróf og Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="18–32" data-title="Fjórar mælingar á töflunni">
+  <header class="banner">Tíðniróf og Fourier-ummyndanir</header>
+  <main>
+    <h2>Fjórar mælingar á töflunni</h2>
+    <p class="intro"><a href="../../kaflar/tidnirof-og-fourier-ummyndanir/verkefni-0/" target="_blank" rel="noopener">Verkefni 0</a>. Reiknum ummyndunina fyrir fjögur tvinntölugildi.</p>
+    <div class="math">\[\begin{pmatrix}X_0\\X_1\\X_2\\X_3\end{pmatrix}=\begin{pmatrix}1&amp;1&amp;1&amp;1\\1&amp;-i&amp;-1&amp;i\\1&amp;-1&amp;1&amp;-1\\1&amp;i&amp;-1&amp;-i\end{pmatrix}\begin{pmatrix}1+2i\\3-i\\7i\\5\end{pmatrix}\]</div>
+    <p class="prompt">Leggið saman stökin fyrir \(X_0\). Notið síðan aðra röð fylkisins til að reikna \(X_1\).</p>
+    <button class="nav-button answer" aria-expanded="false">Sýna svar</button>
+    <div class="solution">\(X_0=9+8i\) og \(X_1=(1+2i)-i(3-i)-7i+5i=-3i\).</div>
+  </main>
+  <footer class="footer"><span>Kafli 3 · Tíðniróf og Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="18–32" data-title="Prófum allan vigurinn">
+  <header class="banner">Tíðniróf og Fourier-ummyndanir</header>
+  <main>
+    <h2>Prófum allan vigurinn</h2>
+    <pre>x = np.array([1+2j, 3-1j, 7j, 5])
+X = np.fft.fft(x)
+print(X)
+# [ 9.+8.j  0.-3.j -7.+10.j  2.-7.j]
+print(np.allclose(np.fft.ifft(X), x))</pre>
+    <div class="math">\[x_n=\frac{1}{N}\sum_{k=0}^{N-1}X_k e^{i2\pi kn/N}\]</div>
+    <p class="prompt">Hvernig breytast formerkið og kvörðunin þegar við förum til baka?</p>
+  </main>
+  <footer class="footer"><span>Kafli 3 · Tíðniróf og Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="18–32" data-title="Hvað gerir FFT hraðvirka?">
+  <header class="banner">Tíðniróf og Fourier-ummyndanir</header>
+  <main>
+    <h2>Hvað gerir FFT hraðvirka?</h2>
+    <p class="intro">Látum N vera slétta tölu. Tökum annars vegar sýnin með sléttum vísum og hins vegar þau með oddatöluvísum. Köllum ummyndirnar E og O.</p>
+    <div class="math">\[X_k=E_k+e^{-i2\pi k/N}O_k\]</div>
+    <div class="math">\[X_{k+N/2}=E_k-e^{-i2\pi k/N}O_k\]</div>
+    <ul>
+      <li>Við notum E og O tvisvar. Þegar N er veldi af tveimur má endurtaka skiptinguna niður í eitt stak.</li>
+      <li>Reiknivinnan vex þá eins og \(N\log_2 N\) í stað \(N^2\).</li>
+    </ul>
+  </main>
+  <footer class="footer"><span>Kafli 3 · Tíðniróf og Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<!-- 32–43 mín. Tíðniás, samhverfa og rétt kvörðun. Takið aftur upp 3 Hz dæmið. -->
+
+<section class="slide" data-time="32–43" data-title="Hvar eru neikvæðu tíðnirnar?">
+  <header class="banner">Tíðniróf og Fourier-ummyndanir</header>
+  <main>
+    <h2>Hvar eru neikvæðu tíðnirnar?</h2>
+    <pre>f = np.fft.fftfreq(8, d=1/8)
+# [0, 1, 2, 3, -4, -3, -2, -1]
+print(np.fft.fftshift(f))
+# [-4. -3. -2. -1.  0.  1.  2.  3.]</pre>
+    <ul>
+      <li>Fyrir heiltölugildi á n gefa \(k\) og \(k-N\) sama snúningsþátt.</li>
+      <li>Færum bæði tíðnivigurinn og stuðlana með <code>fftshift</code> þegar við teiknum miðjað róf.</li>
+    </ul>
+    <p class="prompt">Hvaða stak í upprunalegu röðinni svarar til −1 Hz?</p>
+  </main>
+  <footer class="footer"><span>Kafli 3 · Tíðniróf og Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="32–43" data-title="Raungildi og samhverfa">
+  <header class="banner">Tíðniróf og Fourier-ummyndanir</header>
+  <main>
+    <h2>Raungildi og samhverfa</h2>
+    <p class="intro">Fyrir raungild sýni gildir</p>
+    <div class="math">\[X_{N-k}=\overline{X_k},\qquad 1\le k&lt;N.\]</div>
+    <ul>
+      <li>Stærðir stuðlanna eru jafnar og fasarnir hafa gagnstæð formerki að heilum hringjum undanskildum.</li>
+      <li>Þegar N er slétt tala eiga núlltíðnin og Nyquist-tíðnin hvor um sig aðeins einn stuðul. Báðir eru raungildir.</li>
+    </ul>
+    <p class="prompt">Af hverju sáum við ekki þessa samhverfu í verkefni 0?</p>
+    <button class="nav-button answer" aria-expanded="false">Sýna svar</button>
+    <div class="solution">Tímaröðin í verkefninu inniheldur tvinntölur með þvertöluhluta sem er frábrugðinn núlli.</div>
+  </main>
+  <footer class="footer"><span>Kafli 3 · Tíðniróf og Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="32–43" data-title="Hvað breytist þegar fasinn færist?">
+  <header class="banner">Tíðniróf og Fourier-ummyndanir</header>
+  <main>
+    <h2>Hvað breytist þegar fasinn færist?</h2>
+    <div class="experiment" id="phase">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Efri myndin sýnir kósínusbylgju. Neðri myndin sýnir stærð hvers stuðuls deilda með N. Fasi jákvæðu tíðninnar birtist til hægri."></canvas>
+        <figcaption>Efri myndin sýnir kósínusbylgju. Neðri myndin sýnir stærð hvers stuðuls deilda með N. Fasi jákvæðu tíðninnar birtist til hægri.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Hliðrið fasahorninu um 90°.</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 3 · Tíðniróf og Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="32–43" data-title="Einhliða sveifluvíddarróf">
+  <header class="banner">Tíðniróf og Fourier-ummyndanir</header>
+  <main>
+    <h2>Einhliða sveifluvíddarróf</h2>
+    <p class="intro">Röðin er raungild. Hvernig tökum við tillit til neikvæðu tíðnanna?</p>
+    <pre>fs = 16
+t = np.arange(80) / fs
+x = 1 + 3 * np.cos(2*np.pi*3*t)
+f = np.fft.rfftfreq(len(x), d=1/fs)
+A = np.abs(np.fft.rfft(x)) / len(x)
+A[1:-1] *= 2   # sléttur fjöldi sýna</pre>
+    <p class="prompt">Hvaða gildi sjást við 0 og 3 Hz? Hvað ef fjöldi sýna er oddatala?</p>
+    <button class="nav-button answer" aria-expanded="false">Sýna svar</button>
+    <div class="solution">Við fáum 1 og 3. Fyrir oddatölu tvöföldum við öll stök nema fyrsta með <code>A[1:] *= 2</code>.</div>
+  </main>
+  <footer class="footer"><span>Kafli 3 · Tíðniróf og Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="32–43" data-title="Fasti, stakur púls og hliðrun">
+  <header class="banner">Tíðniróf og Fourier-ummyndanir</header>
+  <main>
+    <h2>Fasti, stakur púls og hliðrun</h2>
+    <div class="experiment" id="impulse">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Skoðið fyrst stærðarrófið og síðan fasann. Fasi er aðeins sýndur þar sem stuðullinn er frábrugðinn núlli."></canvas>
+        <figcaption>Skoðið fyrst stærðarrófið og síðan fasann. Fasi er aðeins sýndur þar sem stuðullinn er frábrugðinn núlli.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Færið púlsinn um eitt sæti.</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 3 · Tíðniróf og Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<!-- 43–55 mín. Biðjið um spá fyrir hvert inngrip. Aðgreinið tíðnibil og eiginlega aðgreiningu. -->
+
+<section class="slide" data-time="43–55" data-title="Tvær ólíkar takmarkanir">
+  <header class="banner">Tíðniróf og Fourier-ummyndanir</header>
+  <main>
+    <h2>Tvær ólíkar takmarkanir</h2>
+    <div class="columns">
+      <div>
+        <h3>Hversu hratt mælum við?</h3>
+        <div class="math">\[f_{\rm Nyq}=\frac{f_s}{2}\]</div>
+        <ul>
+          <li>Við 16 Hz sýnatöku eru Nyquist-mörkin 8 Hz.</li>
+          <li>Tíðnir ofan markanna geta birst sem lægri tíðnir.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Hve lengi mælum við?</h3>
+        <div class="math">\[\Delta f=\frac{f_s}{N}=\frac{1}{T}\]</div>
+        <ul>
+          <li>Fimm sekúndur gefa 0,2 Hz bil milli DFT-tíðna.</li>
+          <li>Glugginn og suðið ráða líka hvort tveir toppar greinast.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="prompt">Hvað breytist ef við tvöföldum sýnatökutíðnina og höldum mælitímanum föstum?</p>
+  </main>
+  <footer class="footer"><span>Kafli 3 · Tíðniróf og Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="43–55" data-title="Eru þetta 3 Hz eða 13 Hz?">
+  <header class="banner">Tíðniróf og Fourier-ummyndanir</header>
+  <main>
+    <h2>Eru þetta 3 Hz eða 13 Hz?</h2>
+    <div class="experiment" id="alias">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Appelsínugulu punktarnir eru mælingar á 13 Hz sveiflu. Blái ferillinn er lægsta kósínustíðnin sem passar við öll sýnin."></canvas>
+        <figcaption>Appelsínugulu punktarnir eru mælingar á 13 Hz sveiflu. Blái ferillinn er lægsta kósínustíðnin sem passar við öll sýnin.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Breytið sýnatökutíðninni.</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 3 · Tíðniróf og Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="43–55" data-title="Hvernig komum við í veg fyrir tíðnispeglun?">
+  <header class="banner">Tíðniróf og Fourier-ummyndanir</header>
+  <main>
+    <h2>Hvernig komum við í veg fyrir tíðnispeglun?</h2>
+    <div class="math">\[\cos(2\pi(f_s-f)n/f_s)=\cos(2\pi fn/f_s)\]</div>
+    <ul>
+      <li>Við sýnatöku á 16 Hz gefa kósínusbylgjur á 3 og 13 Hz sömu gildi ef báðar hafa upphafsfasa núll.</li>
+      <li>Takmörkum tíðnisvið merkisins áður en við tökum sýni. Veljum sýnatökutíðni með svigrúmi fyrir raunverulega síu.</li>
+    </ul>
+    <p class="prompt">Getum við greint bylgjurnar í sundur með stafrænni síu eftir sýnatöku?</p>
+    <button class="nav-button answer" aria-expanded="false">Sýna svar</button>
+    <div class="solution">Nei. Sýnin eru þegar orðin eins.</div>
+  </main>
+  <footer class="footer"><span>Kafli 3 · Tíðniróf og Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="43–55" data-title="Hve langa mælingu þurfum við?">
+  <header class="banner">Tíðniróf og Fourier-ummyndanir</header>
+  <main>
+    <h2>Hve langa mælingu þurfum við?</h2>
+    <div class="experiment" id="resolve">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Tíðnirnar eru 5,0 og 5,4 Hz. Mælitíminn breytir breidd toppanna. Núllfylling þéttir aðeins tíðninetið."></canvas>
+        <figcaption>Tíðnirnar eru 5,0 og 5,4 Hz. Mælitíminn breytir breidd toppanna. Núllfylling þéttir aðeins tíðninetið.</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Getið þið greint báða toppana?</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 3 · Tíðniróf og Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="43–55" data-title="Af hverju lekur orka í næstu tíðnir?">
+  <header class="banner">Tíðniróf og Fourier-ummyndanir</header>
+  <main>
+    <h2>Af hverju lekur orka í næstu tíðnir?</h2>
+    <div class="experiment" id="leakage">
+      <figure>
+        <canvas width="1456" height="704" role="img" aria-label="Efst sést gluggað merki. Punktarnir sýna DFT-gildin í dB. Línan sýnir rófið eftir núllfyllingu. Hvað verður um hliðartoppana?"></canvas>
+        <figcaption>Efst sést gluggað merki. Punktarnir sýna DFT-gildin í dB. Línan sýnir rófið eftir núllfyllingu. Hvað verður um hliðartoppana?</figcaption>
+      </figure>
+      <div class="settings">
+        <h3>Prófið 5 og 5,5 Hz í eina sekúndu.</h3>
+        <div class="knobs"></div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Kafli 3 · Tíðniróf og Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="43–55" data-title="Hann-gluggi og sveifluvídd">
+  <header class="banner">Tíðniróf og Fourier-ummyndanir</header>
+  <main>
+    <h2>Hann-gluggi og sveifluvídd</h2>
+    <p class="intro">Gluggi dregur úr vægi sýna við endana. Það dregur úr tíðnileka langt frá toppnum en breikkar aðaltoppinn.</p>
+    <pre>w = np.hanning(len(x))
+Xw = np.fft.rfft(w * x)
+A = np.abs(Xw) / w.sum()
+A[1:-1] *= 2    # hér er lengdin slétt</pre>
+    <p class="prompt">Af hverju deilum við með summu gluggans?</p>
+    <button class="nav-button answer" aria-expanded="false">Sýna svar</button>
+    <div class="solution">Summan mælir svörun við fasta. Kvörðunin leiðréttir jafnframt deyfingu stakrar sveiflu á DFT-tíðni þegar framlag spegiltoppsins er hverfandi.</div>
+  </main>
+  <footer class="footer"><span>Kafli 3 · Tíðniróf og Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<!-- 55–60 mín. Lokaspurning um mælihönnun. Tengið verkefnin við val á ásum og kvörðun. -->
+
+<section class="slide" data-time="55–60" data-title="Hvaða mælingu mynduð þið panta?">
+  <header class="banner">Tíðniróf og Fourier-ummyndanir</header>
+  <main>
+    <h2>Hvaða mælingu mynduð þið panta?</h2>
+    <p class="intro">Tæki nemur sveiflur við 10,0 og 10,1 Hz. Við fáum 2.000 sýni og getum valið sýnatökutíðnina.</p>
+    <div class="columns">
+      <div>
+        <h3>Kostur A</h3>
+        <ul>
+          <li>1.000 sýni á sekúndu.</li>
+          <li>Mælitíminn er 2 s.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Kostur B</h3>
+        <ul>
+          <li>100 sýni á sekúndu.</li>
+          <li>Mælitíminn er 20 s.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="prompt">Hvor kosturinn hentar betur ef merkið inniheldur engar tíðnir yfir 40 Hz?</p>
+    <button class="nav-button answer" aria-expanded="false">Sýna svar</button>
+    <div class="solution">B. Báðir uppfylla sýnatökuskilyrðið. Tíðnibilið er 0,05 Hz í B en 0,5 Hz í A.</div>
+  </main>
+  <footer class="footer"><span>Kafli 3 · Tíðniróf og Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+<section class="slide" data-time="55–60" data-title="Frá rófi að eðlisfræðilegri skýringu">
+  <header class="banner">Tíðniróf og Fourier-ummyndanir</header>
+  <main>
+    <h2>Frá rófi að eðlisfræðilegri skýringu</h2>
+    <ul>
+      <li><a href="../../kaflar/tidnirof-og-fourier-ummyndanir/verkefni-0/" target="_blank" rel="noopener">Verkefni 0</a> og <a href="../../kaflar/tidnirof-og-fourier-ummyndanir/verkefni-1/" target="_blank" rel="noopener">Verkefni 1</a>. Reiknið stuðul með höndunum og sannreynið formerki og kvörðun með NumPy.</li>
+      <li><a href="../../kaflar/tidnirof-og-fourier-ummyndanir/verkefni-2/" target="_blank" rel="noopener">Verkefni 2</a>. Haldið sýnatökutíðninni fastri og breytið lengd mælingarinnar.</li>
+      <li><a href="../../kaflar/tidnirof-og-fourier-ummyndanir/verkefni-4/" target="_blank" rel="noopener">Verkefni 4</a>. Berið saman yfirtóna tveggja hljóðfæra sem leika sama tón.</li>
+      <li><a href="../../kaflar/tidnirof-og-fourier-ummyndanir/verkefni-3/" target="_blank" rel="noopener">Verkefni 3</a>. Hvað tekur við þegar merkið er mynd og hver punktur hefur tvö hnit?</li>
+    </ul>
+    <p class="prompt">Hvað þyrftuð þið að vita um mælinguna áður en þið túlkið breiðan topp sem tvær sveiflur?</p>
+  </main>
+  <footer class="footer"><span>Kafli 3 · Tíðniróf og Fourier-ummyndanir</span><span class="slide-number"></span></footer>
+</section>
+
+</div></div></div>
+<div id="overview" aria-label="Yfirlit yfir glærur"><h2>Efnisyfirlit</h2><div id="overview-list"></div></div>
+<nav id="toolbar" aria-label="Glærustýring">
+  <a class="nav-button nav-link-button" href="../" title="Fyrirlestrarglærur">Glærur</a>
+  <button class="nav-button" id="prev" title="Fyrri glæra (←)" aria-label="Fyrri glæra">←</button>
+  <span id="counter" aria-live="polite"></span>
+  <button class="nav-button" id="next" title="Næsta glæra (→)" aria-label="Næsta glæra">→</button>
+  <button class="nav-button" id="overview-button" title="Efnisyfirlit (O)">Yfirlit</button>
+  <button class="nav-button" id="fullscreen" title="Allur skjár (F)">Allur skjár</button>
+  <button class="nav-button print-button" id="print" title="Prenta eða vista PDF">PDF</button>
+</nav>
+
+</body>
+</html>
