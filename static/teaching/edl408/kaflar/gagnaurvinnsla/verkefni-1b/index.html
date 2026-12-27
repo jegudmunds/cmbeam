@@ -187,23 +187,35 @@
 <output for="detector-threshold" id="detector-threshold-value">4,0</output>
 </div>
 <div class="count">
-<div>Fjöldi þar sem |A<sub>ij</sub>| &gt; T: <output aria-live="polite" id="detector-count"></output></div>
-<label><input id="detector-mask-view" type="checkbox"/> Sýna rökgildisfylki</label>
+    Fjöldi þar sem |A<sub>ij</sub>| &gt; T: <output aria-live="polite" id="detector-count"></output>
 </div>
-<div class="plot-wrap">
-<svg aria-labelledby="detector-plot-title" id="detector-plot" role="img" viewbox="0 0 338 334">
+<div class="detector-comparison">
+<section aria-labelledby="detector-data-heading" class="detector-panel">
+<p class="detector-panel-heading" id="detector-data-heading">Mæligildi (A)</p>
+<svg aria-labelledby="detector-plot-title" class="detector-plot" id="detector-plot" role="img" viewbox="0 0 338 334">
 <title id="detector-plot-title">Mæligildi tíu sinnum tíu nema og auðkenning grunsamlegra mæligilda</title>
 <g id="detector-plot-axes"></g>
 <g id="detector-plot-cells"></g>
 <g id="detector-plot-labels"></g>
 </svg>
-</div>
-<div class="legend" id="detector-data-legend">
+<div class="legend">
 <span>−8</span><span class="scale"></span><span>8</span>
 <span class="swatch"></span><span>|A<sub>ij</sub>| &gt; T</span>
 </div>
-<div class="legend" hidden="" id="detector-mask-legend">
-<span>1 = True</span><span>0 = False</span>
+</section>
+<section aria-labelledby="detector-mask-heading" class="detector-panel">
+<p class="detector-panel-heading" id="detector-mask-heading">Rökgildisfylki (B)</p>
+<svg aria-labelledby="detector-mask-plot-title" class="detector-plot" id="detector-mask-plot" role="img" viewbox="0 0 338 334">
+<title id="detector-mask-plot-title">Rökgildisfylki fyrir skilyrðið að tölugildi mæligildis sé stærra en T</title>
+<g id="detector-mask-axes"></g>
+<g id="detector-mask-cells"></g>
+<g id="detector-mask-labels"></g>
+</svg>
+<div class="legend">
+<span class="mask-true"></span><span>1 = True</span>
+<span class="mask-false"></span><span>0 = False</span>
+</div>
+</section>
 </div>
 <p class="note">Sömu gögn og í vinnubókinni. Tölur eru námundaðar á myndinni en skilyrðið er reiknað út frá ónámunduðum mæligildum.</p>
 <script defer="" src="/teaching/edl408/assets/notebooks/images/detector-threshold-data.js"></script>

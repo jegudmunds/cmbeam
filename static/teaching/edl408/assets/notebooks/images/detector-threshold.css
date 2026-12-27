@@ -25,22 +25,30 @@
   accent-color: var(--blue, #174ea6);
 }
 .detector-threshold .count {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin: 12px 0;
+  margin: 12px 0 18px;
 }
 .detector-threshold output {
   color: var(--blue, #174ea6);
   font-weight: 700;
 }
-.detector-threshold .plot-wrap {
+.detector-threshold .detector-comparison {
   display: grid;
-  place-items: center;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+  gap: 16px;
+  align-items: start;
 }
-.detector-threshold #detector-plot {
+.detector-threshold .detector-panel {
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+}
+.detector-threshold .detector-panel-heading {
+  margin: 0 0 4px;
+  font: 700 17px/1.3 var(--font-heading, system-ui);
+  color: var(--ink, #17233b);
+  text-align: center;
+}
+.detector-threshold .detector-plot {
   width: min(100%, 440px);
   height: auto;
   display: block;
@@ -49,13 +57,14 @@
 .detector-threshold .detector-pixel { stroke: #fff; stroke-width: 0.9; }
 .detector-threshold .detector-selected { stroke: #da4c19; stroke-width: 3.3; }
 .detector-threshold .detector-cell-label {
-  font-size: 8.5px;
+  font-size: 9.6px;
+  font-variant-numeric: tabular-nums;
   pointer-events: none;
   text-anchor: middle;
   dominant-baseline: central;
 }
 .detector-threshold .detector-axis-label {
-  font-size: 10px;
+  font-size: 10.5px;
   fill: #647087;
   text-anchor: middle;
 }
@@ -69,7 +78,15 @@
   color: var(--muted, #647087);
   margin-top: 4px;
 }
-.detector-threshold .legend[hidden] { display: none; }
+.detector-threshold .mask-true,
+.detector-threshold .mask-false {
+  display: inline-block;
+  width: 15px;
+  height: 12px;
+  border: 1px solid var(--line, #dce2eb);
+}
+.detector-threshold .mask-true { background: #174ea6; }
+.detector-threshold .mask-false { background: #e5eaf0; }
 .detector-threshold .swatch {
   display: inline-block;
   border: 2px solid #da4c19;
@@ -94,3 +111,4 @@
   .detector-threshold .detector-heading { font-size: 18px; }
   .detector-threshold .controls { gap: 6px; }
 }
+
